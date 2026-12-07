@@ -6,7 +6,7 @@ Ciclo de 15 s (cerca de 1 s de pausa antes de recomecar):
   3. a cobrinha vem atras comendo tudo; recomeca.
 
 Uso:
-  python scripts/contrib_anim.py --user gavicoding --out dist          (le GITHUB_TOKEN)
+  python scripts/contrib_anim.py --user gavicode --out dist          (le GITHUB_TOKEN)
   python scripts/contrib_anim.py --sample --out dist                   (dados ficticios)
 """
 
@@ -240,14 +240,14 @@ def build_svg(weeks: list[list[dict]], theme: str) -> str:
   {avatar}
   {"".join(snake_parts)}
   <text x="{LEFT}" y="{height - 12}" class="cap">{total} contributions in the last year</text>
-  <text x="{width - 20}" y="{height - 12}" class="cap" text-anchor="end">@gavicoding</text>
+  <text x="{width - 20}" y="{height - 12}" class="cap" text-anchor="end">@gavicode</text>
 </svg>
 """
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--user", default="gavicoding")
+    ap.add_argument("--user", default="gavicode")
     ap.add_argument("--out", default="dist")
     ap.add_argument("--sample", action="store_true", help="usa dados ficticios (sem API)")
     args = ap.parse_args()

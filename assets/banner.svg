@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="t d">
-  <title id="t">Gabriel Souza (@gavicoding)</title>
+  <title id="t">Gabriel Souza (@gavicode)</title>
   <desc id="d">IT Automation, DevOps and Software Engineer. DPO (LGPD/GDPR). Python, TypeScript, C#, SQL Server.</desc>
   <defs>
     <radialGradient id="glow" cx="30%" cy="40%" r="70%">
@@ -42,7 +42,7 @@
   <g transform="translate(64 52)">
     <rect width="44" height="44" rx="10" fill="#1e1b4b" stroke="#6366f1"/>
     <text x="22" y="29" text-anchor="middle" class="mono" font-size="16" font-weight="700" fill="#a5b4fc">&lt;/&gt;</text>
-    <text x="60" y="29" class="mono" font-size="17" fill="#a1a1aa">gavicoding@prod:~$ <tspan fill="#e4e4e7">whoami</tspan></text>
+    <text x="60" y="29" class="mono" font-size="17" fill="#a1a1aa">gavicode@prod:~$ <tspan fill="#e4e4e7">whoami</tspan></text>
   </g>
 
   <text x="64" y="150" class="sans" font-size="54" font-weight="700" fill="#fafafa">Gabriel Souza</text>
