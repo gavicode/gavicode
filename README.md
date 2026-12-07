@@ -190,7 +190,7 @@ flowchart LR
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gavicode/gavicode/output/contrib-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/gavicode/gavicode/output/contrib-light.svg" />
-  <img alt="Animated contribution graph: GAVICODING written in cells, an avatar placing the year contributions and a snake eating them" src="https://raw.githubusercontent.com/gavicode/gavicode/output/contrib-light.svg" />
+  <img alt="Animated contribution graph: GAVICODE written in cells, an avatar placing the year contributions and a snake eating them" src="https://raw.githubusercontent.com/gavicode/gavicode/output/contrib-light.svg" />
 </picture>
 
 ---

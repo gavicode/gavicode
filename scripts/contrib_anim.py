@@ -1,7 +1,7 @@
 """Gera a animacao do grafico de contribuicoes do perfil (SVG, so CSS + SMIL).
 
 Ciclo de 15 s (cerca de 1 s de pausa antes de recomecar):
-  1. "GAVICODING" aparece escrito com os quadradinhos;
+  1. "GAVICODE" aparece escrito com os quadradinhos;
   2. um bonequinho percorre o grafico colocando as contribuicoes reais do ano;
   3. a cobrinha vem atras comendo tudo; recomeca.
 
@@ -51,6 +51,7 @@ FONT = {
     "O": [".##.", "#..#", "#..#", "#..#", ".##."],
     "D": ["###.", "#..#", "#..#", "#..#", "###."],
     "N": ["#..#", "##.#", "#.##", "#..#", "#..#"],
+    "E": ["####", "#...", "###.", "#...", "####"],
 }
 LEVEL_INDEX = {"FIRST_QUARTILE": 0, "SECOND_QUARTILE": 1, "THIRD_QUARTILE": 2, "FOURTH_QUARTILE": 3}
 
@@ -149,8 +150,8 @@ def build_svg(weeks: list[list[dict]], theme: str) -> str:
         f'<text x="{LEFT + c * PITCH}" y="{TOP - 10}" class="lbl">{m}</text>' for c, m in month_labels
     )
 
-    # texto GAVICODING
-    word = "GAVICODING"
+    # texto GAVICODE
+    word = "GAVICODE"
     start_col = max(0, (ncol - len(word) * 5 + 1) // 2)
     txt = []
     for i, ch in enumerate(word):

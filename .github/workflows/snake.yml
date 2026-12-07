@@ -1,6 +1,6 @@
 name: Contribution animation
 
-# Gera a animacao do grafico de contribuicoes ("GAVICODING", bonequinho
+# Gera a animacao do grafico de contribuicoes ("GAVICODE", bonequinho
 # colocando as contribuicoes do ano e a cobrinha comendo) com dados reais e
 # publica no branch "output", de onde o README carrega a imagem. 1x por dia.
 on:
