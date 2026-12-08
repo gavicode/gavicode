@@ -10,6 +10,8 @@
 
 🌐 **Live Portfolio & Resume:** [gavicode.github.io](https://gavicode.github.io) · 💼 **LinkedIn:** [linkedin.com/in/gabrielvsouza](https://www.linkedin.com/in/gabrielvsouza/)
 
+🟢 **Open to new projects & collaborations** — remote, async-first, in English & Portuguese. _Disponível para novos projetos — remoto, EN/PT._
+
 I design and build resilient production tools across **Python, TypeScript, Next.js, T-SQL, and C# (.NET)**, turning repetitive IT operations, Windows Server / Active Directory administration, distributed multi-site and warehouse bottlenecks, web interfaces, and compliance risks into automated, observable, and secure software.
 
 **Education & Credentials:** B.Sc. in Computer Science · Postgraduate specialization in Cybersecurity (UTFPR, ongoing) · Postgraduate in Information Security · MBA in Process Management · Volunteer **Security Committee Member at APDADOS®** (since 2021).
@@ -184,6 +186,19 @@ flowchart LR
 - **Working Style:** Remote · Async-first · Clear technical writing in **English** and **Portuguese**
 - **Focus Areas:** IT Automation, Backend/Platform Engineering (Python / TypeScript), DevOps & Windows Server/AD Ops, Systems Implementation (PO), Applied AI & Privacy Engineering (LGPD/GDPR)
 - **Portfolio:** [gavicode.github.io](https://gavicode.github.io) · **LinkedIn:** [linkedin.com/in/gabrielvsouza](https://www.linkedin.com/in/gabrielvsouza/) · **GitHub:** [@gavicode](https://github.com/gavicode)
+
+## 📊 GitHub Stats
+
+<p align="center">
+  <img width="49%" alt="Gabriel Souza's GitHub stats" src="https://github-readme-stats.vercel.app/api?username=gavicode&show_icons=true&hide_border=true&count_private=true&include_all_commits=true&title_color=10D973&icon_color=10D973&text_color=9fb4ab&bg_color=0a0f0d" />
+  <img width="49%" alt="Gabriel Souza's most used languages" src="https://github-readme-stats.vercel.app/api/top-langs/?username=gavicode&layout=compact&hide_border=true&langs_count=10&title_color=10D973&text_color=9fb4ab&bg_color=0a0f0d" />
+</p>
+
+<p align="center">
+  <img width="98%" alt="Gabriel Souza's GitHub trophies" src="https://github-profile-trophy.vercel.app/?username=gavicode&theme=darkhub&no-frame=true&no-bg=true&column=7&margin-w=6&margin-h=6" />
+</p>
+
+---
 
 ## 🐍 Contribution Activity
 
