@@ -190,12 +190,9 @@ flowchart LR
 ## 📊 GitHub Stats
 
 <p align="center">
-  <img width="49%" alt="Gabriel Souza's GitHub stats" src="https://github-readme-stats.vercel.app/api?username=gavicode&show_icons=true&hide_border=true&count_private=true&include_all_commits=true&title_color=10D973&icon_color=10D973&text_color=9fb4ab&bg_color=0a0f0d" />
-  <img width="49%" alt="Gabriel Souza's most used languages" src="https://github-readme-stats.vercel.app/api/top-langs/?username=gavicode&layout=compact&hide_border=true&langs_count=10&title_color=10D973&text_color=9fb4ab&bg_color=0a0f0d" />
-</p>
-
-<p align="center">
-  <img width="98%" alt="Gabriel Souza's GitHub trophies" src="https://github-profile-trophy.vercel.app/?username=gavicode&theme=darkhub&no-frame=true&no-bg=true&column=7&margin-w=6&margin-h=6" />
+  <a href="https://github.com/gavicode?tab=followers"><img alt="Followers" src="https://img.shields.io/github/followers/gavicode?style=for-the-badge&logo=github&label=FOLLOWERS&color=10D973&labelColor=0a0f0d" /></a>
+  <img alt="Profile views" src="https://komarev.com/ghpvc/?username=gavicode&style=for-the-badge&color=10D973&label=PROFILE+VIEWS" />
+  <a href="https://github.com/gavicode?tab=repositories"><img alt="Open-source tools" src="https://img.shields.io/badge/OPEN--SOURCE_TOOLS-16%2B-10D973?style=for-the-badge&logo=github&labelColor=0a0f0d" /></a>
 </p>
 
 ---
