@@ -6,15 +6,17 @@
   <a href="https://gavicode.github.io"><img alt="Portfolio" src="https://img.shields.io/badge/portfolio-gavicode.github.io-22d3ee?style=flat-square&labelColor=16161c" /></a>
 </p>
 
+<img src="assets/follow.svg" width="100%" alt="Siga @GaviCode nas redes sociais" />
+
 <p align="center">
-  <a href="https://www.youtube.com/@gavicode" title="YouTube"><img src="assets/social/youtube.svg" width="58" alt="YouTube" /></a>&nbsp;
-  <a href="https://www.tiktok.com/@gavicode" title="TikTok"><img src="assets/social/tiktok.svg" width="58" alt="TikTok" /></a>&nbsp;
-  <a href="https://www.instagram.com/gavicode/" title="Instagram"><img src="assets/social/instagram.svg" width="58" alt="Instagram" /></a>&nbsp;
-  <a href="https://www.threads.com/@gavicode" title="Threads"><img src="assets/social/threads.svg" width="58" alt="Threads" /></a>&nbsp;
-  <a href="https://x.com/gavicode" title="X"><img src="assets/social/x.svg" width="58" alt="X" /></a>&nbsp;
-  <a href="https://www.facebook.com/gavicode" title="Facebook"><img src="assets/social/facebook.svg" width="58" alt="Facebook" /></a>&nbsp;
-  <a href="https://gavicode.substack.com" title="Substack"><img src="assets/social/substack.svg" width="58" alt="Substack" /></a>&nbsp;
-  <a href="https://www.linkedin.com/in/gabrielvsouza/" title="LinkedIn"><img src="assets/social/linkedin.svg" width="58" alt="LinkedIn" /></a>&nbsp;
+  <a href="https://www.youtube.com/@gavicode" title="YouTube"><img src="assets/social/youtube.svg" width="72" alt="YouTube" /></a>&nbsp;
+  <a href="https://www.tiktok.com/@gavicode" title="TikTok"><img src="assets/social/tiktok.svg" width="72" alt="TikTok" /></a>&nbsp;
+  <a href="https://www.instagram.com/gavicode/" title="Instagram"><img src="assets/social/instagram.svg" width="72" alt="Instagram" /></a>&nbsp;
+  <a href="https://www.threads.com/@gavicode" title="Threads"><img src="assets/social/threads.svg" width="72" alt="Threads" /></a>&nbsp;
+  <a href="https://x.com/gavicode" title="X"><img src="assets/social/x.svg" width="72" alt="X" /></a>&nbsp;
+  <a href="https://www.facebook.com/gavicode" title="Facebook"><img src="assets/social/facebook.svg" width="72" alt="Facebook" /></a>&nbsp;
+  <a href="https://gavicode.substack.com" title="Substack"><img src="assets/social/substack.svg" width="72" alt="Substack" /></a>&nbsp;
+  <a href="https://www.linkedin.com/in/gabrielvsouza/" title="LinkedIn"><img src="assets/social/linkedin.svg" width="72" alt="LinkedIn" /></a>&nbsp;
 </p>
 
 <img src="assets/focus.svg" width="100%" alt="Automation, security and data" />

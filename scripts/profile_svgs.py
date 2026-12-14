@@ -417,33 +417,100 @@ def infra() -> str:
 
 
 # ---------------------------------------------------------------- redes
-# (nome, cor do ícone, cor do anel). Desenhos: Simple Icons (CC0), LinkedIn à parte.
-SOCIALS = [("youtube", "#FF0000", "#FF0000"), ("tiktok", "#ffffff", "#FE2C55"), ("instagram", "#E4405F", "#E4405F"),
-           ("threads", "#ffffff", "#a1a1aa"), ("x", "#ffffff", "#a1a1aa"), ("facebook", "#1877F2", "#1877F2"),
-           ("substack", "#FF6719", "#FF6719"), ("linkedin", "#3b8fe6", "#0A66C2")]
+# Ícones no estilo de app, com as cores oficiais. Desenhos: Simple Icons (CC0).
+IG_GRAD = [("0", "#FEDA75"), (".3", "#FA7E1E"), (".55", "#D62976"), (".8", "#962FBF"), ("1", "#4F5BD5")]
+SOCIALS = [  # (nome, fundo, cor do símbolo, cor do brilho)
+    ("youtube", "#FF0000", "#ffffff", "#FF0000"), ("tiktok", "#000000", "tiktok", "#FE2C55"),
+    ("instagram", "ig", "#ffffff", "#D62976"), ("threads", "#000000", "#ffffff", "#a1a1aa"),
+    ("x", "#000000", "#ffffff", "#a1a1aa"), ("facebook", "#0866FF", "#ffffff", "#0866FF"),
+    ("substack", "#FF6719", "#ffffff", "#FF6719"), ("linkedin", "#0A66C2", "#ffffff", "#0A66C2"),
+]
 
 
-def social_icon(path_d: str, color: str, ring: str, delay: float) -> str:
-    S, c, r = 120, 60, 52
-    circ = 2 * math.pi * (r + 4)
+def social_icon(path_d: str, bg: str, fg: str, glow: str, delay: float) -> str:
+    S, t, k = 140, 18, 104  # tamanho total, margem, lado do ícone
+    fill_bg = "url(#ig)" if bg == "ig" else bg
+    g = 58 / 24  # símbolo de 24 -> 58 px
+    gx = t + (k - 58) / 2
+    if fg == "tiktok":  # o efeito oficial: ciano e rosa deslocados atrás do branco
+        glyph = (f'<g transform="translate({gx-2.2:.1f} {gx-1.6:.1f}) scale({g:.4f})"><path d="{path_d}" fill="#25F4EE"/></g>'
+                 f'<g transform="translate({gx+2.2:.1f} {gx+1.6:.1f}) scale({g:.4f})"><path d="{path_d}" fill="#FE2C55"/></g>'
+                 f'<g transform="translate({gx:.1f} {gx:.1f}) scale({g:.4f})"><path d="{path_d}" fill="#ffffff"/></g>')
+    else:
+        glyph = f'<g transform="translate({gx:.1f} {gx:.1f}) scale({g:.4f})"><path d="{path_d}" fill="{fg}"/></g>'
+    stops = "".join(f'<stop offset="{o}" stop-color="{c}"/>' for o, c in IG_GRAD)
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{S}" height="{S}" viewBox="0 0 {S} {S}">
   <defs>
-    <radialGradient id="g" cx=".5" cy=".35" r=".7"><stop offset="0" stop-color="#1d1d3a"/><stop offset="1" stop-color="#0c0c18"/></radialGradient>
+    <linearGradient id="ig" x1="0" y1="1" x2="1" y2="0">{stops}</linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+    <clipPath id="tile"><rect x="{t}" y="{t}" width="{k}" height="{k}" rx="28"/></clipPath>
     <style>
-      .halo {{ animation: halo 3.2s ease-in-out {delay:.2f}s infinite; transform-origin: 60px 60px; }}
-      @keyframes halo {{ 0%,100% {{ opacity:.15; transform: scale(.94); }} 50% {{ opacity:.55; transform: scale(1); }} }}
+      .bob {{ animation: bob 3s ease-in-out {delay:.2f}s infinite; }}
+      @keyframes bob {{ 0%,100% {{ transform: translateY(3px); }} 50% {{ transform: translateY(-5px); }} }}
+      .glow {{ animation: glow 3s ease-in-out {delay:.2f}s infinite; }}
+      @keyframes glow {{ 0%,100% {{ opacity:.25; }} 50% {{ opacity:.7; }} }}
+      .sweep {{ animation: sweep 4s ease-in-out {delay:.2f}s infinite; }}
+      @keyframes sweep {{ 0%,60% {{ transform: translateX(-140px) skewX(-20deg); }} 100% {{ transform: translateX(160px) skewX(-20deg); }} }}
       @media (prefers-reduced-motion: reduce) {{ * {{ animation: none !important; }} }}
     </style>
   </defs>
-  <circle class="halo" cx="{c}" cy="{c}" r="{r+6}" fill="{ring}" fill-opacity=".18"/>
-  <circle cx="{c}" cy="{c}" r="{r}" fill="url(#g)" stroke="#2c2c4a" stroke-width="2"/>
-  <circle cx="{c}" cy="{c}" r="{r+4}" fill="none" stroke="{ring}" stroke-width="3" stroke-linecap="round"
-          stroke-dasharray="{circ*0.3:.1f} {circ*0.7:.1f}">
-    <animateTransform attributeName="transform" type="rotate" from="{delay*90:.0f} {c} {c}" to="{delay*90+360:.0f} {c} {c}" dur="6s" repeatCount="indefinite"/>
-  </circle>
-  <g transform="translate({c-22} {c-22}) scale({44/24:.4f})"><path d="{path_d}" fill="{color}"/></g>
+  <rect class="glow" x="{t+8}" y="{t+14}" width="{k-16}" height="{k-10}" rx="28" fill="{glow}" filter="url(#blur)"/>
+  <g class="bob">
+    <rect x="{t}" y="{t}" width="{k}" height="{k}" rx="28" fill="{fill_bg}"/>
+    {'<rect x="%d" y="%d" width="%d" height="%d" rx="28" fill="none" stroke="#3f3f46" stroke-width="2"/>' % (t, t, k, k) if bg == "#000000" else ""}
+    {glyph}
+    <g clip-path="url(#tile)">
+      <rect x="{t}" y="{t}" width="{k}" height="{k/2}" fill="url(#gloss)"/>
+      <rect class="sweep" x="{t}" y="{t-10}" width="40" height="{k+20}" fill="url(#shine)"/>
+    </g>
+  </g>
 </svg>
 """
+
+
+def follow_banner() -> str:
+    W, H = 1600, 230
+    brand = ["#FF0000", "#FE2C55", "#25F4EE", "#D62976", "#FA7E1E", "#0866FF", "#FF6719", "#0A66C2"]
+    rnd = random.Random(21)
+    bubbles = []
+    for i in range(26):
+        x = rnd.uniform(40, W - 40)
+        c = brand[i % len(brand)]
+        r = rnd.uniform(3, 7)
+        dur = rnd.uniform(5, 9)
+        bubbles.append(f'<circle cx="{x:.0f}" cy="{H+10}" r="{r:.1f}" fill="{c}" fill-opacity=".8">'
+                       f'<animate attributeName="cy" from="{H+10}" to="-10" dur="{dur:.1f}s" begin="-{rnd.uniform(0, dur):.1f}s" repeatCount="indefinite"/>'
+                       f'<animate attributeName="opacity" values="0;1;1;0" dur="{dur:.1f}s" begin="-{rnd.uniform(0, dur):.1f}s" repeatCount="indefinite"/></circle>')
+    stops = "".join(f'<stop offset="{i/(len(brand)-1):.2f}" stop-color="{c}"/>' for i, c in enumerate(brand))
+    defs = f"""
+    <linearGradient id="brand" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="900" y2="0" spreadMethod="reflect">{stops}
+      <animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="1800 0" dur="8s" repeatCount="indefinite"/>
+    </linearGradient>"""
+    style = """
+      .pop { animation: pop 2.4s ease-in-out infinite; transform-origin: 800px 120px; }
+      @keyframes pop { 0%,100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+      .arrow { animation: arrow 1.4s ease-in-out infinite; }
+      @keyframes arrow { 0%,100% { transform: translateY(0); opacity:.5; } 50% { transform: translateY(8px); opacity:1; } }
+      .heart { animation: heart 1.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      @keyframes heart { 0%,100% { transform: scale(1); } 30% { transform: scale(1.25); } 60% { transform: scale(.95); } }"""
+    heart = "M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+    body = f"""{frame(W, H, 8)}
+  {''.join(bubbles)}
+  <g class="pop">
+    <text class="sans" x="{W/2}" y="118" font-size="68" font-weight="800" fill="url(#brand)" text-anchor="middle">Siga @GaviCode</text>
+  </g>
+  <g transform="translate({W/2+290} 58) scale(1.5)"><path class="heart" d="{heart}" fill="#FE2C55"/></g>
+  <text class="sans" x="{W/2}" y="164" font-size="22" fill="{MUTED}" text-anchor="middle" letter-spacing="1">vídeos curtos e posts sobre automação, segurança e o que quebra de verdade na TI</text>
+  <g class="arrow">
+    <path d="M{W/2-14} 186 L{W/2} 200 L{W/2+14} 186" fill="none" stroke="url(#edge)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>"""
+    return svg(W, H, "Siga @GaviCode nas redes sociais", defs, style, body)
 
 
 def main() -> None:
@@ -461,8 +528,9 @@ def main() -> None:
         (out / "projects" / f"{slug}.svg").write_text(card(mono, slug, lines, tags, pill, accent, live), encoding="utf-8")
     icons = json.loads((Path(__file__).parent / "social_icons.json").read_text(encoding="utf-8"))
     (out / "social").mkdir(exist_ok=True)
-    for i, (name, color, ring) in enumerate(SOCIALS):
-        (out / "social" / f"{name}.svg").write_text(social_icon(icons[name], color, ring, i * 0.4), encoding="utf-8")
+    for i, (name, bg, fg, glow) in enumerate(SOCIALS):
+        (out / "social" / f"{name}.svg").write_text(social_icon(icons[name], bg, fg, glow, i * 0.25), encoding="utf-8")
+    (out / "follow.svg").write_text(follow_banner(), encoding="utf-8")
     print("ok")
 
 
