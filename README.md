@@ -28,7 +28,7 @@ Short videos and notes about automation, security news and the things that actua
 
 <p align="center">
   <a href="https://www.youtube.com/@gavicode"><img alt="YouTube" src="https://img.shields.io/badge/YouTube-%40GaviCode-FF0000?style=for-the-badge&logo=youtube&logoColor=white&labelColor=16161c" /></a>
-  <a href="https://www.tiktok.com/@gavicode"><img alt="TikTok" src="https://img.shields.io/badge/TikTok-%40GaviCode-25F4EE?style=for-the-badge&logo=tiktok&logoColor=white&labelColor=16161c" /></a>
+  <a href="https://www.tiktok.com/@gavicode"><img alt="TikTok" src="https://img.shields.io/badge/TikTok-%40GaviCode-FE2C55?style=for-the-badge&logo=tiktok&logoColor=white&labelColor=16161c" /></a>
   <a href="https://www.instagram.com/gavicode/"><img alt="Instagram" src="https://img.shields.io/badge/Instagram-%40GaviCode-E4405F?style=for-the-badge&logo=instagram&logoColor=white&labelColor=16161c" /></a>
   <a href="https://www.threads.com/@gavicode"><img alt="Threads" src="https://img.shields.io/badge/Threads-%40GaviCode-52525b?style=for-the-badge&logo=threads&logoColor=white&labelColor=16161c" /></a>
   <br />
