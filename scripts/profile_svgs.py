@@ -16,22 +16,22 @@ import math
 import random
 from pathlib import Path
 
-SANS = "font-family:'Segoe UI',Inter,'Helvetica Neue',Helvetica,Arial,sans-serif"
+SANS = "font-family:ui-monospace,SFMono-Regular,'Cascadia Code','JetBrains Mono',Menlo,Consolas,monospace"
 MONO = "font-family:ui-monospace,SFMono-Regular,'Cascadia Code','JetBrains Mono',Menlo,Consolas,monospace"
 
-BG0, BG1 = "#0a0a14", "#11112a"
-LINE = "#26263f"
-MUTED = "#a1a1aa"
-DIM = "#71717a"
-INDIGO, INDIGO_L = "#818cf8", "#a5b4fc"
-CYAN, PINK, GREEN = "#22d3ee", "#f472b6", "#34d399"
+BG0, BG1 = "#070a08", "#0b100d"
+LINE = "#1d2b22"
+MUTED = "#93a99a"
+DIM = "#5d7364"
+INDIGO, INDIGO_L = "#4ade80", "#86efac"
+CYAN, PINK, GREEN = "#67e8f9", "#fbbf24", "#4ade80"
 
 
 def esc(s: str) -> str:
     return html.escape(s, quote=True)
 
 
-def tw(text: str, size: float, k: float = 0.56) -> float:
+def tw(text: str, size: float, k: float = 0.61) -> float:
     """Largura aproximada de um texto (sem medir fonte)."""
     return len(text) * size * k
 
@@ -49,10 +49,27 @@ def base_defs() -> str:
     </pattern>"""
 
 
-def frame(w: int, h: int, period: float = 9) -> str:
-    """Fundo, pontinhos, borda fixa e um traço de luz correndo pela borda."""
-    per = 2 * (w + h)
+def titlebar(w: int, title: str) -> str:
+    """Barra de janela de terminal: três bolinhas e o título no meio."""
     return f"""
+  <path d="M1 28 A27 27 0 0 1 28 1 H{w-28} A27 27 0 0 1 {w-1} 28 V44 H1 Z" fill="#0e1511"/>
+  <line x1="1" y1="44" x2="{w-1}" y2="44" stroke="{LINE}"/>
+  <circle cx="30" cy="23" r="6.5" fill="#fb7185"/><circle cx="52" cy="23" r="6.5" fill="#fbbf24"/><circle cx="74" cy="23" r="6.5" fill="#4ade80"/>
+  <text class="mono" x="{w/2}" y="28" font-size="15" fill="{MUTED}" text-anchor="middle">{esc(title)}</text>"""
+
+
+def frame(w: int, h: int, period: float = 9, title: str | None = None) -> str:
+    """Fundo, pontinhos, borda fixa, barra de terminal e um traço de luz correndo pela borda."""
+    per = 2 * (w + h)
+    bar = titlebar(w, title) if title else ""
+    return bar and f"""
+  <rect width="{w}" height="{h}" rx="28" fill="url(#bg)"/>
+  <rect width="{w}" height="{h}" rx="28" fill="url(#dots)"/>{bar}
+  <rect x="1" y="1" width="{w-2}" height="{h-2}" rx="27" fill="none" stroke="{LINE}" stroke-width="2"/>
+  <rect x="1" y="1" width="{w-2}" height="{h-2}" rx="27" fill="none" stroke="url(#edge)" stroke-width="2.5"
+        stroke-linecap="round" stroke-dasharray="{per*0.12:.0f} {per*0.88:.0f}">
+    <animate attributeName="stroke-dashoffset" from="0" to="-{per}" dur="{period}s" repeatCount="indefinite"/>
+  </rect>""" or f"""
   <rect width="{w}" height="{h}" rx="28" fill="url(#bg)"/>
   <rect width="{w}" height="{h}" rx="28" fill="url(#dots)"/>
   <rect x="1" y="1" width="{w-2}" height="{h-2}" rx="27" fill="none" stroke="{LINE}" stroke-width="2"/>
@@ -117,15 +134,15 @@ def hero(avatar_b64: str) -> str:
              ("PowerShell", "#38bdf8"), ("Docker", CYAN), ("Active Directory", INDIGO), ("LGPD / GDPR", GREEN)]
     chip_svg, x, y = [], 92, 392
     for i, (name, color) in enumerate(chips):
-        cw = tw(name, 18, 0.55) + 52
+        cw = tw(name, 18) + 52
         if x + cw > 960:
             x, y = 92, y + 54
         chip_svg.append(f"""
     <g>
-      <rect x="{x}" y="{y}" width="{cw:.0f}" height="40" rx="20" fill="#15152b" stroke="#2c2c4a"/>
+      <rect x="{x}" y="{y}" width="{cw:.0f}" height="40" rx="20" fill="#0e1511" stroke="#2c4234"/>
       <rect class="hl" x="{x}" y="{y}" width="{cw:.0f}" height="40" rx="20" fill="{color}" fill-opacity=".12" stroke="{color}" stroke-width="1.6" style="animation-delay:{i*0.8:.1f}s"/>
       <circle cx="{x+22}" cy="{y+20}" r="5" fill="{color}"/>
-      <text class="sans" x="{x+36}" y="{y+26}" font-size="18" fill="#e4e4e7">{esc(name)}</text>
+      <text class="sans" x="{x+36}" y="{y+26}" font-size="18" fill="#d8e6dc">{esc(name)}</text>
     </g>""")
         x += cw + 12
 
@@ -138,7 +155,7 @@ def hero(avatar_b64: str) -> str:
     <g class="rise" style="animation-delay:{0.3+i*0.2:.1f}s">
       <rect x="{sx}" y="528" width="58" height="58" rx="16" fill="{color}" fill-opacity=".13" stroke="{color}" stroke-opacity=".7"/>
       <text class="mono" x="{sx+29}" y="565" font-size="20" font-weight="700" fill="{color}" text-anchor="middle">{glyph}</text>
-      <text class="sans" x="{sx+76}" y="560" font-size="38" font-weight="800" fill="#fafafa">{num}</text>
+      <text class="sans" x="{sx+76}" y="560" font-size="38" font-weight="800" fill="#e6f3ea">{num}</text>
       <text class="sans" x="{sx+78}" y="584" font-size="16" fill="{MUTED}">{label}</text>
     </g>""")
 
@@ -159,30 +176,31 @@ def hero(avatar_b64: str) -> str:
 
     defs = f"""
     <radialGradient id="glowR" cx="{cx/W:.3f}" cy="{cy/H:.3f}" r=".42">
-      <stop offset="0" stop-color="#6366f1" stop-opacity=".42"/><stop offset="1" stop-color="#6366f1" stop-opacity="0"/>
+      <stop offset="0" stop-color="#22c55e" stop-opacity=".42"/><stop offset="1" stop-color="#22c55e" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="glowL" cx="0" cy="1" r=".6">
       <stop offset="0" stop-color="{CYAN}" stop-opacity=".16"/><stop offset="1" stop-color="{CYAN}" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="name" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#e0e7ff"/><stop offset="1" stop-color="{INDIGO_L}"/>
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#dcfce7"/><stop offset="1" stop-color="{INDIGO_L}"/>
     </linearGradient>
     <clipPath id="av"><circle cx="{cx}" cy="{cy}" r="{r}"/></clipPath>
     <clipPath id="typing"><rect class="type" x="88" y="322" width="0" height="42"/></clipPath>"""
 
-    body = f"""{frame(W, H, 10)}
+    body = f"""{frame(W, H, 10, "gabriel@gavicode: ~")}
   <rect width="{W}" height="{H}" rx="28" fill="url(#glowR)"/>
   <rect width="{W}" height="{H}" rx="28" fill="url(#glowL)"/>
   {constellation(W, H, 44, 7, .9, (60, 60, 1000, 610))}
 
   <g class="rise">
-    <rect x="92" y="78" width="300" height="40" rx="20" fill="{GREEN}" fill-opacity=".1" stroke="{GREEN}" stroke-opacity=".6"/>
-    <circle class="pulse" cx="116" cy="98" r="6" fill="{GREEN}"/>
-    <text class="sans" x="132" y="104" font-size="17" font-weight="600" fill="#d1fae5">Open to remote projects</text>
+    <rect x="92" y="70" width="330" height="40" rx="20" fill="{GREEN}" fill-opacity=".1" stroke="{GREEN}" stroke-opacity=".6"/>
+    <circle class="pulse" cx="116" cy="90" r="6" fill="{GREEN}"/>
+    <text class="sans" x="132" y="96" font-size="17" font-weight="600" fill="#d1fae5">open to remote projects</text>
   </g>
 
-  <text class="sans" x="88" y="228" font-size="100" font-weight="800" fill="url(#name)" letter-spacing="-2">Gabriel Souza</text>
-  <text class="sans" x="92" y="284" font-size="28" fill="{INDIGO_L}">IT Automation · DevOps · Security &amp; Privacy (DPO)</text>
+  <text class="mono" x="92" y="150" font-size="19" fill="{GREEN}">gabriel@gavicode<tspan fill="{MUTED}">:~$</tspan> <tspan fill="#e6f3ea">whoami</tspan></text>
+  <text class="sans" x="88" y="234" font-size="90" font-weight="800" fill="url(#name)" letter-spacing="-3">Gabriel Souza</text>
+  <text class="sans" x="92" y="284" font-size="24" fill="{INDIGO_L}">IT Automation · DevOps · Security &amp; Privacy (DPO)</text>
 
   <g clip-path="url(#typing)">{role_txt}</g>
   {''.join(chip_svg)}
@@ -200,13 +218,13 @@ def hero(avatar_b64: str) -> str:
       <animateTransform attributeName="transform" type="rotate" from="0 {cx} {cy}" to="360 {cx} {cy}" dur="14s" repeatCount="indefinite"/></g>
     <g><circle cx="{cx-r-48}" cy="{cy}" r="5" fill="{PINK}"/>
       <animateTransform attributeName="transform" type="rotate" from="0 {cx} {cy}" to="-360 {cx} {cy}" dur="20s" repeatCount="indefinite"/></g>
-    <circle cx="{cx}" cy="{cy}" r="{r+3}" fill="#0b0b16" stroke="#2c2c4a" stroke-width="6"/>
+    <circle cx="{cx}" cy="{cy}" r="{r+3}" fill="#070a08" stroke="#2c4234" stroke-width="6"/>
     <image href="data:image/jpeg;base64,{avatar_b64}" x="{cx-r}" y="{cy-r}" width="{2*r}" height="{2*r}" clip-path="url(#av)" preserveAspectRatio="xMidYMid slice"/>
   </g>
   <g class="rise" style="animation-delay:.6s">
-    <rect x="{cx-118}" y="548" width="236" height="48" rx="24" fill="#12122a" stroke="{INDIGO}" stroke-opacity=".7"/>
+    <rect x="{cx-118}" y="548" width="236" height="48" rx="24" fill="#0e1511" stroke="{INDIGO}" stroke-opacity=".7"/>
     <circle class="pulse" cx="{cx-90}" cy="572" r="6" fill="{PINK}"/>
-    <text class="sans" x="{cx+8}" y="579" font-size="21" font-weight="700" fill="#fafafa" text-anchor="middle">@GaviCode</text>
+    <text class="sans" x="{cx+8}" y="579" font-size="21" font-weight="700" fill="#e6f3ea" text-anchor="middle">@GaviCode</text>
   </g>"""
     return svg(W, H, "Gabriel Souza (@GaviCode): IT automation, DevOps, security and privacy", defs, style, body)
 
@@ -225,7 +243,7 @@ def focus() -> str:
       <stop offset="0" stop-color="{CYAN}" stop-opacity="0"/><stop offset=".5" stop-color="{CYAN}" stop-opacity=".22"/><stop offset="1" stop-color="{CYAN}" stop-opacity="0"/>
     </linearGradient>
     <radialGradient id="mid" cx=".5" cy=".5" r=".55">
-      <stop offset="0" stop-color="#6366f1" stop-opacity=".3"/><stop offset="1" stop-color="#6366f1" stop-opacity="0"/>
+      <stop offset="0" stop-color="#22c55e" stop-opacity=".3"/><stop offset="1" stop-color="#22c55e" stop-opacity="0"/>
     </radialGradient>"""
 
     circuits = []
@@ -256,14 +274,14 @@ def focus() -> str:
                     f'<circle cx="{W-252}" cy="{y}" r="5" fill="none" stroke="{INDIGO_L}" stroke-width="2"/>')
 
     style = ".scan { animation: scan 5s linear infinite; } @keyframes scan { from { transform: translateX(-200px); } to { transform: translateX(1700px); } }"
-    body = f"""{frame(W, H, 12)}
+    body = f"""{frame(W, H, 12, "gabriel@gavicode:~$ cat focus.txt")}
   <rect width="{W}" height="{H}" rx="28" fill="url(#mid)"/>
   {constellation(W, H, 22, 3, .6)}
   {''.join(circuits)}{''.join(ends)}
   <rect class="scan" x="0" y="0" width="180" height="{H}" fill="url(#sweep)"/>
-  <text class="sans" x="{W/2}" y="160" font-size="66" font-weight="800" fill="url(#shine)" text-anchor="middle" letter-spacing="3">{esc(title)}</text>
-  <text class="mono" x="{W/2}" y="214" font-size="17" fill="{MUTED}" text-anchor="middle" letter-spacing="2">{esc(sub)}</text>
-  <rect x="{W/2-90}" y="236" width="180" height="3" rx="1.5" fill="url(#edge)"/>"""
+  <text class="sans" x="{W/2}" y="168" font-size="62" font-weight="800" fill="url(#shine)" text-anchor="middle" letter-spacing="1">{esc(title)}</text>
+  <text class="mono" x="{W/2}" y="220" font-size="17" fill="{MUTED}" text-anchor="middle" letter-spacing="2">{esc(sub)}</text>
+  <rect x="{W/2-90}" y="242" width="180" height="3" rx="1.5" fill="url(#edge)"/>"""
     return svg(W, H, "Automation, security and data", defs, style, body)
 
 
@@ -271,23 +289,24 @@ def focus() -> str:
 def card(mono: str, title: str, lines: list[str], tags: list[str], pill: str, accent: str, live: bool) -> str:
     W, H = 780, 360
     per = 2 * (W + H)
-    pill_w = tw(pill, 15, 0.62) + 46
+    pill_w = tw(pill, 15) + 46
     tag_svg, x = [], 40
     for t in tags:
-        cw = tw(t, 15, 0.55) + 28
-        tag_svg.append(f'<rect x="{x}" y="290" width="{cw:.0f}" height="34" rx="17" fill="#17172e" stroke="#2c2c4a"/>'
-                       f'<text class="sans" x="{x+14}" y="312" font-size="15" fill="#d4d4d8">{esc(t)}</text>')
+        cw = tw(t, 15) + 28
+        tag_svg.append(f'<rect x="{x}" y="290" width="{cw:.0f}" height="34" rx="17" fill="#101a14" stroke="#2c4234"/>'
+                       f'<text class="sans" x="{x+14}" y="312" font-size="15" fill="#c4d6c9">{esc(t)}</text>')
         x += cw + 10
     text_lines = "".join(
-        f'<text class="sans" x="40" y="{212+i*32}" font-size="21" fill="{MUTED}">{esc(l)}</text>' for i, l in enumerate(lines)
+        f'<text class="sans" x="40" y="{212+i*32}" font-size="19" fill="{MUTED}">{esc(l)}</text>' for i, l in enumerate(lines)
     )
     dot = GREEN if live else accent
     defs = f"""
     <radialGradient id="g" cx="1" cy="0" r=".9">
       <stop offset="0" stop-color="{accent}" stop-opacity=".35"/><stop offset="1" stop-color="{accent}" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="cbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d0d1a"/><stop offset="1" stop-color="#121228"/></linearGradient>"""
+    <linearGradient id="cbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#070a08"/><stop offset="1" stop-color="#0b100d"/></linearGradient>"""
     style = """.breath { animation: breath 5s ease-in-out infinite; } @keyframes breath { 0%,100% { opacity:.55; } 50% { opacity:1; } }
+      .cur { animation: blink 1s steps(1) infinite; } @keyframes blink { 50% { opacity:0; } }
       .nudge { animation: nudge 2s ease-in-out infinite; } @keyframes nudge { 0%,100% { transform: translateX(0); } 50% { transform: translateX(6px); } }"""
     body = f"""
   <rect width="{W}" height="{H}" rx="24" fill="url(#cbg)"/>
@@ -303,7 +322,7 @@ def card(mono: str, title: str, lines: list[str], tags: list[str], pill: str, ac
   <rect x="{W-40-pill_w:.0f}" y="44" width="{pill_w:.0f}" height="34" rx="17" fill="{dot}" fill-opacity=".12" stroke="{dot}" stroke-opacity=".7"/>
   <circle class="pulse" cx="{W-40-pill_w+20:.0f}" cy="61" r="5" fill="{dot}"/>
   <text class="mono" x="{W-40-pill_w+32:.0f}" y="66" font-size="15" font-weight="700" fill="{dot}">{esc(pill)}</text>
-  <text class="sans" x="40" y="166" font-size="34" font-weight="800" fill="#fafafa">{esc(title)}</text>
+  <text class="mono" x="40" y="166" font-size="30" font-weight="800" fill="#e6f3ea"><tspan fill="{accent}">~/</tspan>{esc(title)}<tspan class="cur" fill="{accent}">▋</tspan></text>
   {text_lines}
   {''.join(tag_svg)}
   <text class="sans nudge" x="{W-58}" y="318" font-size="30" fill="{accent}">→</text>"""
@@ -312,13 +331,13 @@ def card(mono: str, title: str, lines: list[str], tags: list[str], pill: str, ac
 
 PROJECTS = [
     ("auditor-ibs-cbs", "IBS", ["Catches IBS/CBS tax-reform errors in", "e-invoices before SEFAZ rejects them."],
-     ["Python", "JavaScript", "SQL", "GitHub Action"], "LIVE DEMO", "#34d399", True),
+     ["Python", "JavaScript", "SQL", "GitHub Action"], "LIVE DEMO", "#4ade80", True),
     ("agent-mcp-guard", "MCP", ["Finds hidden instructions and credential", "leaks in AI agent and MCP config files."],
-     ["Python", "Zero deps", "SARIF"], "LIVE DEMO", "#818cf8", True),
+     ["Python", "Zero deps", "SARIF"], "LIVE DEMO", "#4ade80", True),
     ("win-event-triage", "EVT", ["Read-only Windows log triage after an", "incident. 18 rules on MITRE ATT&CK."],
-     ["PowerShell", "Python", "Pester"], "LIVE DEMO", "#22d3ee", True),
+     ["PowerShell", "Python", "Pester"], "LIVE DEMO", "#67e8f9", True),
     ("cnpj-alfanumerico", "CNPJ", ["Ready for the 2026 alphanumeric CNPJ.", "Finds old digit-only checks in your code."],
-     ["TypeScript", "CLI", "Library"], "CLI + LIB", "#f472b6", False),
+     ["TypeScript", "CLI", "Library"], "CLI + LIB", "#fbbf24", False),
     ("pii-screenshot-guard", "PII", ["Masks CPF, cards, keys and internal IPs", "in logs and screenshots before you share."],
      ["Python", "OCR", "CI check"], "DOCS", "#fbbf24", False),
     ("tsql-retail-ops-analytics", "SQL", ["Real SQL Server fixes, rebuilt on fake", "data with the before and the after."],
@@ -369,7 +388,7 @@ def infra() -> str:
     for i, (a, b, color, dur) in enumerate(edges):
         d = curve(a, b)
         e_svg.append(f"""
-    <path id="e{i}" d="{d}" fill="none" stroke="#2a2a46" stroke-width="2.5"/>
+    <path id="e{i}" d="{d}" fill="none" stroke="#1d2b22" stroke-width="2.5"/>
     <path d="{d}" fill="none" stroke="{color}" stroke-opacity=".5" stroke-width="2" stroke-dasharray="5 11">
       <animate attributeName="stroke-dashoffset" from="32" to="0" dur="1.2s" repeatCount="indefinite"/></path>
     <circle r="5.5" fill="{color}"><animateMotion dur="{dur}s" begin="{i*0.37:.2f}s" repeatCount="indefinite"><mpath href="#e{i}"/></animateMotion></circle>
@@ -379,35 +398,34 @@ def infra() -> str:
     for i, (k, (x, y, w, label, sub, color)) in enumerate(nodes.items()):
         n_svg.append(f"""
     <g>
-      <rect x="{x}" y="{y}" width="{w}" height="{NH}" rx="18" fill="#121226" stroke="{color}" stroke-opacity=".55" stroke-width="1.6"/>
+      <rect x="{x}" y="{y}" width="{w}" height="{NH}" rx="18" fill="#0e1511" stroke="{color}" stroke-opacity=".55" stroke-width="1.6"/>
       <rect x="{x}" y="{y+18}" width="4" height="{NH-36}" rx="2" fill="{color}"/>
       <circle class="pulse" cx="{x+w-22}" cy="{y+22}" r="5" fill="{color}" style="animation-delay:{i*0.2:.1f}s"/>
-      <text class="sans" x="{x+22}" y="{y+37}" font-size="20" font-weight="700" fill="#fafafa">{esc(label)}</text>
-      <text class="sans" x="{x+22}" y="{y+63}" font-size="15" fill="{MUTED}">{esc(sub)}</text>
+      <text class="sans" x="{x+22}" y="{y+37}" font-size="18" font-weight="700" fill="#e6f3ea">{esc(label)}</text>
+      <text class="sans" x="{x+22}" y="{y+63}" font-size="14" fill="{MUTED}">{esc(sub)}</text>
     </g>""")
 
     hx, hy, hw, hh = hub
     hub_svg = f"""
     <rect class="hubglow" x="{hx-14}" y="{hy-14}" width="{hw+28}" height="{hh+28}" rx="32" fill="none" stroke="{INDIGO}" stroke-width="2"/>
-    <rect x="{hx}" y="{hy}" width="{hw}" height="{hh}" rx="24" fill="#16163a" stroke="url(#edge)" stroke-width="2.5"/>
+    <rect x="{hx}" y="{hy}" width="{hw}" height="{hh}" rx="24" fill="#0f1f16" stroke="url(#edge)" stroke-width="2.5"/>
     <text class="mono" x="{hx+hw/2}" y="{hy+46}" font-size="14" fill="{INDIGO_L}" text-anchor="middle" letter-spacing="3">CONTROL PLANE</text>
-    <text class="sans" x="{hx+hw/2}" y="{hy+88}" font-size="30" font-weight="800" fill="#ffffff" text-anchor="middle">Topology Map</text>
+    <text class="sans" x="{hx+hw/2}" y="{hy+88}" font-size="28" font-weight="800" fill="#ffffff" text-anchor="middle">Topology Map</text>
     <text class="sans" x="{hx+hw/2}" y="{hy+118}" font-size="15" fill="{MUTED}" text-anchor="middle">sites · hosts · services</text>"""
 
     more = ["Replication watchdog", "NF-e intake hub", "Time-boxed DB access", "Rollouts as PO · ~80 sites"]
     m_svg, x = [], 60
     for i, t in enumerate(more):
-        cw = tw(t, 16, 0.55) + 46
-        m_svg.append(f'<rect x="{x}" y="600" width="{cw:.0f}" height="38" rx="19" fill="#14142a" stroke="#2c2c4a"/>'
+        cw = tw(t, 16) + 46
+        m_svg.append(f'<rect x="{x}" y="600" width="{cw:.0f}" height="38" rx="19" fill="#0e1511" stroke="#2c4234"/>'
                      f'<circle class="pulse" cx="{x+20}" cy="619" r="4.5" fill="{GREEN}" style="animation-delay:{i*0.4:.1f}s"/>'
-                     f'<text class="sans" x="{x+34}" y="625" font-size="16" fill="#d4d4d8">{esc(t)}</text>')
+                     f'<text class="sans" x="{x+34}" y="625" font-size="16" fill="#c4d6c9">{esc(t)}</text>')
         x += cw + 12
 
     style = ".hubglow { animation: hg 2.6s ease-in-out infinite; } @keyframes hg { 0%,100% { opacity:.15; } 50% { opacity:.8; } }"
-    body = f"""{frame(W, H, 11)}
+    body = f"""{frame(W, H, 11, "gabriel@gavicode:~$ cat producao.map · private code, names and data removed")}
   {constellation(W, H, 20, 11, .5)}
-  <text class="mono" x="60" y="58" font-size="15" fill="{DIM}" letter-spacing="2">IN PRODUCTION · PRIVATE CODE · NAMES AND DATA REMOVED</text>
-  <text class="sans" x="60" y="96" font-size="30" font-weight="800" fill="#fafafa">How the pieces talk to each other</text>
+  <text class="sans" x="60" y="92" font-size="24" font-weight="800" fill="#e6f3ea"><tspan fill="{GREEN}">#</tspan> How the pieces talk</text>
   {''.join(e_svg)}
   {''.join(n_svg)}
   {hub_svg}
@@ -421,8 +439,8 @@ def infra() -> str:
 IG_GRAD = [("0", "#FEDA75"), (".3", "#FA7E1E"), (".55", "#D62976"), (".8", "#962FBF"), ("1", "#4F5BD5")]
 SOCIALS = [  # (nome, fundo, cor do símbolo, cor do brilho)
     ("youtube", "#FF0000", "#ffffff", "#FF0000"), ("tiktok", "#000000", "tiktok", "#FE2C55"),
-    ("instagram", "ig", "#ffffff", "#D62976"), ("threads", "#000000", "#ffffff", "#a1a1aa"),
-    ("x", "#000000", "#ffffff", "#a1a1aa"), ("facebook", "#0866FF", "#ffffff", "#0866FF"),
+    ("instagram", "ig", "#ffffff", "#D62976"), ("threads", "#000000", "#ffffff", "#93a99a"),
+    ("x", "#000000", "#ffffff", "#93a99a"), ("facebook", "#0866FF", "#ffffff", "#0866FF"),
     ("substack", "#FF6719", "#ffffff", "#FF6719"), ("linkedin", "#0A66C2", "#ffffff", "#0A66C2"),
 ]
 
@@ -463,7 +481,7 @@ def social_icon(path_d: str, bg: str, fg: str, glow: str, delay: float) -> str:
   <rect class="glow" x="{t+8}" y="{t+14}" width="{k-16}" height="{k-10}" rx="28" fill="{glow}" filter="url(#blur)"/>
   <g class="bob">
     <rect x="{t}" y="{t}" width="{k}" height="{k}" rx="28" fill="{fill_bg}"/>
-    {'<rect x="%d" y="%d" width="%d" height="%d" rx="28" fill="none" stroke="#3f3f46" stroke-width="2"/>' % (t, t, k, k) if bg == "#000000" else ""}
+    {'<rect x="%d" y="%d" width="%d" height="%d" rx="28" fill="none" stroke="#2c4234" stroke-width="2"/>' % (t, t, k, k) if bg == "#000000" else ""}
     {glyph}
     <g clip-path="url(#tile)">
       <rect x="{t}" y="{t}" width="{k}" height="{k/2}" fill="url(#gloss)"/>
@@ -500,15 +518,15 @@ def follow_banner() -> str:
       .heart { animation: heart 1.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
       @keyframes heart { 0%,100% { transform: scale(1); } 30% { transform: scale(1.25); } 60% { transform: scale(.95); } }"""
     heart = "M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
-    body = f"""{frame(W, H, 8)}
+    body = f"""{frame(W, H, 8, "gabriel@gavicode:~$ follow --everywhere")}
   {''.join(bubbles)}
   <g class="pop">
-    <text class="sans" x="{W/2}" y="118" font-size="68" font-weight="800" fill="url(#brand)" text-anchor="middle">Siga @GaviCode</text>
+    <text class="sans" x="{W/2}" y="122" font-size="64" font-weight="800" fill="url(#brand)" text-anchor="middle">Siga @GaviCode</text>
   </g>
-  <g transform="translate({W/2+290} 58) scale(1.5)"><path class="heart" d="{heart}" fill="#FE2C55"/></g>
-  <text class="sans" x="{W/2}" y="164" font-size="22" fill="{MUTED}" text-anchor="middle" letter-spacing="1">vídeos curtos e posts sobre automação, segurança e o que quebra de verdade na TI</text>
+  <g transform="translate({W/2+262} 66) scale(1.5)"><path class="heart" d="{heart}" fill="#FE2C55"/></g>
+  <text class="sans" x="{W/2}" y="168" font-size="20" fill="{MUTED}" text-anchor="middle">vídeos curtos e posts sobre automação, segurança e o que quebra de verdade na TI</text>
   <g class="arrow">
-    <path d="M{W/2-14} 186 L{W/2} 200 L{W/2+14} 186" fill="none" stroke="url(#edge)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M{W/2-14} 192 L{W/2} 206 L{W/2+14} 192" fill="none" stroke="url(#edge)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
   </g>"""
     return svg(W, H, "Siga @GaviCode nas redes sociais", defs, style, body)
 
@@ -527,10 +545,10 @@ def _custom(kind: str, c: str) -> str:
         return f'<circle cx="12" cy="12" r="11.5" fill="{c}"/>{dots}'
     if kind == "dpo":
         return (f'<path d="M12 1 L21 4.8 V11 C21 17 17.2 21.4 12 23 C6.8 21.4 3 17 3 11 V4.8 Z" fill="{c}"/>'
-                '<circle cx="12" cy="10" r="2.6" fill="#0d0d1a"/><path d="M10.8 11.5 H13.2 L14 17 H10 Z" fill="#0d0d1a"/>')
+                '<circle cx="12" cy="10" r="2.6" fill="#070a08"/><path d="M10.8 11.5 H13.2 L14 17 H10 Z" fill="#070a08"/>')
     if kind == "lock":
         return (f'<path d="M7 10 V7.5 A5 5 0 0 1 17 7.5 V10" stroke="{c}" stroke-width="2.4" fill="none"/>'
-                f'<rect x="4" y="10" width="16" height="12" rx="3" fill="{c}"/><circle cx="12" cy="15.5" r="1.9" fill="#0d0d1a"/>')
+                f'<rect x="4" y="10" width="16" height="12" rx="3" fill="{c}"/><circle cx="12" cy="15.5" r="1.9" fill="#070a08"/>')
     if kind == "key":
         return (f'<circle cx="7.5" cy="12" r="5" stroke="{c}" stroke-width="2.6" fill="none"/>'
                 f'<path d="M12.5 12 H22 M18.5 12 V16 M21.5 12 V15" stroke="{c}" stroke-width="2.6" fill="none" stroke-linecap="round"/>')
@@ -564,7 +582,7 @@ STACK = [
     ("Security & privacy", PINK, [
         ("LGPD", "@lgpd", "#009C3B"), ("GDPR", "@gdpr", "#003399"), ("DPO", "@dpo", "#8b5cf6"),
         ("OWASP Top 10", "owasp", "#ffffff"), ("MITRE ATT&CK", "@ATT&CK", "#f43f5e"), ("Zero-trust DLP", "@lock", "#ef4444"),
-        ("Least privilege", "@key", "#f59e0b"), ("DFIR", "@dfir", "#22d3ee")]),
+        ("Least privilege", "@key", "#f59e0b"), ("DFIR", "@dfir", "#67e8f9")]),
 ]
 
 
@@ -581,13 +599,13 @@ def stack(icons: dict) -> str:
         y = TOP + r * ROW
         rows.append(f"""
   <g class="in" style="animation-delay:{r*0.12:.2f}s">
-    <rect x="40" y="{y-8}" width="{W-80}" height="{ROW-12}" rx="22" fill="#11112a" fill-opacity=".7" stroke="#24243f"/>
+    <rect x="40" y="{y-8}" width="{W-80}" height="{ROW-12}" rx="22" fill="#0b100d" fill-opacity=".7" stroke="#1d2b22"/>
     <rect x="40" y="{y+20}" width="4" height="{ROW-68}" rx="2" fill="{accent}"/>
     <text class="mono" x="{LBL+8}" y="{y+40}" font-size="15" fill="{accent}" letter-spacing="2">{r+1:02d}</text>
-    <text class="sans" x="{LBL+8}" y="{y+74}" font-size="25" font-weight="800" fill="#fafafa">{esc(cat)}</text>
+    <text class="sans" x="{LBL+8}" y="{y+74}" font-size="21" font-weight="800" fill="#e6f3ea">{esc(cat)}</text>
     <circle class="pulse" cx="{LBL+14}" cy="{y+101}" r="5" fill="{accent}" style="animation-delay:{r*0.3:.1f}s"/>
     <text class="sans" x="{LBL+28}" y="{y+107}" font-size="16" fill="{MUTED}">{len(items)} tools</text>
-    <clipPath id="rc{r}"><rect x="{X0}" y="{y}" width="{W-60-X0}" height="{TH}" rx="18"/></clipPath>
+    <clipPath id="rc{r}"><rect x="{X0}" y="{y}" width="{len(items)*(TW+GAP)-GAP}" height="{TH}" rx="18"/></clipPath>
     <g clip-path="url(#rc{r})"><rect class="sweep" x="{X0}" y="{y}" width="140" height="{TH}" fill="url(#sw)" style="animation-delay:{r*0.9:.1f}s"/></g>
   </g>""")
         for c, (label, key, color) in enumerate(items):
@@ -596,16 +614,16 @@ def stack(icons: dict) -> str:
                 glyph = _custom(key[1:], color)
             else:
                 glyph = f'<path d="{icons[key]}" fill="{color}"/>'
-            fs = 15 if len(label) <= 13 else 13.5
+            fs = min(15, (TW - 14) / (len(label) * 0.61))
             rows.append(f"""
   <g class="in" style="animation-delay:{0.15+n*0.035:.2f}s">
-    <rect x="{x}" y="{y}" width="{TW}" height="{TH}" rx="18" fill="#16162e" stroke="#2c2c4a"/>
+    <rect x="{x}" y="{y}" width="{TW}" height="{TH}" rx="18" fill="#0e1511" stroke="#2c4234"/>
     <rect class="hl" x="{x}" y="{y}" width="{TW}" height="{TH}" rx="18" fill="{color}" fill-opacity=".1" stroke="{color}" stroke-width="2"
           style="animation-delay:{c*0.32+r*0.5:.2f}s"/>
     <g class="bob" style="animation-delay:{(c*0.4+r*0.7)%3:.2f}s">
       <g transform="translate({x+TW/2-21} {y+20}) scale({42/24:.4f})">{glyph}</g>
     </g>
-    <text class="sans" x="{x+TW/2}" y="{y+TH-18}" font-size="{fs}" font-weight="600" fill="#e4e4e7" text-anchor="middle">{esc(label)}</text>
+    <text class="sans" x="{x+TW/2}" y="{y+TH-18}" font-size="{fs}" font-weight="600" fill="#d8e6dc" text-anchor="middle">{esc(label)}</text>
   </g>""")
             n += 1
 
@@ -613,7 +631,7 @@ def stack(icons: dict) -> str:
     <linearGradient id="sw" x1="0" x2="1">
       <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".07"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
     </linearGradient>
-    <radialGradient id="top" cx=".5" cy="0" r=".6"><stop offset="0" stop-color="#6366f1" stop-opacity=".25"/><stop offset="1" stop-color="#6366f1" stop-opacity="0"/></radialGradient>"""
+    <radialGradient id="top" cx=".5" cy="0" r=".6"><stop offset="0" stop-color="#22c55e" stop-opacity=".25"/><stop offset="1" stop-color="#22c55e" stop-opacity="0"/></radialGradient>"""
     style = """
       .in { opacity:0; animation: in .7s cubic-bezier(.2,.8,.2,1) forwards; }
       @keyframes in { from { opacity:0; transform: translateY(14px); } to { opacity:1; transform:none; } }
@@ -624,14 +642,13 @@ def stack(icons: dict) -> str:
       .sweep { animation: sweep 5s ease-in-out infinite; }
       @keyframes sweep { 0% { transform: translateX(-160px); opacity:0; } 10% { opacity:1; } 70% { transform: translateX(1250px); opacity:1; } 71%,100% { opacity:0; } }"""
     total = sum(len(i) for _, _, i in STACK)
-    body = f"""{frame(W, H, 13)}
+    body = f"""{frame(W, H, 13, "gabriel@gavicode:~$ stack --all")}
   <rect width="{W}" height="{H}" rx="28" fill="url(#top)"/>
-  <text class="mono" x="60" y="64" font-size="15" fill="{DIM}" letter-spacing="3">STACK · WHAT I USE AND HAVE SHIPPED WITH</text>
-  <text class="sans" x="60" y="104" font-size="34" font-weight="800" fill="#fafafa">What I work with</text>
+  <text class="sans" x="60" y="102" font-size="30" font-weight="800" fill="#e6f3ea"><tspan fill="{GREEN}">#</tspan> What I work with</text>
   <g>
     <rect x="{W-260}" y="66" width="200" height="42" rx="21" fill="{INDIGO}" fill-opacity=".12" stroke="{INDIGO}" stroke-opacity=".6"/>
     <circle class="pulse" cx="{W-236}" cy="87" r="6" fill="{GREEN}"/>
-    <text class="sans" x="{W-218}" y="93" font-size="17" font-weight="700" fill="#e0e7ff">{total} technologies</text>
+    <text class="sans" x="{W-218}" y="93" font-size="17" font-weight="700" fill="#dcfce7">{total} technologies</text>
   </g>
   {''.join(rows)}"""
     return svg(W, H, "Stack: " + ", ".join(l for _, _, it in STACK for l, _, _ in it), defs, style, body)

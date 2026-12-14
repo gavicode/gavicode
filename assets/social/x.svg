@@ -19,10 +19,10 @@
       @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
     </style>
   </defs>
-  <rect class="glow" x="26" y="32" width="88" height="94" rx="28" fill="#a1a1aa" filter="url(#blur)"/>
+  <rect class="glow" x="26" y="32" width="88" height="94" rx="28" fill="#93a99a" filter="url(#blur)"/>
   <g class="bob">
     <rect x="18" y="18" width="104" height="104" rx="28" fill="#000000"/>
-    <rect x="18" y="18" width="104" height="104" rx="28" fill="none" stroke="#3f3f46" stroke-width="2"/>
+    <rect x="18" y="18" width="104" height="104" rx="28" fill="none" stroke="#2c4234" stroke-width="2"/>
     <g transform="translate(41.0 41.0) scale(2.4167)"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z" fill="#ffffff"/></g>
     <g clip-path="url(#tile)">
       <rect x="18" y="18" width="104" height="52.0" fill="url(#gloss)"/>

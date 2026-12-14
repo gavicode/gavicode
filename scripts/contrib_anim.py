@@ -30,14 +30,14 @@ SNAKE_DELAY = 2.5
 
 PALETTES = {
     "dark": {
-        "bg": "#0d1117", "empty": "#161b22", "levels": ["#0e4429", "#006d32", "#26a641", "#39d353"],
-        "text": "#818cf8", "label": "#8b949e", "snake": "#a5b4fc", "snake_head": "#6366f1",
-        "skin": "#f2c9a0", "hair": "#3f3f46", "shirt": "#6366f1", "pants": "#1e293b",
+        "bg": "#070a08", "empty": "#0e1511", "levels": ["#0e4429", "#006d32", "#26a641", "#4ade80"],
+        "text": "#4ade80", "label": "#93a99a", "snake": "#67e8f9", "snake_head": "#22d3ee",
+        "skin": "#f2c9a0", "hair": "#2c4234", "shirt": "#22c55e", "pants": "#14532d",
     },
     "light": {
         "bg": "#ffffff", "empty": "#ebedf0", "levels": ["#9be9a8", "#40c463", "#30a14e", "#216e39"],
-        "text": "#4f46e5", "label": "#57606a", "snake": "#818cf8", "snake_head": "#4338ca",
-        "skin": "#e0ac7e", "hair": "#27272a", "shirt": "#4f46e5", "pants": "#334155",
+        "text": "#15803d", "label": "#3f5446", "snake": "#0e7490", "snake_head": "#155e75",
+        "skin": "#e0ac7e", "hair": "#1f2b22", "shirt": "#15803d", "pants": "#14532d",
     },
 }
 

@@ -1,9 +1,9 @@
 <a href="https://gavicode.github.io"><img src="assets/hero.svg" width="100%" alt="Gabriel Souza (@GaviCode): IT automation, DevOps, security and privacy (DPO)" /></a>
 
 <p align="center">
-  <img alt="Profile views" src="https://komarev.com/ghpvc/?username=gavicode&style=flat-square&color=6366f1&label=profile+views" />
-  <a href="https://github.com/gavicode?tab=followers"><img alt="Followers" src="https://img.shields.io/github/followers/gavicode?style=flat-square&logo=github&label=followers&color=6366f1&labelColor=16161c" /></a>
-  <a href="https://gavicode.github.io"><img alt="Portfolio" src="https://img.shields.io/badge/portfolio-gavicode.github.io-22d3ee?style=flat-square&labelColor=16161c" /></a>
+  <img alt="Profile views" src="https://komarev.com/ghpvc/?username=gavicode&style=flat-square&color=22c55e&label=profile+views" />
+  <a href="https://github.com/gavicode?tab=followers"><img alt="Followers" src="https://img.shields.io/github/followers/gavicode?style=flat-square&logo=github&label=followers&color=22c55e&labelColor=0e1511" /></a>
+  <a href="https://gavicode.github.io"><img alt="Portfolio" src="https://img.shields.io/badge/portfolio-gavicode.github.io-67e8f9?style=flat-square&labelColor=0e1511" /></a>
 </p>
 
 <img src="assets/follow.svg" width="100%" alt="Siga @GaviCode nas redes sociais" />

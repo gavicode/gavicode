@@ -23,9 +23,9 @@ import urllib.request
 from pathlib import Path
 
 BRT = dt.timezone(dt.timedelta(hours=-3))
-SANS = "font-family:'Segoe UI',Inter,'Helvetica Neue',Helvetica,Arial,sans-serif"
+SANS = "font-family:ui-monospace,SFMono-Regular,'Cascadia Code','JetBrains Mono',Menlo,Consolas,monospace"
 MONO = "font-family:ui-monospace,SFMono-Regular,'Cascadia Code',Menlo,Consolas,monospace"
-INDIGO, INDIGO_L, CYAN, PINK, GREEN, MUTED = "#818cf8", "#a5b4fc", "#22d3ee", "#f472b6", "#34d399", "#a1a1aa"
+INDIGO, INDIGO_L, CYAN, PINK, GREEN, MUTED = "#4ade80", "#86efac", "#67e8f9", "#fbbf24", "#4ade80", "#93a99a"
 
 
 # ------------------------------------------------------------------ dados
@@ -138,9 +138,9 @@ def fmt_date(iso: str | None) -> str:
 
 
 def panel(x, y, w, h, title=None, sub=None):
-    s = f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="22" fill="#13132a" fill-opacity=".85" stroke="#2a2a46"/>'
+    s = f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="22" fill="#0e1511" fill-opacity=".85" stroke="#1d2b22"/>'
     if title:
-        s += f'<text class="sans" x="{x+30}" y="{y+44}" font-size="20" font-weight="700" fill="#fafafa">{html.escape(title)}</text>'
+        s += f'<text class="sans" x="{x+30}" y="{y+44}" font-size="20" font-weight="700" fill="#e6f3ea">{html.escape(title)}</text>'
     if sub:
         s += f'<text class="sans" x="{x+w-30}" y="{y+44}" font-size="15" fill="{MUTED}" text-anchor="end">{html.escape(sub)}</text>'
     return s
@@ -184,7 +184,7 @@ def build(d: dict) -> str:
             bars.append(f'<text class="mono" x="{x+bw/2:.1f}" y="{base+28}" font-size="14" fill="{MUTED}" text-anchor="middle">{h:02d}h</text>')
     for g in range(4):
         gy = base - bh * g / 3
-        bars.append(f'<line x1="{bx0-10}" x2="{bx0+24*(bw+bgap)-bgap+10}" y1="{gy:.1f}" y2="{gy:.1f}" stroke="#2a2a46" stroke-dasharray="3 6"/>')
+        bars.append(f'<line x1="{bx0-10}" x2="{bx0+24*(bw+bgap)-bgap+10}" y1="{gy:.1f}" y2="{gy:.1f}" stroke="#1d2b22" stroke-dasharray="3 6"/>')
     if peak and hours[peak[0]] > 0:
         p = min(peak)
         q = max(peak)
@@ -209,7 +209,7 @@ def build(d: dict) -> str:
         acc += ln
         ly = 790 + i * 30
         legend.append(f'<circle cx="100" cy="{ly-5}" r="7" fill="{color}"/>'
-                      f'<text class="sans" x="118" y="{ly}" font-size="17" fill="#e4e4e7">{html.escape(name)}</text>'
+                      f'<text class="sans" x="118" y="{ly}" font-size="17" fill="#d8e6dc">{html.escape(name)}</text>'
                       f'<text class="mono" x="410" y="{ly}" font-size="16" fill="{MUTED}" text-anchor="end">{frac_l*100:.0f}%</text>')
     top_lang = langs[0][0] if langs else "-"
     top_pct = langs[0][1] / tot * 100 if langs else 0
@@ -222,10 +222,10 @@ def build(d: dict) -> str:
     for i, (label, v) in enumerate(mix):
         y = 790 + i * 34
         w = max(6, (math.log1p(v) / math.log1p(mmax)) * 330)
-        mix_svg.append(f'<text class="sans" x="850" y="{y}" font-size="17" fill="#e4e4e7">{label}</text>'
-                       f'<rect x="1030" y="{y-14}" width="340" height="16" rx="8" fill="#1d1d38"/>'
+        mix_svg.append(f'<text class="sans" x="850" y="{y}" font-size="17" fill="#d8e6dc">{label}</text>'
+                       f'<rect x="1030" y="{y-14}" width="340" height="16" rx="8" fill="#132019"/>'
                        f'<rect class="grow" x="1030" y="{y-14}" width="{w:.0f}" height="16" rx="8" fill="{colors[i]}" style="animation-delay:{0.2+i*0.12:.2f}s"/>'
-                       f'<text class="mono" x="1500" y="{y}" font-size="17" font-weight="700" fill="#fafafa" text-anchor="end">{v:,}</text>')
+                       f'<text class="mono" x="1500" y="{y}" font-size="17" font-weight="700" fill="#e6f3ea" text-anchor="end">{v:,}</text>')
 
     style = f"""
       .sans {{ {SANS}; }} .mono {{ {MONO}; }}
@@ -247,11 +247,11 @@ def build(d: dict) -> str:
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-labelledby="t">
   <title id="t">GitHub activity of @gavicode: {d['total']} contributions in the last year, current streak {current} days, longest {longest} days</title>
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b0b17"/><stop offset="1" stop-color="#14123a"/></linearGradient>
-    <radialGradient id="glow" cx=".5" cy="0" r=".7"><stop offset="0" stop-color="#6366f1" stop-opacity=".25"/><stop offset="1" stop-color="#6366f1" stop-opacity="0"/></radialGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#070a08"/><stop offset="1" stop-color="#0b1a10"/></linearGradient>
+    <radialGradient id="glow" cx=".5" cy="0" r=".7"><stop offset="0" stop-color="#22c55e" stop-opacity=".25"/><stop offset="1" stop-color="#22c55e" stop-opacity="0"/></radialGradient>
     <linearGradient id="edge" x1="0" x2="1"><stop offset="0" stop-color="{CYAN}"/><stop offset=".5" stop-color="{INDIGO}"/><stop offset="1" stop-color="{PINK}"/></linearGradient>
-    <linearGradient id="cool" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#4f46e5"/><stop offset="1" stop-color="{INDIGO_L}"/></linearGradient>
-    <linearGradient id="hot" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#0891b2"/><stop offset="1" stop-color="#67e8f9"/></linearGradient>
+    <linearGradient id="cool" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#16a34a"/><stop offset="1" stop-color="{INDIGO_L}"/></linearGradient>
+    <linearGradient id="hot" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#0e7490"/><stop offset="1" stop-color="#67e8f9"/></linearGradient>
     <linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{INDIGO}" stop-opacity=".45"/><stop offset="1" stop-color="{INDIGO}" stop-opacity="0"/></linearGradient>
     <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{CYAN}"/><stop offset="1" stop-color="{PINK}"/></linearGradient>
     <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="{INDIGO_L}" fill-opacity=".07"/></pattern>
@@ -260,39 +260,43 @@ def build(d: dict) -> str:
   <rect width="{W}" height="{H}" rx="28" fill="url(#bg)"/>
   <rect width="{W}" height="{H}" rx="28" fill="url(#dots)"/>
   <rect width="{W}" height="{H}" rx="28" fill="url(#glow)"/>
-  <rect x="1" y="1" width="{W-2}" height="{H-2}" rx="27" fill="none" stroke="#26263f" stroke-width="2"/>
+  <rect x="1" y="1" width="{W-2}" height="{H-2}" rx="27" fill="none" stroke="#1d2b22" stroke-width="2"/>
   <rect x="1" y="1" width="{W-2}" height="{H-2}" rx="27" fill="none" stroke="url(#edge)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="{per*0.1:.0f} {per*0.9:.0f}">
     <animate attributeName="stroke-dashoffset" from="0" to="-{per}" dur="12s" repeatCount="indefinite"/></rect>
 
-  <text class="sans" x="60" y="78" font-size="36" font-weight="800" fill="#fafafa">GitHub activity</text>
-  <text class="sans" x="60" y="108" font-size="17" fill="{MUTED}">@gavicode · last 12 months · updated {today}</text>
+  <path d="M1 28 A27 27 0 0 1 28 1 H{W-28} A27 27 0 0 1 {W-1} 28 V44 H1 Z" fill="#0e1511"/>
+  <line x1="1" y1="44" x2="{W-1}" y2="44" stroke="#1d2b22"/>
+  <circle cx="30" cy="23" r="6.5" fill="#fb7185"/><circle cx="52" cy="23" r="6.5" fill="#fbbf24"/><circle cx="74" cy="23" r="6.5" fill="#4ade80"/>
+  <text class="mono" x="{W/2}" y="28" font-size="15" fill="{MUTED}" text-anchor="middle">gabriel@gavicode:~$ git log --since="1 year" --stat</text>
+  <text class="sans" x="60" y="90" font-size="30" font-weight="800" fill="#e6f3ea"><tspan fill="{GREEN}">#</tspan> GitHub activity</text>
+  <text class="sans" x="60" y="118" font-size="15" fill="{MUTED}">@gavicode · last 12 months · updated {today}</text>
   <g class="fade">
-    <rect x="1230" y="56" width="150" height="40" rx="20" fill="{INDIGO}" fill-opacity=".12" stroke="{INDIGO}" stroke-opacity=".6"/>
-    <text class="sans" x="1305" y="82" font-size="16" font-weight="700" fill="#e0e7ff" text-anchor="middle">{d['repos']} public repos</text>
-    <rect x="1394" y="56" width="146" height="40" rx="20" fill="#fbbf24" fill-opacity=".12" stroke="#fbbf24" stroke-opacity=".6"/>
-    <text class="sans" x="1467" y="82" font-size="16" font-weight="700" fill="#fde68a" text-anchor="middle">{f"★ {d['stars']} stars" if d['stars'] else f"{len(d['langs'])} languages"}</text>
+    <rect x="1180" y="66" width="180" height="40" rx="20" fill="{INDIGO}" fill-opacity=".12" stroke="{INDIGO}" stroke-opacity=".6"/>
+    <text class="sans" x="1270" y="92" font-size="15" font-weight="700" fill="#dcfce7" text-anchor="middle">{d['repos']} public repos</text>
+    <rect x="1374" y="66" width="166" height="40" rx="20" fill="#fbbf24" fill-opacity=".12" stroke="#fbbf24" stroke-opacity=".6"/>
+    <text class="sans" x="1457" y="92" font-size="15" font-weight="700" fill="#fde68a" text-anchor="middle">{f"★ {d['stars']} stars" if d['stars'] else f"{len(d['langs'])} languages"}</text>
   </g>
 
   {panel(60, 140, 460, 230)}
   <g class="fade">
     <text class="sans" x="90" y="184" font-size="17" fill="{MUTED}">Total contributions</text>
-    <text class="sans" x="88" y="256" font-size="72" font-weight="800" fill="#fafafa">{d['total']:,}</text>
+    <text class="sans" x="88" y="256" font-size="72" font-weight="800" fill="#e6f3ea">{d['total']:,}</text>
   </g>
   <path d="{area}" fill="url(#area)" class="fade" style="animation-delay:.8s"/>
   <path class="spark" d="{spark}" fill="none" stroke="{INDIGO_L}" stroke-width="2.5" stroke-linejoin="round"/>
   <text class="sans" x="90" y="356" font-size="14" fill="{GREEN}">{fmt_date(first)} → today</text>
 
   {panel(540, 140, 520, 230)}
-  <circle cx="{rcx}" cy="{rcy}" r="{rr}" fill="none" stroke="#24244a" stroke-width="14"/>
+  <circle cx="{rcx}" cy="{rcy}" r="{rr}" fill="none" stroke="#173323" stroke-width="14"/>
   <circle cx="{rcx}" cy="{rcy}" r="{rr}" fill="none" stroke="url(#ring)" stroke-width="14" stroke-linecap="round"
           stroke-dasharray="{circ:.1f}" stroke-dashoffset="{circ:.1f}" transform="rotate(-90 {rcx} {rcy})">
     <animate attributeName="stroke-dashoffset" from="{circ:.1f}" to="{circ*(1-frac):.1f}" dur="1.6s" begin=".2s" fill="freeze"/></circle>
   <circle class="shine" cx="{rcx}" cy="{rcy}" r="{rr+20}" fill="none" stroke="{INDIGO}" stroke-opacity=".3" stroke-dasharray="2 8"/>
-  <text class="sans" x="{rcx}" y="{rcy+14}" font-size="48" font-weight="800" fill="#fafafa" text-anchor="middle">{current}</text>
+  <text class="sans" x="{rcx}" y="{rcy+14}" font-size="48" font-weight="800" fill="#e6f3ea" text-anchor="middle">{current}</text>
   <text class="sans" x="{rcx}" y="{rcy+40}" font-size="14" fill="{MUTED}" text-anchor="middle">days</text>
   <g class="fade" style="animation-delay:.3s">
     <circle class="pulse" cx="800" cy="210" r="6" fill="{GREEN if current else MUTED}"/>
-    <text class="sans" x="816" y="217" font-size="24" font-weight="800" fill="#fafafa">Current streak</text>
+    <text class="sans" x="816" y="217" font-size="21" font-weight="800" fill="#e6f3ea">Current streak</text>
     <text class="sans" x="800" y="250" font-size="16" fill="{CYAN}">{('since ' + fmt_date(cur_start)) if current else 'starts with the next commit'}</text>
     <text class="sans" x="800" y="280" font-size="15" fill="{MUTED}">{'matches the longest one' if current and current >= longest else f'{max(longest-current,0)} days to beat the record'}</text>
   </g>
@@ -300,7 +304,7 @@ def build(d: dict) -> str:
   {panel(1080, 140, 460, 230)}
   <g class="fade" style="animation-delay:.2s">
     <text class="sans" x="1110" y="184" font-size="17" fill="{MUTED}">Longest streak</text>
-    <text class="sans" x="1108" y="270" font-size="80" font-weight="800" fill="#fafafa">{longest}<tspan font-size="26" fill="{MUTED}" font-weight="400"> days</tspan></text>
+    <text class="sans" x="1108" y="270" font-size="80" font-weight="800" fill="#e6f3ea">{longest}<tspan font-size="26" fill="{MUTED}" font-weight="400"> days</tspan></text>
     <text class="sans" x="1110" y="330" font-size="15" fill="{CYAN}">{fmt_date(l_start)} → {fmt_date(l_end)}</text>
   </g>
 
@@ -310,7 +314,7 @@ def build(d: dict) -> str:
   {panel(60, 714, 720, 260, "Top languages", f"{top_lang} {top_pct:.0f}%")}
   {''.join(legend)}
   {''.join(seg)}
-  <text class="sans" x="{dcx}" y="{dcy+8}" font-size="28" font-weight="800" fill="#fafafa" text-anchor="middle">{len(d['langs'])}</text>
+  <text class="sans" x="{dcx}" y="{dcy+8}" font-size="28" font-weight="800" fill="#e6f3ea" text-anchor="middle">{len(d['langs'])}</text>
   <text class="sans" x="{dcx}" y="{dcy+30}" font-size="13" fill="{MUTED}" text-anchor="middle">languages</text>
 
   {panel(800, 714, 740, 260, "What the year was made of")}
