@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+  <defs>
+    <radialGradient id="g" cx=".5" cy=".35" r=".7"><stop offset="0" stop-color="#1d1d3a"/><stop offset="1" stop-color="#0c0c18"/></radialGradient>
+    <style>
+      .halo { animation: halo 3.2s ease-in-out 2.40s infinite; transform-origin: 60px 60px; }
+      @keyframes halo { 0%,100% { opacity:.15; transform: scale(.94); } 50% { opacity:.55; transform: scale(1); } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+  </defs>
+  <circle class="halo" cx="60" cy="60" r="58" fill="#FF6719" fill-opacity=".18"/>
+  <circle cx="60" cy="60" r="52" fill="url(#g)" stroke="#2c2c4a" stroke-width="2"/>
+  <circle cx="60" cy="60" r="56" fill="none" stroke="#FF6719" stroke-width="3" stroke-linecap="round"
+          stroke-dasharray="105.6 246.3">
+    <animateTransform attributeName="transform" type="rotate" from="216 60 60" to="576 60 60" dur="6s" repeatCount="indefinite"/>
+  </circle>
+  <g transform="translate(38 38) scale(1.8333)"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z" fill="#FF6719"/></g>
+</svg>

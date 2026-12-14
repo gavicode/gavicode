@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import base64
 import html
+import json
 import math
 import random
 from pathlib import Path
@@ -415,6 +416,36 @@ def infra() -> str:
                "", style, body)
 
 
+# ---------------------------------------------------------------- redes
+# (nome, cor do ícone, cor do anel). Desenhos: Simple Icons (CC0), LinkedIn à parte.
+SOCIALS = [("youtube", "#FF0000", "#FF0000"), ("tiktok", "#ffffff", "#FE2C55"), ("instagram", "#E4405F", "#E4405F"),
+           ("threads", "#ffffff", "#a1a1aa"), ("x", "#ffffff", "#a1a1aa"), ("facebook", "#1877F2", "#1877F2"),
+           ("substack", "#FF6719", "#FF6719"), ("linkedin", "#3b8fe6", "#0A66C2")]
+
+
+def social_icon(path_d: str, color: str, ring: str, delay: float) -> str:
+    S, c, r = 120, 60, 52
+    circ = 2 * math.pi * (r + 4)
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{S}" height="{S}" viewBox="0 0 {S} {S}">
+  <defs>
+    <radialGradient id="g" cx=".5" cy=".35" r=".7"><stop offset="0" stop-color="#1d1d3a"/><stop offset="1" stop-color="#0c0c18"/></radialGradient>
+    <style>
+      .halo {{ animation: halo 3.2s ease-in-out {delay:.2f}s infinite; transform-origin: 60px 60px; }}
+      @keyframes halo {{ 0%,100% {{ opacity:.15; transform: scale(.94); }} 50% {{ opacity:.55; transform: scale(1); }} }}
+      @media (prefers-reduced-motion: reduce) {{ * {{ animation: none !important; }} }}
+    </style>
+  </defs>
+  <circle class="halo" cx="{c}" cy="{c}" r="{r+6}" fill="{ring}" fill-opacity=".18"/>
+  <circle cx="{c}" cy="{c}" r="{r}" fill="url(#g)" stroke="#2c2c4a" stroke-width="2"/>
+  <circle cx="{c}" cy="{c}" r="{r+4}" fill="none" stroke="{ring}" stroke-width="3" stroke-linecap="round"
+          stroke-dasharray="{circ*0.3:.1f} {circ*0.7:.1f}">
+    <animateTransform attributeName="transform" type="rotate" from="{delay*90:.0f} {c} {c}" to="{delay*90+360:.0f} {c} {c}" dur="6s" repeatCount="indefinite"/>
+  </circle>
+  <g transform="translate({c-22} {c-22}) scale({44/24:.4f})"><path d="{path_d}" fill="{color}"/></g>
+</svg>
+"""
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--avatar", required=True)
@@ -428,6 +459,10 @@ def main() -> None:
     (out / "infra.svg").write_text(infra(), encoding="utf-8")
     for slug, mono, lines, tags, pill, accent, live in PROJECTS:
         (out / "projects" / f"{slug}.svg").write_text(card(mono, slug, lines, tags, pill, accent, live), encoding="utf-8")
+    icons = json.loads((Path(__file__).parent / "social_icons.json").read_text(encoding="utf-8"))
+    (out / "social").mkdir(exist_ok=True)
+    for i, (name, color, ring) in enumerate(SOCIALS):
+        (out / "social" / f"{name}.svg").write_text(social_icon(icons[name], color, ring, i * 0.4), encoding="utf-8")
     print("ok")
 
 

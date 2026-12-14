@@ -7,15 +7,14 @@
 </p>
 
 <p align="center">
-  <a href="https://www.youtube.com/@gavicode"><img alt="YouTube" src="https://img.shields.io/badge/YouTube-%40GaviCode-FF0000?style=for-the-badge&logo=youtube&logoColor=white&labelColor=16161c" /></a>
-  <a href="https://www.tiktok.com/@gavicode"><img alt="TikTok" src="https://img.shields.io/badge/TikTok-%40GaviCode-FE2C55?style=for-the-badge&logo=tiktok&logoColor=white&labelColor=16161c" /></a>
-  <a href="https://www.instagram.com/gavicode/"><img alt="Instagram" src="https://img.shields.io/badge/Instagram-%40GaviCode-E4405F?style=for-the-badge&logo=instagram&logoColor=white&labelColor=16161c" /></a>
-  <a href="https://www.threads.com/@gavicode"><img alt="Threads" src="https://img.shields.io/badge/Threads-%40GaviCode-52525b?style=for-the-badge&logo=threads&logoColor=white&labelColor=16161c" /></a>
-  <br />
-  <a href="https://x.com/gavicode"><img alt="X" src="https://img.shields.io/badge/X-%40GaviCode-52525b?style=for-the-badge&logo=x&logoColor=white&labelColor=16161c" /></a>
-  <a href="https://www.facebook.com/gavicode"><img alt="Facebook" src="https://img.shields.io/badge/Facebook-%40GaviCode-1877F2?style=for-the-badge&logo=facebook&logoColor=white&labelColor=16161c" /></a>
-  <a href="https://gavicode.substack.com"><img alt="Substack" src="https://img.shields.io/badge/Substack-%40GaviCode-FF6719?style=for-the-badge&logo=substack&logoColor=white&labelColor=16161c" /></a>
-  <a href="https://www.linkedin.com/in/gabrielvsouza/"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-gabrielvsouza-0A66C2?style=for-the-badge&labelColor=16161c&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTTIwLjQ0NyAyMC40NTJoLTMuNTU0di01LjU2OWMwLTEuMzI4LS4wMjctMy4wMzctMS44NTItMy4wMzctMS44NTMgMC0yLjEzNiAxLjQ0NS0yLjEzNiAyLjkzOXY1LjY2N0g5LjM1MVY5aDMuNDE0djEuNTYxaC4wNDZjLjQ3Ny0uOTEzIDEuNjM3LTEuODUgMy4zNy0xLjg1IDMuNjAxIDAgNC4yNjcgMi4zNyA0LjI2NyA1LjQ1NXY2LjI4NnpNNS4zMzcgNy40MzNhMi4wNjQgMi4wNjQgMCAxIDEgMC00LjEyOCAyLjA2NCAyLjA2NCAwIDAgMSAwIDQuMTI4em0xLjc4MiAxMy4wMTlIMy41NTVWOWgzLjU2NHYxMS40NTJ6TTIyLjIyNSAwSDEuNzcxQy43OTIgMCAwIC43NzQgMCAxLjcyOXYyMC41NDJDMCAyMy4yMjcuNzkyIDI0IDEuNzcxIDI0aDIwLjQ1MUMyMy4yIDI0IDI0IDIzLjIyNyAyNCAyMi4yNzFWMS43MjlDMjQgLjc3NCAyMy4yIDAgMjIuMjIyIDB6Ii8+PC9zdmc+" /></a>
+  <a href="https://www.youtube.com/@gavicode" title="YouTube"><img src="assets/social/youtube.svg" width="58" alt="YouTube" /></a>&nbsp;
+  <a href="https://www.tiktok.com/@gavicode" title="TikTok"><img src="assets/social/tiktok.svg" width="58" alt="TikTok" /></a>&nbsp;
+  <a href="https://www.instagram.com/gavicode/" title="Instagram"><img src="assets/social/instagram.svg" width="58" alt="Instagram" /></a>&nbsp;
+  <a href="https://www.threads.com/@gavicode" title="Threads"><img src="assets/social/threads.svg" width="58" alt="Threads" /></a>&nbsp;
+  <a href="https://x.com/gavicode" title="X"><img src="assets/social/x.svg" width="58" alt="X" /></a>&nbsp;
+  <a href="https://www.facebook.com/gavicode" title="Facebook"><img src="assets/social/facebook.svg" width="58" alt="Facebook" /></a>&nbsp;
+  <a href="https://gavicode.substack.com" title="Substack"><img src="assets/social/substack.svg" width="58" alt="Substack" /></a>&nbsp;
+  <a href="https://www.linkedin.com/in/gabrielvsouza/" title="LinkedIn"><img src="assets/social/linkedin.svg" width="58" alt="LinkedIn" /></a>&nbsp;
 </p>
 
 <img src="assets/focus.svg" width="100%" alt="Automation, security and data" />

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+  <defs>
+    <radialGradient id="g" cx=".5" cy=".35" r=".7"><stop offset="0" stop-color="#1d1d3a"/><stop offset="1" stop-color="#0c0c18"/></radialGradient>
+    <style>
+      .halo { animation: halo 3.2s ease-in-out 1.60s infinite; transform-origin: 60px 60px; }
+      @keyframes halo { 0%,100% { opacity:.15; transform: scale(.94); } 50% { opacity:.55; transform: scale(1); } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+  </defs>
+  <circle class="halo" cx="60" cy="60" r="58" fill="#a1a1aa" fill-opacity=".18"/>
+  <circle cx="60" cy="60" r="52" fill="url(#g)" stroke="#2c2c4a" stroke-width="2"/>
+  <circle cx="60" cy="60" r="56" fill="none" stroke="#a1a1aa" stroke-width="3" stroke-linecap="round"
+          stroke-dasharray="105.6 246.3">
+    <animateTransform attributeName="transform" type="rotate" from="144 60 60" to="504 60 60" dur="6s" repeatCount="indefinite"/>
+  </circle>
+  <g transform="translate(38 38) scale(1.8333)"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z" fill="#ffffff"/></g>
+</svg>
