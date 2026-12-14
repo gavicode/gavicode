@@ -27,3 +27,7 @@ jobs:
           grep -q "Sales Retransmission" README.md
           grep -q "Warehouse Picking" README.md
           grep -q "Resumo em Português" README.md
+          grep -q "youtube.com/@gavicode" README.md
+          grep -q "gavicode.substack.com" README.md
+          grep -q "LATEST:START" README.md
+          grep -q "LATEST:END" README.md
