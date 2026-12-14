@@ -72,11 +72,7 @@
 
 ## 🛠️ Stack
 
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=py,ts,js,nodejs,nextjs,react,cs,dotnet,powershell,bash,fastapi&theme=dark" alt="Python, TypeScript, JavaScript, Node.js, Next.js, React, C#, .NET, PowerShell, Bash, FastAPI" />
-  <br />
-  <img src="https://skillicons.dev/icons?i=postgres,mysql,sqlite,prisma,docker,nginx,linux,windows,githubactions,gcp,git&theme=dark" alt="PostgreSQL, MySQL, SQLite, Prisma, Docker, Nginx, Linux, Windows, GitHub Actions, Google Cloud, Git" />
-</p>
+<img src="assets/stack.svg" width="100%" alt="Stack: Python, TypeScript, JavaScript, C#, PowerShell, Bash, SQL Server, PostgreSQL, Docker, Windows Server, Active Directory, Linux, LGPD, GDPR, DPO, OWASP Top 10, MITRE ATT&amp;CK and more" />
 
 ## 🎬 Latest videos & posts
 

@@ -513,6 +513,130 @@ def follow_banner() -> str:
     return svg(W, H, "Siga @GaviCode nas redes sociais", defs, style, body)
 
 
+# ---------------------------------------------------------------- pilha
+def _custom(kind: str, c: str) -> str:
+    """Símbolos próprios (24x24) para o que não tem logo oficial."""
+    if kind == "ad":
+        return (f'<path d="M12 6.5 L5.5 17.5 M12 6.5 L18.5 17.5 M5.5 17.5 H18.5" stroke="{c}" stroke-width="1.8" fill="none"/>'
+                f'<circle cx="12" cy="5" r="3.2" fill="{c}"/><circle cx="5" cy="18.5" r="3.2" fill="{c}"/><circle cx="19" cy="18.5" r="3.2" fill="{c}"/>')
+    if kind == "lgpd":
+        return (f'<path d="M12 1 L21 4.8 V11 C21 17 17.2 21.4 12 23 C6.8 21.4 3 17 3 11 V4.8 Z" fill="{c}"/>'
+                '<path d="M7.5 12 L10.8 15.2 L16.8 8.8" stroke="#FFDF00" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')
+    if kind == "gdpr":
+        dots = "".join(f'<circle cx="{12+7.6*math.cos(i*math.pi/6):.2f}" cy="{12+7.6*math.sin(i*math.pi/6):.2f}" r="1.35" fill="#FFCC00"/>' for i in range(12))
+        return f'<circle cx="12" cy="12" r="11.5" fill="{c}"/>{dots}'
+    if kind == "dpo":
+        return (f'<path d="M12 1 L21 4.8 V11 C21 17 17.2 21.4 12 23 C6.8 21.4 3 17 3 11 V4.8 Z" fill="{c}"/>'
+                '<circle cx="12" cy="10" r="2.6" fill="#0d0d1a"/><path d="M10.8 11.5 H13.2 L14 17 H10 Z" fill="#0d0d1a"/>')
+    if kind == "lock":
+        return (f'<path d="M7 10 V7.5 A5 5 0 0 1 17 7.5 V10" stroke="{c}" stroke-width="2.4" fill="none"/>'
+                f'<rect x="4" y="10" width="16" height="12" rx="3" fill="{c}"/><circle cx="12" cy="15.5" r="1.9" fill="#0d0d1a"/>')
+    if kind == "key":
+        return (f'<circle cx="7.5" cy="12" r="5" stroke="{c}" stroke-width="2.6" fill="none"/>'
+                f'<path d="M12.5 12 H22 M18.5 12 V16 M21.5 12 V15" stroke="{c}" stroke-width="2.6" fill="none" stroke-linecap="round"/>')
+    if kind == "dfir":
+        return (f'<circle cx="10" cy="10" r="6.5" stroke="{c}" stroke-width="2.6" fill="none"/>'
+                f'<path d="M15 15 L21.5 21.5" stroke="{c}" stroke-width="3" stroke-linecap="round"/>'
+                f'<path d="M7 10 H8.5 L9.5 7.5 L11 12.5 L12 10 H13" stroke="{c}" stroke-width="1.4" fill="none"/>')
+    # texto curto dentro de um quadro (GLPI, ATT&CK, OData)
+    size = {"GLPI": 7.4, "ATT&CK": 5.4, "OData": 6.6}.get(kind, 7)
+    return (f'<rect x="1" y="4" width="22" height="16" rx="4" fill="none" stroke="{c}" stroke-width="1.8"/>'
+            f'<text x="12" y="{12+size*0.36:.1f}" font-size="{size}" font-weight="800" fill="{c}" text-anchor="middle" '
+            f'style="{SANS}">{esc(kind)}</text>')
+
+
+STACK = [
+    ("Languages", "#60a5fa", [
+        ("Python", "python", "#4B8BBE"), ("TypeScript", "typescript", "#3178C6"), ("JavaScript", "javascript", "#F7DF1E"),
+        ("C#", "csharp", "#A179DC"), ("PowerShell", "powershell", "#5391FE"), ("Bash", "gnubash", "#4EAA25"),
+        ("HTML5", "html5", "#E34F26"), ("CSS", "css", "#8b5cf6")]),
+    ("Web & back-end", CYAN, [
+        ("Node.js", "nodedotjs", "#5FA04E"), ("Next.js", "nextdotjs", "#ffffff"), ("React", "react", "#61DAFB"),
+        ("FastAPI", "fastapi", "#009688"), (".NET 8", "dotnet", "#7C5CE0"), ("Prisma", "prisma", "#e2e8f0"),
+        ("Playwright", "playwright", "#2EAD33")]),
+    ("Data", "#f87171", [
+        ("SQL Server", "microsoftsqlserver", "#CC2927"), ("PostgreSQL", "postgresql", "#4169E1"), ("MySQL", "mysql", "#00a8d6"),
+        ("SQLite", "sqlite", "#3d9bd8"), ("OData APIs", "@OData", "#f59e0b")]),
+    ("Infra & ops", GREEN, [
+        ("Windows Server", "windows", "#0078D4"), ("Active Directory", "@ad", "#3b9cff"), ("Linux", "linux", "#FCC624"),
+        ("Docker", "docker", "#2496ED"), ("Nginx", "nginx", "#009639"), ("GitHub Actions", "githubactions", "#2088FF"),
+        ("Google Cloud", "googlecloud", "#4285F4"), ("GLPI · ITSM", "@GLPI", "#fb923c"), ("Git", "git", "#F05032")]),
+    ("Security & privacy", PINK, [
+        ("LGPD", "@lgpd", "#009C3B"), ("GDPR", "@gdpr", "#003399"), ("DPO", "@dpo", "#8b5cf6"),
+        ("OWASP Top 10", "owasp", "#ffffff"), ("MITRE ATT&CK", "@ATT&CK", "#f43f5e"), ("Zero-trust DLP", "@lock", "#ef4444"),
+        ("Least privilege", "@key", "#f59e0b"), ("DFIR", "@dfir", "#22d3ee")]),
+]
+
+
+def stack(icons: dict) -> str:
+    TW, TH, GAP = 126, 118, 10
+    X0, LBL = 330, 60
+    ROW = 150
+    TOP = 140
+    W = 1600
+    H = TOP + ROW * len(STACK) + 20
+    rows = []
+    n = 0
+    for r, (cat, accent, items) in enumerate(STACK):
+        y = TOP + r * ROW
+        rows.append(f"""
+  <g class="in" style="animation-delay:{r*0.12:.2f}s">
+    <rect x="40" y="{y-8}" width="{W-80}" height="{ROW-12}" rx="22" fill="#11112a" fill-opacity=".7" stroke="#24243f"/>
+    <rect x="40" y="{y+20}" width="4" height="{ROW-68}" rx="2" fill="{accent}"/>
+    <text class="mono" x="{LBL+8}" y="{y+40}" font-size="15" fill="{accent}" letter-spacing="2">{r+1:02d}</text>
+    <text class="sans" x="{LBL+8}" y="{y+74}" font-size="25" font-weight="800" fill="#fafafa">{esc(cat)}</text>
+    <circle class="pulse" cx="{LBL+14}" cy="{y+101}" r="5" fill="{accent}" style="animation-delay:{r*0.3:.1f}s"/>
+    <text class="sans" x="{LBL+28}" y="{y+107}" font-size="16" fill="{MUTED}">{len(items)} tools</text>
+    <clipPath id="rc{r}"><rect x="{X0}" y="{y}" width="{W-60-X0}" height="{TH}" rx="18"/></clipPath>
+    <g clip-path="url(#rc{r})"><rect class="sweep" x="{X0}" y="{y}" width="140" height="{TH}" fill="url(#sw)" style="animation-delay:{r*0.9:.1f}s"/></g>
+  </g>""")
+        for c, (label, key, color) in enumerate(items):
+            x = X0 + c * (TW + GAP)
+            if key.startswith("@"):
+                glyph = _custom(key[1:], color)
+            else:
+                glyph = f'<path d="{icons[key]}" fill="{color}"/>'
+            fs = 15 if len(label) <= 13 else 13.5
+            rows.append(f"""
+  <g class="in" style="animation-delay:{0.15+n*0.035:.2f}s">
+    <rect x="{x}" y="{y}" width="{TW}" height="{TH}" rx="18" fill="#16162e" stroke="#2c2c4a"/>
+    <rect class="hl" x="{x}" y="{y}" width="{TW}" height="{TH}" rx="18" fill="{color}" fill-opacity=".1" stroke="{color}" stroke-width="2"
+          style="animation-delay:{c*0.32+r*0.5:.2f}s"/>
+    <g class="bob" style="animation-delay:{(c*0.4+r*0.7)%3:.2f}s">
+      <g transform="translate({x+TW/2-21} {y+20}) scale({42/24:.4f})">{glyph}</g>
+    </g>
+    <text class="sans" x="{x+TW/2}" y="{y+TH-18}" font-size="{fs}" font-weight="600" fill="#e4e4e7" text-anchor="middle">{esc(label)}</text>
+  </g>""")
+            n += 1
+
+    defs = f"""
+    <linearGradient id="sw" x1="0" x2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".07"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="top" cx=".5" cy="0" r=".6"><stop offset="0" stop-color="#6366f1" stop-opacity=".25"/><stop offset="1" stop-color="#6366f1" stop-opacity="0"/></radialGradient>"""
+    style = """
+      .in { opacity:0; animation: in .7s cubic-bezier(.2,.8,.2,1) forwards; }
+      @keyframes in { from { opacity:0; transform: translateY(14px); } to { opacity:1; transform:none; } }
+      .hl { opacity:0; animation: hl 6s ease-in-out infinite; }
+      @keyframes hl { 0%,100% { opacity:0; } 8%,16% { opacity:1; } 30% { opacity:0; } }
+      .bob { animation: bob 3s ease-in-out infinite; }
+      @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+      .sweep { animation: sweep 5s ease-in-out infinite; }
+      @keyframes sweep { 0% { transform: translateX(-160px); opacity:0; } 10% { opacity:1; } 70% { transform: translateX(1250px); opacity:1; } 71%,100% { opacity:0; } }"""
+    total = sum(len(i) for _, _, i in STACK)
+    body = f"""{frame(W, H, 13)}
+  <rect width="{W}" height="{H}" rx="28" fill="url(#top)"/>
+  <text class="mono" x="60" y="64" font-size="15" fill="{DIM}" letter-spacing="3">STACK · WHAT I USE AND HAVE SHIPPED WITH</text>
+  <text class="sans" x="60" y="104" font-size="34" font-weight="800" fill="#fafafa">What I work with</text>
+  <g>
+    <rect x="{W-260}" y="66" width="200" height="42" rx="21" fill="{INDIGO}" fill-opacity=".12" stroke="{INDIGO}" stroke-opacity=".6"/>
+    <circle class="pulse" cx="{W-236}" cy="87" r="6" fill="{GREEN}"/>
+    <text class="sans" x="{W-218}" y="93" font-size="17" font-weight="700" fill="#e0e7ff">{total} technologies</text>
+  </g>
+  {''.join(rows)}"""
+    return svg(W, H, "Stack: " + ", ".join(l for _, _, it in STACK for l, _, _ in it), defs, style, body)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--avatar", required=True)
@@ -531,6 +655,8 @@ def main() -> None:
     for i, (name, bg, fg, glow) in enumerate(SOCIALS):
         (out / "social" / f"{name}.svg").write_text(social_icon(icons[name], bg, fg, glow, i * 0.25), encoding="utf-8")
     (out / "follow.svg").write_text(follow_banner(), encoding="utf-8")
+    stack_icons = json.loads((Path(__file__).parent / "stack_icons.json").read_text(encoding="utf-8"))
+    (out / "stack.svg").write_text(stack(stack_icons), encoding="utf-8")
     print("ok")
 
 
