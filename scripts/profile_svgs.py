@@ -1,0 +1,435 @@
+"""Gera as imagens animadas fixas do perfil (abertura, faixa, cartões, mapa).
+
+Tudo é SVG com CSS + SMIL, sem fonte nem imagem externa (o GitHub serve as
+imagens por um proxy que bloqueia recursos de fora). O avatar vai embutido.
+
+Uso:  python scripts/profile_svgs.py --avatar caminho/avatar.jpg --out assets
+"""
+
+from __future__ import annotations
+
+import argparse
+import base64
+import html
+import math
+import random
+from pathlib import Path
+
+SANS = "font-family:'Segoe UI',Inter,'Helvetica Neue',Helvetica,Arial,sans-serif"
+MONO = "font-family:ui-monospace,SFMono-Regular,'Cascadia Code','JetBrains Mono',Menlo,Consolas,monospace"
+
+BG0, BG1 = "#0a0a14", "#11112a"
+LINE = "#26263f"
+MUTED = "#a1a1aa"
+DIM = "#71717a"
+INDIGO, INDIGO_L = "#818cf8", "#a5b4fc"
+CYAN, PINK, GREEN = "#22d3ee", "#f472b6", "#34d399"
+
+
+def esc(s: str) -> str:
+    return html.escape(s, quote=True)
+
+
+def tw(text: str, size: float, k: float = 0.56) -> float:
+    """Largura aproximada de um texto (sem medir fonte)."""
+    return len(text) * size * k
+
+
+def base_defs() -> str:
+    return f"""
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="{BG0}"/><stop offset="1" stop-color="{BG1}"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="{CYAN}"/><stop offset=".5" stop-color="{INDIGO}"/><stop offset="1" stop-color="{PINK}"/>
+    </linearGradient>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="{INDIGO_L}" fill-opacity=".08"/>
+    </pattern>"""
+
+
+def frame(w: int, h: int, period: float = 9) -> str:
+    """Fundo, pontinhos, borda fixa e um traço de luz correndo pela borda."""
+    per = 2 * (w + h)
+    return f"""
+  <rect width="{w}" height="{h}" rx="28" fill="url(#bg)"/>
+  <rect width="{w}" height="{h}" rx="28" fill="url(#dots)"/>
+  <rect x="1" y="1" width="{w-2}" height="{h-2}" rx="27" fill="none" stroke="{LINE}" stroke-width="2"/>
+  <rect x="1" y="1" width="{w-2}" height="{h-2}" rx="27" fill="none" stroke="url(#edge)" stroke-width="2.5"
+        stroke-linecap="round" stroke-dasharray="{per*0.12:.0f} {per*0.88:.0f}">
+    <animate attributeName="stroke-dashoffset" from="0" to="-{per}" dur="{period}s" repeatCount="indefinite"/>
+  </rect>"""
+
+
+def constellation(w: int, h: int, n: int, seed: int, opacity: float = 1.0, avoid: tuple | None = None) -> str:
+    rnd = random.Random(seed)
+    pts = [(rnd.uniform(30, w - 30), rnd.uniform(30, h - 30)) for _ in range(n)]
+    if avoid:  # não deixa ponto cair em cima do texto
+        ax0, ay0, ax1, ay1 = avoid
+        pts = [(x, y) for x, y in pts if not (ax0 < x < ax1 and ay0 < y < ay1)]
+    out = []
+    for i, (x1, y1) in enumerate(pts):
+        for x2, y2 in pts[i + 1:]:
+            if math.dist((x1, y1), (x2, y2)) < 175:
+                out.append(f'<line x1="{x1:.0f}" y1="{y1:.0f}" x2="{x2:.0f}" y2="{y2:.0f}" stroke="{INDIGO}" stroke-opacity=".11"/>')
+    for i, (x, y) in enumerate(pts):
+        c = rnd.choice([INDIGO_L, CYAN, PINK, INDIGO_L])
+        out.append(f'<circle class="tw" cx="{x:.0f}" cy="{y:.0f}" r="{rnd.uniform(1.4, 2.6):.1f}" fill="{c}" '
+                   f'style="animation-delay:{rnd.uniform(0, 5):.2f}s"/>')
+    return f'<g opacity="{opacity}">' + "".join(out) + "</g>"
+
+
+def svg(w: int, h: int, title: str, defs: str, style: str, body: str) -> str:
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-labelledby="t">
+  <title id="t">{esc(title)}</title>
+  <defs>{base_defs()}{defs}
+    <style>
+      .sans {{ {SANS}; }} .mono {{ {MONO}; }}
+      .tw {{ animation: tw 5s ease-in-out infinite; }}
+      @keyframes tw {{ 0%,100% {{ opacity:.25; }} 50% {{ opacity:1; }} }}
+      .pulse {{ animation: pulse 1.8s ease-in-out infinite; }}
+      @keyframes pulse {{ 0%,100% {{ opacity:1; }} 50% {{ opacity:.3; }} }}
+      {style}
+      @media (prefers-reduced-motion: reduce) {{ * {{ animation: none !important; }} }}
+    </style>
+  </defs>{body}
+</svg>
+"""
+
+
+# ---------------------------------------------------------------- abertura
+def hero(avatar_b64: str) -> str:
+    W, H = 1600, 640
+    roles = [
+        "&gt; automating what breaks twice",
+        "&gt; watching ~400 machines, 24/7",
+        "&gt; shipping open-source tools",
+        "&gt; privacy by design · LGPD / GDPR",
+    ]
+    role_cycle = 4 * len(roles)
+    role_txt = "".join(
+        f'<text class="role mono" x="92" y="352" font-size="25" fill="{CYAN}" style="animation-delay:{i*4}s">{r}</text>'
+        for i, r in enumerate(roles)
+    )
+
+    chips = [("Python", "#60a5fa"), ("TypeScript", "#3b82f6"), ("C# / .NET", "#a78bfa"), ("SQL Server", "#f87171"),
+             ("PowerShell", "#38bdf8"), ("Docker", CYAN), ("Active Directory", INDIGO), ("LGPD / GDPR", GREEN)]
+    chip_svg, x, y = [], 92, 392
+    for i, (name, color) in enumerate(chips):
+        cw = tw(name, 18, 0.55) + 52
+        if x + cw > 960:
+            x, y = 92, y + 54
+        chip_svg.append(f"""
+    <g>
+      <rect x="{x}" y="{y}" width="{cw:.0f}" height="40" rx="20" fill="#15152b" stroke="#2c2c4a"/>
+      <rect class="hl" x="{x}" y="{y}" width="{cw:.0f}" height="40" rx="20" fill="{color}" fill-opacity=".12" stroke="{color}" stroke-width="1.6" style="animation-delay:{i*0.8:.1f}s"/>
+      <circle cx="{x+22}" cy="{y+20}" r="5" fill="{color}"/>
+      <text class="sans" x="{x+36}" y="{y+26}" font-size="18" fill="#e4e4e7">{esc(name)}</text>
+    </g>""")
+        x += cw + 12
+
+    stats = [("15+", "open-source tools", INDIGO, "&lt;/&gt;"), ("~400", "machines monitored", CYAN, "▣"),
+             ("~80", "sites in production", PINK, "◎")]
+    st_svg = []
+    for i, (num, label, color, glyph) in enumerate(stats):
+        sx = 92 + i * 290
+        st_svg.append(f"""
+    <g class="rise" style="animation-delay:{0.3+i*0.2:.1f}s">
+      <rect x="{sx}" y="528" width="58" height="58" rx="16" fill="{color}" fill-opacity=".13" stroke="{color}" stroke-opacity=".7"/>
+      <text class="mono" x="{sx+29}" y="565" font-size="20" font-weight="700" fill="{color}" text-anchor="middle">{glyph}</text>
+      <text class="sans" x="{sx+76}" y="560" font-size="38" font-weight="800" fill="#fafafa">{num}</text>
+      <text class="sans" x="{sx+78}" y="584" font-size="16" fill="{MUTED}">{label}</text>
+    </g>""")
+
+    cx, cy, r = 1255, 300, 178
+    style = f"""
+      .role {{ opacity:0; animation: role {role_cycle}s infinite; }}
+      @keyframes role {{ 0%,23% {{ opacity:1; }} 25%,100% {{ opacity:0; }} }}
+      .type {{ animation: type 4s steps(36) infinite; }}
+      @keyframes type {{ 0% {{ width:0; }} 40%,88% {{ width:760px; }} 100% {{ width:0; }} }}
+      .caret {{ animation: blink 1s steps(1) infinite; }}
+      @keyframes blink {{ 50% {{ opacity:0; }} }}
+      .hl {{ opacity:0; animation: hl 6.4s ease-in-out infinite; }}
+      @keyframes hl {{ 0%,100% {{ opacity:0; }} 6%,14% {{ opacity:1; }} 24% {{ opacity:0; }} }}
+      .rise {{ opacity:0; animation: rise .9s ease-out forwards; }}
+      @keyframes rise {{ from {{ opacity:0; transform: translateY(14px); }} to {{ opacity:1; transform:none; }} }}
+      .float {{ animation: float 6s ease-in-out infinite; }}
+      @keyframes float {{ 0%,100% {{ transform: translateY(0); }} 50% {{ transform: translateY(-8px); }} }}"""
+
+    defs = f"""
+    <radialGradient id="glowR" cx="{cx/W:.3f}" cy="{cy/H:.3f}" r=".42">
+      <stop offset="0" stop-color="#6366f1" stop-opacity=".42"/><stop offset="1" stop-color="#6366f1" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowL" cx="0" cy="1" r=".6">
+      <stop offset="0" stop-color="{CYAN}" stop-opacity=".16"/><stop offset="1" stop-color="{CYAN}" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="name" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#e0e7ff"/><stop offset="1" stop-color="{INDIGO_L}"/>
+    </linearGradient>
+    <clipPath id="av"><circle cx="{cx}" cy="{cy}" r="{r}"/></clipPath>
+    <clipPath id="typing"><rect class="type" x="88" y="322" width="0" height="42"/></clipPath>"""
+
+    body = f"""{frame(W, H, 10)}
+  <rect width="{W}" height="{H}" rx="28" fill="url(#glowR)"/>
+  <rect width="{W}" height="{H}" rx="28" fill="url(#glowL)"/>
+  {constellation(W, H, 44, 7, .9, (60, 60, 1000, 610))}
+
+  <g class="rise">
+    <rect x="92" y="78" width="300" height="40" rx="20" fill="{GREEN}" fill-opacity=".1" stroke="{GREEN}" stroke-opacity=".6"/>
+    <circle class="pulse" cx="116" cy="98" r="6" fill="{GREEN}"/>
+    <text class="sans" x="132" y="104" font-size="17" font-weight="600" fill="#d1fae5">Open to remote projects</text>
+  </g>
+
+  <text class="sans" x="88" y="228" font-size="100" font-weight="800" fill="url(#name)" letter-spacing="-2">Gabriel Souza</text>
+  <text class="sans" x="92" y="284" font-size="28" fill="{INDIGO_L}">IT Automation · DevOps · Security &amp; Privacy (DPO)</text>
+
+  <g clip-path="url(#typing)">{role_txt}</g>
+  {''.join(chip_svg)}
+  {''.join(st_svg)}
+
+  <g class="float">
+    <circle cx="{cx}" cy="{cy}" r="{r+48}" fill="none" stroke="{INDIGO}" stroke-opacity=".35" stroke-dasharray="3 11">
+      <animateTransform attributeName="transform" type="rotate" from="0 {cx} {cy}" to="360 {cx} {cy}" dur="60s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="{cx}" cy="{cy}" r="{r+24}" fill="none" stroke="url(#edge)" stroke-width="4" stroke-linecap="round"
+            stroke-dasharray="{2*math.pi*(r+24)*0.28:.0f} {2*math.pi*(r+24)*0.72:.0f}">
+      <animateTransform attributeName="transform" type="rotate" from="360 {cx} {cy}" to="0 {cx} {cy}" dur="9s" repeatCount="indefinite"/>
+    </circle>
+    <g><circle cx="{cx+r+48}" cy="{cy}" r="7" fill="{CYAN}"/><circle cx="{cx+r+48}" cy="{cy}" r="14" fill="{CYAN}" fill-opacity=".2"/>
+      <animateTransform attributeName="transform" type="rotate" from="0 {cx} {cy}" to="360 {cx} {cy}" dur="14s" repeatCount="indefinite"/></g>
+    <g><circle cx="{cx-r-48}" cy="{cy}" r="5" fill="{PINK}"/>
+      <animateTransform attributeName="transform" type="rotate" from="0 {cx} {cy}" to="-360 {cx} {cy}" dur="20s" repeatCount="indefinite"/></g>
+    <circle cx="{cx}" cy="{cy}" r="{r+3}" fill="#0b0b16" stroke="#2c2c4a" stroke-width="6"/>
+    <image href="data:image/jpeg;base64,{avatar_b64}" x="{cx-r}" y="{cy-r}" width="{2*r}" height="{2*r}" clip-path="url(#av)" preserveAspectRatio="xMidYMid slice"/>
+  </g>
+  <g class="rise" style="animation-delay:.6s">
+    <rect x="{cx-118}" y="548" width="236" height="48" rx="24" fill="#12122a" stroke="{INDIGO}" stroke-opacity=".7"/>
+    <circle class="pulse" cx="{cx-90}" cy="572" r="6" fill="{PINK}"/>
+    <text class="sans" x="{cx+8}" y="579" font-size="21" font-weight="700" fill="#fafafa" text-anchor="middle">@GaviCode</text>
+  </g>"""
+    return svg(W, H, "Gabriel Souza (@GaviCode): IT automation, DevOps, security and privacy", defs, style, body)
+
+
+# ---------------------------------------------------------------- faixa
+def focus() -> str:
+    W, H = 1600, 300
+    title = "AUTOMATION · SECURITY · DATA"
+    sub = "PYTHON  /  TYPESCRIPT  /  SQL SERVER  /  POWERSHELL  /  ACTIVE DIRECTORY  /  LGPD"
+    defs = f"""
+    <linearGradient id="shine" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="700" y2="0" spreadMethod="reflect">
+      <stop offset="0" stop-color="{INDIGO_L}"/><stop offset=".45" stop-color="#ffffff"/><stop offset=".55" stop-color="#ffffff"/><stop offset="1" stop-color="{CYAN}"/>
+      <animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="1400 0" dur="6s" repeatCount="indefinite"/>
+    </linearGradient>
+    <linearGradient id="sweep" x1="0" x2="1">
+      <stop offset="0" stop-color="{CYAN}" stop-opacity="0"/><stop offset=".5" stop-color="{CYAN}" stop-opacity=".22"/><stop offset="1" stop-color="{CYAN}" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="mid" cx=".5" cy=".5" r=".55">
+      <stop offset="0" stop-color="#6366f1" stop-opacity=".3"/><stop offset="1" stop-color="#6366f1" stop-opacity="0"/>
+    </radialGradient>"""
+
+    circuits = []
+    left = ["M0 70 H110 L150 110 H250", "M0 150 H230", "M0 230 H120 L160 190 H250"]
+    for i, d in enumerate(left):
+        mirrored = d.replace("M0", f"M{W}")
+        # espelha: x -> W - x
+        parts = []
+        for tok in d.split():
+            if tok[0] in "MHL":
+                cmd, nums = tok[0], tok[1:]
+                if cmd == "H":
+                    parts.append(f"H{W-float(nums):.0f}")
+                else:
+                    parts.append(f"{cmd}{W-float(nums):.0f}")
+            else:
+                parts.append(tok)
+        mirrored = " ".join(parts)
+        for j, path in enumerate((d, mirrored)):
+            pid = f"c{i}{j}"
+            color = [CYAN, PINK, INDIGO_L][i]
+            circuits.append(f"""
+    <path id="{pid}" d="{path}" fill="none" stroke="{color}" stroke-opacity=".28" stroke-width="2"/>
+    <circle r="4.5" fill="{color}"><animateMotion dur="{2.4+i*0.5:.1f}s" begin="{j*0.7+i*0.3:.1f}s" repeatCount="indefinite"><mpath href="#{pid}"/></animateMotion></circle>""")
+    ends = []
+    for y in (110, 150, 190):
+        ends.append(f'<circle cx="252" cy="{y}" r="5" fill="none" stroke="{INDIGO_L}" stroke-width="2"/>'
+                    f'<circle cx="{W-252}" cy="{y}" r="5" fill="none" stroke="{INDIGO_L}" stroke-width="2"/>')
+
+    style = ".scan { animation: scan 5s linear infinite; } @keyframes scan { from { transform: translateX(-200px); } to { transform: translateX(1700px); } }"
+    body = f"""{frame(W, H, 12)}
+  <rect width="{W}" height="{H}" rx="28" fill="url(#mid)"/>
+  {constellation(W, H, 22, 3, .6)}
+  {''.join(circuits)}{''.join(ends)}
+  <rect class="scan" x="0" y="0" width="180" height="{H}" fill="url(#sweep)"/>
+  <text class="sans" x="{W/2}" y="160" font-size="66" font-weight="800" fill="url(#shine)" text-anchor="middle" letter-spacing="3">{esc(title)}</text>
+  <text class="mono" x="{W/2}" y="214" font-size="17" fill="{MUTED}" text-anchor="middle" letter-spacing="2">{esc(sub)}</text>
+  <rect x="{W/2-90}" y="236" width="180" height="3" rx="1.5" fill="url(#edge)"/>"""
+    return svg(W, H, "Automation, security and data", defs, style, body)
+
+
+# ---------------------------------------------------------------- cartões
+def card(mono: str, title: str, lines: list[str], tags: list[str], pill: str, accent: str, live: bool) -> str:
+    W, H = 780, 360
+    per = 2 * (W + H)
+    pill_w = tw(pill, 15, 0.62) + 46
+    tag_svg, x = [], 40
+    for t in tags:
+        cw = tw(t, 15, 0.55) + 28
+        tag_svg.append(f'<rect x="{x}" y="290" width="{cw:.0f}" height="34" rx="17" fill="#17172e" stroke="#2c2c4a"/>'
+                       f'<text class="sans" x="{x+14}" y="312" font-size="15" fill="#d4d4d8">{esc(t)}</text>')
+        x += cw + 10
+    text_lines = "".join(
+        f'<text class="sans" x="40" y="{212+i*32}" font-size="21" fill="{MUTED}">{esc(l)}</text>' for i, l in enumerate(lines)
+    )
+    dot = GREEN if live else accent
+    defs = f"""
+    <radialGradient id="g" cx="1" cy="0" r=".9">
+      <stop offset="0" stop-color="{accent}" stop-opacity=".35"/><stop offset="1" stop-color="{accent}" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d0d1a"/><stop offset="1" stop-color="#121228"/></linearGradient>"""
+    style = """.breath { animation: breath 5s ease-in-out infinite; } @keyframes breath { 0%,100% { opacity:.55; } 50% { opacity:1; } }
+      .nudge { animation: nudge 2s ease-in-out infinite; } @keyframes nudge { 0%,100% { transform: translateX(0); } 50% { transform: translateX(6px); } }"""
+    body = f"""
+  <rect width="{W}" height="{H}" rx="24" fill="url(#cbg)"/>
+  <rect width="{W}" height="{H}" rx="24" fill="url(#dots)"/>
+  <rect class="breath" width="{W}" height="{H}" rx="24" fill="url(#g)"/>
+  <rect x="1" y="1" width="{W-2}" height="{H-2}" rx="23" fill="none" stroke="{LINE}" stroke-width="2"/>
+  <rect x="1" y="1" width="{W-2}" height="{H-2}" rx="23" fill="none" stroke="{accent}" stroke-width="2.5" stroke-linecap="round"
+        stroke-dasharray="{per*0.1:.0f} {per*0.9:.0f}">
+    <animate attributeName="stroke-dashoffset" from="0" to="-{per}" dur="7s" repeatCount="indefinite"/>
+  </rect>
+  <rect x="40" y="38" width="76" height="76" rx="20" fill="{accent}" fill-opacity=".14" stroke="{accent}" stroke-opacity=".8"/>
+  <text class="mono" x="78" y="{84 if len(mono) <= 3 else 82}" font-size="{24 if len(mono) <= 3 else 19}" font-weight="800" fill="{accent}" text-anchor="middle">{esc(mono)}</text>
+  <rect x="{W-40-pill_w:.0f}" y="44" width="{pill_w:.0f}" height="34" rx="17" fill="{dot}" fill-opacity=".12" stroke="{dot}" stroke-opacity=".7"/>
+  <circle class="pulse" cx="{W-40-pill_w+20:.0f}" cy="61" r="5" fill="{dot}"/>
+  <text class="mono" x="{W-40-pill_w+32:.0f}" y="66" font-size="15" font-weight="700" fill="{dot}">{esc(pill)}</text>
+  <text class="sans" x="40" y="166" font-size="34" font-weight="800" fill="#fafafa">{esc(title)}</text>
+  {text_lines}
+  {''.join(tag_svg)}
+  <text class="sans nudge" x="{W-58}" y="318" font-size="30" fill="{accent}">→</text>"""
+    return svg(W, H, f"{title}: {' '.join(lines)}", defs, style, body)
+
+
+PROJECTS = [
+    ("auditor-ibs-cbs", "IBS", ["Catches IBS/CBS tax-reform errors in", "e-invoices before SEFAZ rejects them."],
+     ["Python", "JavaScript", "SQL", "GitHub Action"], "LIVE DEMO", "#34d399", True),
+    ("agent-mcp-guard", "MCP", ["Finds hidden instructions and credential", "leaks in AI agent and MCP config files."],
+     ["Python", "Zero deps", "SARIF"], "LIVE DEMO", "#818cf8", True),
+    ("win-event-triage", "EVT", ["Read-only Windows log triage after an", "incident. 18 rules on MITRE ATT&CK."],
+     ["PowerShell", "Python", "Pester"], "LIVE DEMO", "#22d3ee", True),
+    ("cnpj-alfanumerico", "CNPJ", ["Ready for the 2026 alphanumeric CNPJ.", "Finds old digit-only checks in your code."],
+     ["TypeScript", "CLI", "Library"], "CLI + LIB", "#f472b6", False),
+    ("pii-screenshot-guard", "PII", ["Masks CPF, cards, keys and internal IPs", "in logs and screenshots before you share."],
+     ["Python", "OCR", "CI check"], "DOCS", "#fbbf24", False),
+    ("tsql-retail-ops-analytics", "SQL", ["Real SQL Server fixes, rebuilt on fake", "data with the before and the after."],
+     ["T-SQL", "SQL Server 2022", "CI"], "CI TESTED", "#f87171", False),
+]
+
+
+# ---------------------------------------------------------------- mapa
+def infra() -> str:
+    W, H = 1600, 660
+    nodes = {
+        "pos": (60, 150, 270, "Store servers / POS", "~400 machines", CYAN),
+        "wh": (60, 305, 270, "Warehouse", "picking stages", "#fbbf24"),
+        "dvr": (60, 460, 270, "Store DVRs", "CCTV footage", PINK),
+        "agent": (450, 110, 320, "Fleet agent", "WebSocket + mTLS", CYAN),
+        "sales": (450, 235, 320, "Sales Retransmission", "finds the stuck batch, resends", GREEN),
+        "kpi": (450, 360, 320, "Warehouse Picking KPIs", "throughput per stage", "#fbbf24"),
+        "cctv": (450, 485, 320, "Tickets + CCTV bot", "footage attached to the ticket", PINK),
+        "alert": (1300, 175, 250, "Alerts", "WhatsApp · e-mail", "#f87171"),
+        "desk": (1300, 420, 250, "Service desk", "ticket with root cause", INDIGO_L),
+    }
+    hub = (890, 250, 300, 150)
+    NH = 84
+
+    def right(k):
+        x, y, w, *_ = nodes[k]
+        return x + w, y + NH / 2
+
+    def left(k):
+        x, y, *_ = nodes[k]
+        return x, y + NH / 2
+
+    hub_l = (hub[0], hub[1] + hub[3] / 2)
+    hub_r = (hub[0] + hub[2], hub[1] + hub[3] / 2)
+
+    def curve(a, b):
+        mx = (a[0] + b[0]) / 2
+        return f"M{a[0]:.0f} {a[1]:.0f} C{mx:.0f} {a[1]:.0f} {mx:.0f} {b[1]:.0f} {b[0]:.0f} {b[1]:.0f}"
+
+    edges = [
+        (right("pos"), left("agent"), CYAN, 2.6), (right("pos"), left("sales"), GREEN, 3.0),
+        (right("wh"), left("kpi"), "#fbbf24", 2.8), (right("dvr"), left("cctv"), PINK, 3.2),
+        (right("agent"), hub_l, CYAN, 2.4), (right("sales"), hub_l, GREEN, 2.2),
+        (right("kpi"), hub_l, "#fbbf24", 2.6), (right("cctv"), left("desk"), PINK, 3.4),
+        (hub_r, left("alert"), "#f87171", 2.0), (hub_r, left("desk"), INDIGO_L, 2.3),
+    ]
+    e_svg = []
+    for i, (a, b, color, dur) in enumerate(edges):
+        d = curve(a, b)
+        e_svg.append(f"""
+    <path id="e{i}" d="{d}" fill="none" stroke="#2a2a46" stroke-width="2.5"/>
+    <path d="{d}" fill="none" stroke="{color}" stroke-opacity=".5" stroke-width="2" stroke-dasharray="5 11">
+      <animate attributeName="stroke-dashoffset" from="32" to="0" dur="1.2s" repeatCount="indefinite"/></path>
+    <circle r="5.5" fill="{color}"><animateMotion dur="{dur}s" begin="{i*0.37:.2f}s" repeatCount="indefinite"><mpath href="#e{i}"/></animateMotion></circle>
+    <circle r="12" fill="{color}" fill-opacity=".18"><animateMotion dur="{dur}s" begin="{i*0.37:.2f}s" repeatCount="indefinite"><mpath href="#e{i}"/></animateMotion></circle>""")
+
+    n_svg = []
+    for i, (k, (x, y, w, label, sub, color)) in enumerate(nodes.items()):
+        n_svg.append(f"""
+    <g>
+      <rect x="{x}" y="{y}" width="{w}" height="{NH}" rx="18" fill="#121226" stroke="{color}" stroke-opacity=".55" stroke-width="1.6"/>
+      <rect x="{x}" y="{y+18}" width="4" height="{NH-36}" rx="2" fill="{color}"/>
+      <circle class="pulse" cx="{x+w-22}" cy="{y+22}" r="5" fill="{color}" style="animation-delay:{i*0.2:.1f}s"/>
+      <text class="sans" x="{x+22}" y="{y+37}" font-size="20" font-weight="700" fill="#fafafa">{esc(label)}</text>
+      <text class="sans" x="{x+22}" y="{y+63}" font-size="15" fill="{MUTED}">{esc(sub)}</text>
+    </g>""")
+
+    hx, hy, hw, hh = hub
+    hub_svg = f"""
+    <rect class="hubglow" x="{hx-14}" y="{hy-14}" width="{hw+28}" height="{hh+28}" rx="32" fill="none" stroke="{INDIGO}" stroke-width="2"/>
+    <rect x="{hx}" y="{hy}" width="{hw}" height="{hh}" rx="24" fill="#16163a" stroke="url(#edge)" stroke-width="2.5"/>
+    <text class="mono" x="{hx+hw/2}" y="{hy+46}" font-size="14" fill="{INDIGO_L}" text-anchor="middle" letter-spacing="3">CONTROL PLANE</text>
+    <text class="sans" x="{hx+hw/2}" y="{hy+88}" font-size="30" font-weight="800" fill="#ffffff" text-anchor="middle">Topology Map</text>
+    <text class="sans" x="{hx+hw/2}" y="{hy+118}" font-size="15" fill="{MUTED}" text-anchor="middle">sites · hosts · services</text>"""
+
+    more = ["Replication watchdog", "NF-e intake hub", "Time-boxed DB access", "Rollouts as PO · ~80 sites"]
+    m_svg, x = [], 60
+    for i, t in enumerate(more):
+        cw = tw(t, 16, 0.55) + 46
+        m_svg.append(f'<rect x="{x}" y="600" width="{cw:.0f}" height="38" rx="19" fill="#14142a" stroke="#2c2c4a"/>'
+                     f'<circle class="pulse" cx="{x+20}" cy="619" r="4.5" fill="{GREEN}" style="animation-delay:{i*0.4:.1f}s"/>'
+                     f'<text class="sans" x="{x+34}" y="625" font-size="16" fill="#d4d4d8">{esc(t)}</text>')
+        x += cw + 12
+
+    style = ".hubglow { animation: hg 2.6s ease-in-out infinite; } @keyframes hg { 0%,100% { opacity:.15; } 50% { opacity:.8; } }"
+    body = f"""{frame(W, H, 11)}
+  {constellation(W, H, 20, 11, .5)}
+  <text class="mono" x="60" y="58" font-size="15" fill="{DIM}" letter-spacing="2">IN PRODUCTION · PRIVATE CODE · NAMES AND DATA REMOVED</text>
+  <text class="sans" x="60" y="96" font-size="30" font-weight="800" fill="#fafafa">How the pieces talk to each other</text>
+  {''.join(e_svg)}
+  {''.join(n_svg)}
+  {hub_svg}
+  {''.join(m_svg)}"""
+    return svg(W, H, "Infrastructure Topology Map: fleet agent, Sales Retransmission, Warehouse Picking KPIs, CCTV tickets, alerts",
+               "", style, body)
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--avatar", required=True)
+    ap.add_argument("--out", default="assets")
+    a = ap.parse_args()
+    out = Path(a.out)
+    (out / "projects").mkdir(parents=True, exist_ok=True)
+    av = base64.b64encode(Path(a.avatar).read_bytes()).decode()
+    (out / "hero.svg").write_text(hero(av), encoding="utf-8")
+    (out / "focus.svg").write_text(focus(), encoding="utf-8")
+    (out / "infra.svg").write_text(infra(), encoding="utf-8")
+    for slug, mono, lines, tags, pill, accent, live in PROJECTS:
+        (out / "projects" / f"{slug}.svg").write_text(card(mono, slug, lines, tags, pill, accent, live), encoding="utf-8")
+    print("ok")
+
+
+if __name__ == "__main__":
+    main()

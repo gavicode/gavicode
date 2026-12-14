@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="780" height="360" viewBox="0 0 780 360" role="img" aria-labelledby="t">
+  <title id="t">auditor-ibs-cbs: Catches IBS/CBS tax-reform errors in e-invoices before SEFAZ rejects them.</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0a14"/><stop offset="1" stop-color="#11112a"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22d3ee"/><stop offset=".5" stop-color="#818cf8"/><stop offset="1" stop-color="#f472b6"/>
+    </linearGradient>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#a5b4fc" fill-opacity=".08"/>
+    </pattern>
+    <radialGradient id="g" cx="1" cy="0" r=".9">
+      <stop offset="0" stop-color="#34d399" stop-opacity=".35"/><stop offset="1" stop-color="#34d399" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d0d1a"/><stop offset="1" stop-color="#121228"/></linearGradient>
+    <style>
+      .sans { font-family:'Segoe UI',Inter,'Helvetica Neue',Helvetica,Arial,sans-serif; } .mono { font-family:ui-monospace,SFMono-Regular,'Cascadia Code','JetBrains Mono',Menlo,Consolas,monospace; }
+      .tw { animation: tw 5s ease-in-out infinite; }
+      @keyframes tw { 0%,100% { opacity:.25; } 50% { opacity:1; } }
+      .pulse { animation: pulse 1.8s ease-in-out infinite; }
+      @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:.3; } }
+      .breath { animation: breath 5s ease-in-out infinite; } @keyframes breath { 0%,100% { opacity:.55; } 50% { opacity:1; } }
+      .nudge { animation: nudge 2s ease-in-out infinite; } @keyframes nudge { 0%,100% { transform: translateX(0); } 50% { transform: translateX(6px); } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+  </defs>
+  <rect width="780" height="360" rx="24" fill="url(#cbg)"/>
+  <rect width="780" height="360" rx="24" fill="url(#dots)"/>
+  <rect class="breath" width="780" height="360" rx="24" fill="url(#g)"/>
+  <rect x="1" y="1" width="778" height="358" rx="23" fill="none" stroke="#26263f" stroke-width="2"/>
+  <rect x="1" y="1" width="778" height="358" rx="23" fill="none" stroke="#34d399" stroke-width="2.5" stroke-linecap="round"
+        stroke-dasharray="228 2052">
+    <animate attributeName="stroke-dashoffset" from="0" to="-2280" dur="7s" repeatCount="indefinite"/>
+  </rect>
+  <rect x="40" y="38" width="76" height="76" rx="20" fill="#34d399" fill-opacity=".14" stroke="#34d399" stroke-opacity=".8"/>
+  <text class="mono" x="78" y="84" font-size="24" font-weight="800" fill="#34d399" text-anchor="middle">IBS</text>
+  <rect x="610" y="44" width="130" height="34" rx="17" fill="#34d399" fill-opacity=".12" stroke="#34d399" stroke-opacity=".7"/>
+  <circle class="pulse" cx="630" cy="61" r="5" fill="#34d399"/>
+  <text class="mono" x="642" y="66" font-size="15" font-weight="700" fill="#34d399">LIVE DEMO</text>
+  <text class="sans" x="40" y="166" font-size="34" font-weight="800" fill="#fafafa">auditor-ibs-cbs</text>
+  <text class="sans" x="40" y="212" font-size="21" fill="#a1a1aa">Catches IBS/CBS tax-reform errors in</text><text class="sans" x="40" y="244" font-size="21" fill="#a1a1aa">e-invoices before SEFAZ rejects them.</text>
+  <rect x="40" y="290" width="78" height="34" rx="17" fill="#17172e" stroke="#2c2c4a"/><text class="sans" x="54" y="312" font-size="15" fill="#d4d4d8">Python</text><rect x="127.5" y="290" width="110" height="34" rx="17" fill="#17172e" stroke="#2c2c4a"/><text class="sans" x="141.5" y="312" font-size="15" fill="#d4d4d8">JavaScript</text><rect x="248.0" y="290" width="53" height="34" rx="17" fill="#17172e" stroke="#2c2c4a"/><text class="sans" x="262.0" y="312" font-size="15" fill="#d4d4d8">SQL</text><rect x="310.75" y="290" width="135" height="34" rx="17" fill="#17172e" stroke="#2c2c4a"/><text class="sans" x="324.75" y="312" font-size="15" fill="#d4d4d8">GitHub Action</text>
+  <text class="sans nudge" x="722" y="318" font-size="30" fill="#34d399">→</text>
+</svg>

@@ -15,19 +15,25 @@ jobs:
       - name: Verify profile README structure
         run: |
           test -s README.md
-          grep -q "gavicode.github.io" README.md
-          grep -q "pii-screenshot-guard" README.md
-          grep -q "queue-health-watchdog" README.md
-          grep -q "tsql-retail-ops-analytics" README.md
-          grep -q "infra-ops-playbook" README.md
-          grep -q "OtimizaPC" README.md
-          grep -q "Thunderbird-Outlook" README.md
-          grep -q "mermaid" README.md
-          grep -q "Topology Map" README.md
-          grep -q "Sales Retransmission" README.md
-          grep -q "Warehouse Picking" README.md
-          grep -q "Resumo em Português" README.md
-          grep -q "youtube.com/@gavicode" README.md
-          grep -q "gavicode.substack.com" README.md
-          grep -q "LATEST:START" README.md
-          grep -q "LATEST:END" README.md
+          for t in "gavicode.github.io" "assets/hero.svg" "assets/focus.svg" "assets/infra.svg" "output/stats.svg" \
+                   "auditor-ibs-cbs" "agent-mcp-guard" "win-event-triage" "cnpj-alfanumerico" "pii-screenshot-guard" \
+                   "tsql-retail-ops-analytics" "infra-ops-playbook" "queue-health-watchdog" "OtimizaPC" "Thunderbird-Outlook" \
+                   "youtube.com/@gavicode" "gavicode.substack.com" "LATEST:START" "LATEST:END" "Resumo em Português"; do
+            grep -qF "$t" README.md || { echo "faltando no README: $t"; exit 1; }
+          done
+          # toda imagem local citada no README precisa existir
+          grep -oE 'src="assets/[^"]+"' README.md | cut -d'"' -f2 | while read -r f; do
+            test -s "$f" || { echo "imagem faltando: $f"; exit 1; }
+          done
+
+      - name: SVGs are valid XML
+        run: |
+          python - <<'PY'
+          import pathlib, xml.etree.ElementTree as ET
+          for f in pathlib.Path("assets").rglob("*.svg"):
+              ET.parse(f)
+          print("ok")
+          PY
+
+      - name: Stats card renders (sample data)
+        run: python scripts/stats_card.py --sample --out /tmp/stats
