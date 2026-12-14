@@ -515,16 +515,15 @@ def follow_banner() -> str:
       @keyframes pop { 0%,100% { transform: scale(1); } 50% { transform: scale(1.03); } }
       .arrow { animation: arrow 1.4s ease-in-out infinite; }
       @keyframes arrow { 0%,100% { transform: translateY(0); opacity:.5; } 50% { transform: translateY(8px); opacity:1; } }
-      .heart { animation: heart 1.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-      @keyframes heart { 0%,100% { transform: scale(1); } 30% { transform: scale(1.25); } 60% { transform: scale(.95); } }"""
-    heart = "M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+      .cur { animation: cur 1.05s steps(1) infinite; }
+      @keyframes cur { 50% { opacity: 0; } }"""
     body = f"""{frame(W, H, 8, "gabriel@gavicode:~$ follow --everywhere")}
   {''.join(bubbles)}
   <g class="pop">
-    <text class="sans" x="{W/2}" y="122" font-size="64" font-weight="800" fill="url(#brand)" text-anchor="middle">Siga @GaviCode</text>
+    <text class="sans" x="{W/2-16}" y="122" font-size="64" font-weight="800" fill="url(#brand)" text-anchor="middle">Siga @GaviCode</text>
   </g>
-  <g transform="translate({W/2+262} 66) scale(1.5)"><path class="heart" d="{heart}" fill="#FE2C55"/></g>
-  <text class="sans" x="{W/2}" y="168" font-size="20" fill="{MUTED}" text-anchor="middle">vídeos curtos e posts sobre automação, segurança e o que quebra de verdade na TI</text>
+  <rect class="cur" x="{W/2+248}" y="76" width="30" height="54" rx="3" fill="{GREEN}"/>
+  <text class="sans" x="{W/2}" y="168" font-size="20" fill="{MUTED}" text-anchor="middle">bastidores de TI de verdade: automação, segurança e o que só aparece em produção</text>
   <g class="arrow">
     <path d="M{W/2-14} 192 L{W/2} 206 L{W/2+14} 192" fill="none" stroke="url(#edge)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
   </g>"""
