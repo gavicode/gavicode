@@ -1,4 +1,9 @@
-<a href="https://gavicode.github.io"><img src="assets/hero.svg" width="100%" alt="Gabriel Souza (@GaviCode): IT automation, DevOps, security and privacy (DPO)" /></a>
+<p align="right">
+  <a href="https://github.com/gavicode"><img alt="English (selected)" src="https://img.shields.io/badge/EN-English-22c55e?style=for-the-badge&labelColor=0e1511" /></a>
+  <a href="README.pt-BR.md"><img alt="Ler em português" src="https://img.shields.io/badge/PT-Português-2c4234?style=for-the-badge&labelColor=0e1511" /></a>
+</p>
+
+<a href="https://gavicode.github.io"><img src="assets/en/hero.svg" width="100%" alt="Gabriel Souza (@GaviCode): IT automation, DevOps, security and privacy (DPO)" /></a>
 
 <p align="center">
   <img alt="Profile views" src="https://komarev.com/ghpvc/?username=gavicode&style=flat-square&color=22c55e&label=profile+views" />
@@ -6,7 +11,7 @@
   <a href="https://gavicode.github.io"><img alt="Portfolio" src="https://img.shields.io/badge/portfolio-gavicode.github.io-67e8f9?style=flat-square&labelColor=0e1511" /></a>
 </p>
 
-<img src="assets/follow.svg" width="100%" alt="Siga @GaviCode nas redes sociais" />
+<img src="assets/en/follow.svg" width="100%" alt="Follow @GaviCode on social media" />
 
 <p align="center">
   <a href="https://www.youtube.com/@gavicode" title="YouTube"><img src="assets/social/youtube.svg" width="72" alt="YouTube" /></a>&nbsp;
@@ -19,22 +24,22 @@
   <a href="https://www.linkedin.com/in/gabrielvsouza/" title="LinkedIn"><img src="assets/social/linkedin.svg" width="72" alt="LinkedIn" /></a>&nbsp;
 </p>
 
-<img src="assets/focus.svg" width="100%" alt="Automation, security and data" />
+<img src="assets/en/focus.svg" width="100%" alt="Automation, security and data" />
 
 ## 🧰 Tools you can use
 
 <table>
   <tr>
-    <td width="50%"><a href="https://github.com/gavicode/auditor-ibs-cbs"><img src="assets/projects/auditor-ibs-cbs.svg" width="100%" alt="auditor-ibs-cbs" /></a></td>
-    <td width="50%"><a href="https://github.com/gavicode/agent-mcp-guard"><img src="assets/projects/agent-mcp-guard.svg" width="100%" alt="agent-mcp-guard" /></a></td>
+    <td width="50%"><a href="https://github.com/gavicode/auditor-ibs-cbs"><img src="assets/en/projects/auditor-ibs-cbs.svg" width="100%" alt="auditor-ibs-cbs" /></a></td>
+    <td width="50%"><a href="https://github.com/gavicode/agent-mcp-guard"><img src="assets/en/projects/agent-mcp-guard.svg" width="100%" alt="agent-mcp-guard" /></a></td>
   </tr>
   <tr>
-    <td width="50%"><a href="https://github.com/gavicode/win-event-triage"><img src="assets/projects/win-event-triage.svg" width="100%" alt="win-event-triage" /></a></td>
-    <td width="50%"><a href="https://github.com/gavicode/cnpj-alfanumerico"><img src="assets/projects/cnpj-alfanumerico.svg" width="100%" alt="cnpj-alfanumerico" /></a></td>
+    <td width="50%"><a href="https://github.com/gavicode/win-event-triage"><img src="assets/en/projects/win-event-triage.svg" width="100%" alt="win-event-triage" /></a></td>
+    <td width="50%"><a href="https://github.com/gavicode/cnpj-alfanumerico"><img src="assets/en/projects/cnpj-alfanumerico.svg" width="100%" alt="cnpj-alfanumerico" /></a></td>
   </tr>
   <tr>
-    <td width="50%"><a href="https://github.com/gavicode/pii-screenshot-guard"><img src="assets/projects/pii-screenshot-guard.svg" width="100%" alt="pii-screenshot-guard" /></a></td>
-    <td width="50%"><a href="https://github.com/gavicode/tsql-retail-ops-analytics"><img src="assets/projects/tsql-retail-ops-analytics.svg" width="100%" alt="tsql-retail-ops-analytics" /></a></td>
+    <td width="50%"><a href="https://github.com/gavicode/pii-screenshot-guard"><img src="assets/en/projects/pii-screenshot-guard.svg" width="100%" alt="pii-screenshot-guard" /></a></td>
+    <td width="50%"><a href="https://github.com/gavicode/tsql-retail-ops-analytics"><img src="assets/en/projects/tsql-retail-ops-analytics.svg" width="100%" alt="tsql-retail-ops-analytics" /></a></td>
   </tr>
 </table>
 
@@ -58,7 +63,7 @@
 
 ## 🏭 In production
 
-<img src="assets/infra.svg" width="100%" alt="Infrastructure Topology Map: fleet agent, Sales Retransmission watchdog, Warehouse Picking KPIs, CCTV tickets and alerts" />
+<img src="assets/en/infra.svg" width="100%" alt="Infrastructure Topology Map: fleet agent, Sales Retransmission watchdog, Warehouse Picking KPIs, CCTV tickets and alerts" />
 
 ## 📊 Activity
 
@@ -72,7 +77,7 @@
 
 ## 🛠️ Stack
 
-<img src="assets/stack.svg" width="100%" alt="Stack: Python, TypeScript, JavaScript, C#, PowerShell, Bash, SQL Server, PostgreSQL, Docker, Windows Server, Active Directory, Linux, LGPD, GDPR, DPO, OWASP Top 10, MITRE ATT&amp;CK and more" />
+<img src="assets/en/stack.svg" width="100%" alt="Stack: Python, TypeScript, JavaScript, C#, PowerShell, Bash, SQL Server, PostgreSQL, Docker, Windows Server, Active Directory, Linux, LGPD, GDPR, DPO, OWASP Top 10, MITRE ATT&amp;CK and more" />
 
 ## 🎬 Latest videos & posts
 
@@ -83,28 +88,13 @@
 ---
 
 <details>
-<summary>🇧🇷 <b>Resumo em Português</b></summary>
+<summary>👋 <b>About me</b></summary>
 <br />
 
-Sou o Gabriel, da TI. Quase tudo aqui nasceu de um problema que se repetia no trabalho: eu escrevo a ferramenta, coloco em produção e, quando ela serve para mais gente, publico aqui. Python, TypeScript, SQL Server e PowerShell no dia a dia, Windows Server e Active Directory em ~80 unidades, e LGPD como DPO.
+I'm Gabriel, the IT guy who'd rather write a script than do the same thing twice. Most of what's here started as a problem that kept coming back at work: I build the tool, run it in production, and when it's useful to someone else, I open it up here.
 
-Bacharel em Ciência da Computação, pós em Segurança da Informação, MBA em Gestão de Processos, especialização em Segurança Cibernética na UTFPR (em andamento) e voluntário no Comitê de Segurança da APDADOS desde 2021.
+Day to day that means Python, TypeScript, SQL Server and PowerShell; Windows Server and Active Directory across ~80 sites; and LGPD/GDPR wearing the DPO hat.
 
-**@GaviCode em todo lugar:** [YouTube](https://www.youtube.com/@gavicode) · [TikTok](https://www.tiktok.com/@gavicode) · [Instagram](https://www.instagram.com/gavicode/) · [Threads](https://www.threads.com/@gavicode) · [X](https://x.com/gavicode) · [Facebook](https://www.facebook.com/gavicode) · [Substack](https://gavicode.substack.com)
-
-- [`auditor-ibs-cbs`](https://github.com/gavicode/auditor-ibs-cbs) ([abrir no navegador](https://gavicode.github.io/auditor-ibs-cbs/)): confere os campos de IBS e CBS da reforma tributária na nota e mostra qual rejeição da SEFAZ cada erro vai dar, antes de a nota voltar.
-- [`agent-mcp-guard`](https://github.com/gavicode/agent-mcp-guard) ([abrir no navegador](https://gavicode.github.io/agent-mcp-guard/)): procura instrução escondida e roubo de credencial em arquivos de agentes de IA e servidores MCP.
-- [`win-event-triage`](https://github.com/gavicode/win-event-triage) ([abrir no navegador](https://gavicode.github.io/win-event-triage/)): primeira análise dos logs do Windows depois de um incidente, sem alterar nada. 18 regras do MITRE ATT&CK.
-- [`cnpj-alfanumerico`](https://github.com/gavicode/cnpj-alfanumerico): valida e gera o CNPJ com letras de 2026 e acha no seu código as validações antigas que vão quebrar.
-- [`pii-screenshot-guard`](https://github.com/gavicode/pii-screenshot-guard): esconde CPF, CNPJ, cartão, senha e IP interno em logs e prints antes de você compartilhar.
-- [`tsql-retail-ops-analytics`](https://github.com/gavicode/tsql-retail-ops-analytics): problemas reais de SQL Server que resolvi, com o antes e o depois, em dados fictícios.
-- [`lgpd-ropa-kit`](https://github.com/gavicode/lgpd-ropa-kit): inventário de dados da LGPD em YAML, conferido a cada mudança, com matriz de risco e rascunho do RIPD.
-- [`odata-incremental-sync`](https://github.com/gavicode/odata-incremental-sync): puxa só o que mudou de APIs OData e confere todo dia o que faltou.
-- [`ad-access-audit`](https://github.com/gavicode/ad-access-audit): revisão de acessos do AD sem mexer em nada, num relatório por gravidade.
-- [`nfe-toolkit`](https://github.com/gavicode/nfe-toolkit): confere chave de NF-e, organiza XMLs por mês e mostra quais notas estão faltando na pasta.
-- [`infra-ops-playbook`](https://github.com/gavicode/infra-ops-playbook): 24 casos reais de Windows, AD, Linux, Docker e Nginx, com os scripts que resolveram.
-- [`queue-health-watchdog`](https://github.com/gavicode/queue-health-watchdog): separa fila cheia de fila travada e só avisa quando é problema de verdade.
-- [`OtimizaPC`](https://github.com/gavicode/OtimizaPC): limpeza do Windows que mostra tudo antes de apagar.
-- [`Thunderbird-Outlook`](https://github.com/gavicode/Thunderbird-Outlook): leva e-mails e contatos entre Thunderbird e Outlook nos dois sentidos.
+B.Sc. in Computer Science, postgrad in Information Security, MBA in Process Management, cybersecurity specialization at UTFPR (in progress), and a volunteer on the APDADOS Security Committee since 2021.
 
 </details>

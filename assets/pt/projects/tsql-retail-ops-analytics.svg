@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="780" height="360" viewBox="0 0 780 360" role="img" aria-labelledby="t">
+  <title id="t">tsql-retail-ops-analytics: Consultas que travavam o SQL Server e como resolvi. Antes e depois, com dados fictícios.</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#070a08"/><stop offset="1" stop-color="#0b100d"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#67e8f9"/><stop offset=".5" stop-color="#4ade80"/><stop offset="1" stop-color="#fbbf24"/>
+    </linearGradient>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#86efac" fill-opacity=".08"/>
+    </pattern>
+    <radialGradient id="g" cx="1" cy="0" r=".9">
+      <stop offset="0" stop-color="#f87171" stop-opacity=".35"/><stop offset="1" stop-color="#f87171" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#070a08"/><stop offset="1" stop-color="#0b100d"/></linearGradient>
+    <style>
+      .sans { font-family:ui-monospace,SFMono-Regular,'Cascadia Code','JetBrains Mono',Menlo,Consolas,monospace; } .mono { font-family:ui-monospace,SFMono-Regular,'Cascadia Code','JetBrains Mono',Menlo,Consolas,monospace; }
+      .tw { animation: tw 5s ease-in-out infinite; }
+      @keyframes tw { 0%,100% { opacity:.25; } 50% { opacity:1; } }
+      .pulse { animation: pulse 1.8s ease-in-out infinite; }
+      @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:.3; } }
+      .breath { animation: breath 5s ease-in-out infinite; } @keyframes breath { 0%,100% { opacity:.55; } 50% { opacity:1; } }
+      .cur { animation: blink 1s steps(1) infinite; } @keyframes blink { 50% { opacity:0; } }
+      .nudge { animation: nudge 2s ease-in-out infinite; } @keyframes nudge { 0%,100% { transform: translateX(0); } 50% { transform: translateX(6px); } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .rise, .in, .role:first-of-type { opacity: 1 !important; } }
+    </style>
+  </defs>
+  <rect width="780" height="360" rx="24" fill="url(#cbg)"/>
+  <rect width="780" height="360" rx="24" fill="url(#dots)"/>
+  <rect class="breath" width="780" height="360" rx="24" fill="url(#g)"/>
+  <rect x="1" y="1" width="778" height="358" rx="23" fill="none" stroke="#1d2b22" stroke-width="2"/>
+  <rect x="1" y="1" width="778" height="358" rx="23" fill="none" stroke="#f87171" stroke-width="2.5" stroke-linecap="round"
+        stroke-dasharray="228 2052">
+    <animate attributeName="stroke-dashoffset" from="0" to="-2280" dur="7s" repeatCount="indefinite"/>
+  </rect>
+  <rect x="40" y="38" width="76" height="76" rx="20" fill="#f87171" fill-opacity=".14" stroke="#f87171" stroke-opacity=".8"/>
+  <text class="mono" x="78" y="84" font-size="24" font-weight="800" fill="#f87171" text-anchor="middle">SQL</text>
+  <rect x="575" y="44" width="165" height="34" rx="17" fill="#f87171" fill-opacity=".12" stroke="#f87171" stroke-opacity=".7"/>
+  <circle class="pulse" cx="595" cy="61" r="5" fill="#f87171"/>
+  <text class="mono" x="607" y="66" font-size="15" font-weight="700" fill="#f87171">TESTADO NO CI</text>
+  <text class="mono" x="40" y="166" font-size="30" font-weight="800" fill="#e6f3ea"><tspan fill="#f87171">~/</tspan>tsql-retail-ops-analytics<tspan class="cur" fill="#f87171">▋</tspan></text>
+  <text class="sans" x="40" y="212" font-size="19" fill="#93a99a">Consultas que travavam o SQL Server e como</text><text class="sans" x="40" y="244" font-size="19" fill="#93a99a">resolvi. Antes e depois, com dados fictícios.</text>
+  <rect x="40" y="290" width="74" height="34" rx="17" fill="#101a14" stroke="#2c4234"/><text class="sans" x="54" y="312" font-size="15" fill="#c4d6c9">T-SQL</text><rect x="123.75" y="290" width="165" height="34" rx="17" fill="#101a14" stroke="#2c4234"/><text class="sans" x="137.75" y="312" font-size="15" fill="#c4d6c9">SQL Server 2022</text><rect x="299.0" y="290" width="46" height="34" rx="17" fill="#101a14" stroke="#2c4234"/><text class="sans" x="313.0" y="312" font-size="15" fill="#c4d6c9">CI</text>
+  <text class="sans nudge" x="722" y="318" font-size="30" fill="#f87171">→</text>
+</svg>

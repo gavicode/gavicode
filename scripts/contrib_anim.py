@@ -89,7 +89,11 @@ def sample_calendar() -> list[list[dict]]:
     return weeks
 
 
-def build_svg(weeks: list[list[dict]], theme: str) -> str:
+MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
+CAP = {"en": "{n} contributions in the last year", "pt": "{n} contribuições no último ano"}
+
+
+def build_svg(weeks: list[list[dict]], theme: str, lang: str = "en") -> str:
     pal = PALETTES[theme]
     ncol = len(weeks)
     width = LEFT + ncol * PITCH + 20
@@ -141,7 +145,7 @@ def build_svg(weeks: list[list[dict]], theme: str) -> str:
         if week:
             d = dt.date.fromisoformat(week[0]["date"])
             if d.month != last_month and c - last_col >= 3:
-                month_labels.append((c, d.strftime("%b")))
+                month_labels.append((c, MESES[d.month - 1] if lang == "pt" else d.strftime("%b")))
                 last_month, last_col = d.month, c
             elif d.month != last_month:
                 last_month = d.month
@@ -232,7 +236,7 @@ def build_svg(weeks: list[list[dict]], theme: str) -> str:
       .tx, .mover {{ display: none; }}
     }}"""
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="{total} contributions in the last year, animated">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="{CAP[lang].format(n=total)}">
   <style>{css}</style>
   <rect width="{width}" height="{height}" rx="10" fill="{pal["bg"]}"/>
   {labels}
@@ -240,7 +244,7 @@ def build_svg(weeks: list[list[dict]], theme: str) -> str:
   {"".join(txt)}
   {avatar}
   {"".join(snake_parts)}
-  <text x="{LEFT}" y="{height - 12}" class="cap">{total} contributions in the last year</text>
+  <text x="{LEFT}" y="{height - 12}" class="cap">{CAP[lang].format(n=total)}</text>
   <text x="{width - 20}" y="{height - 12}" class="cap" text-anchor="end">@gavicode</text>
 </svg>
 """
@@ -258,6 +262,7 @@ def main() -> None:
     out.mkdir(parents=True, exist_ok=True)
     for theme in ("dark", "light"):
         (out / f"contrib-{theme}.svg").write_text(build_svg(weeks, theme), encoding="utf-8")
+        (out / f"contrib-{theme}-pt.svg").write_text(build_svg(weeks, theme, "pt"), encoding="utf-8")
     print("ok:", out.resolve())
 
 

@@ -27,6 +27,64 @@ INDIGO, INDIGO_L = "#4ade80", "#86efac"
 CYAN, PINK, GREEN = "#67e8f9", "#fbbf24", "#4ade80"
 
 
+# Textos de cada língua. Não é tradução linha a linha: cada versão foi escrita
+# para quem lê naquela língua.
+TXT = {
+    "en": {
+        "pill": "open to remote projects",
+        "role": "IT Automation · DevOps · Security &amp; Privacy (DPO)",
+        "roles": ["automating what breaks twice", "watching ~400 machines, 24/7",
+                  "shipping open-source tools", "privacy by design · LGPD / GDPR"],
+        "stats": ["open-source tools", "machines monitored", "sites in production"],
+        "hero_t": "Gabriel Souza (@GaviCode): IT automation, DevOps, security and privacy",
+        "focus": "AUTOMATION · SECURITY · DATA", "focus_t": "Automation, security and data",
+        "infra_bar": "gabriel@gavicode:~$ cat production.map · private code, names and data removed",
+        "infra_h": "How the pieces talk",
+        "nodes": {"pos": ("Store servers / POS", "~400 machines"), "wh": ("Warehouse", "picking stages"),
+                  "dvr": ("Store DVRs", "CCTV footage"), "agent": ("Fleet agent", "WebSocket + mTLS"),
+                  "sales": ("Sales Retransmission", "finds the stuck batch, resends"),
+                  "kpi": ("Warehouse Picking KPIs", "throughput per stage"),
+                  "cctv": ("Tickets + CCTV bot", "footage attached to the ticket"),
+                  "alert": ("Alerts", "WhatsApp · e-mail"), "desk": ("Service desk", "ticket with root cause")},
+        "hub": ("CONTROL PLANE", "Topology Map", "sites · hosts · services"),
+        "more": ["Replication watchdog", "NF-e intake hub", "Time-boxed DB access", "Rollouts as PO · ~80 sites"],
+        "infra_t": "Infrastructure Topology Map: fleet agent, Sales Retransmission, Warehouse Picking KPIs, CCTV tickets, alerts",
+        "follow": "Follow @GaviCode",
+        "follow_sub": "IT from the trenches: automation, security and the stuff that only breaks in production",
+        "follow_t": "Follow @GaviCode on social media",
+        "stack_h": "What I work with", "tools": "tools", "techs": "technologies",
+        "cats": ["Languages", "Web &amp; back-end", "Data", "Infra &amp; ops", "Security &amp; privacy"],
+        "labels": {},
+    },
+    "pt": {
+        "pill": "aberto a projetos remotos",
+        "role": "Automação de TI · DevOps · Segurança e Privacidade (DPO)",
+        "roles": ["automatizo o que quebra duas vezes", "de olho em ~400 máquinas, 24/7",
+                  "ferramentas abertas pra quem quiser", "privacidade desde o projeto · LGPD"],
+        "stats": ["ferramentas abertas", "máquinas monitoradas", "unidades no ar"],
+        "hero_t": "Gabriel Souza (@GaviCode): automação de TI, DevOps, segurança e privacidade",
+        "focus": "AUTOMAÇÃO · SEGURANÇA · DADOS", "focus_t": "Automação, segurança e dados",
+        "infra_bar": "gabriel@gavicode:~$ cat producao.map · código fechado, nomes e dados removidos",
+        "infra_h": "Como as peças conversam",
+        "nodes": {"pos": ("Servidores e PDVs", "~400 máquinas"), "wh": ("Centro de distrib.", "etapas da separação"),
+                  "dvr": ("DVRs das lojas", "imagens do CFTV"), "agent": ("Agente da frota", "WebSocket + mTLS"),
+                  "sales": ("Retransmissão de vendas", "acha o lote parado e reenvia"),
+                  "kpi": ("Indicadores do CD", "quanto cada etapa separa"),
+                  "cctv": ("Chamados + robô do CFTV", "a imagem já vai no chamado"),
+                  "alert": ("Alertas", "WhatsApp · e-mail"), "desk": ("Service desk", "chamado com a causa")},
+        "hub": ("PAINEL CENTRAL", "Mapa da rede", "unidades · máquinas · serviços"),
+        "more": ["Vigia da replicação", "Central de XML de NF-e", "Acesso ao banco com prazo", "Implantações como PO · ~80 unidades"],
+        "infra_t": "Mapa da infraestrutura: agente da frota, retransmissão de vendas, indicadores do CD, chamados de CFTV e alertas",
+        "follow": "Siga @GaviCode",
+        "follow_sub": "bastidores de TI de verdade: automação, segurança e o que só aparece em produção",
+        "follow_t": "Siga @GaviCode nas redes sociais",
+        "stack_h": "Com o que eu trabalho", "tools": "ferramentas", "techs": "tecnologias",
+        "cats": ["Linguagens", "Web e back-end", "Dados", "Infra e operação", "Segurança &amp; LGPD"],
+        "labels": {"OData APIs": "APIs OData", "Least privilege": "Menor privilégio", "Zero-trust DLP": "DLP zero-trust"},
+    },
+}
+
+
 def esc(s: str) -> str:
     return html.escape(s, quote=True)
 
@@ -108,7 +166,7 @@ def svg(w: int, h: int, title: str, defs: str, style: str, body: str) -> str:
       .pulse {{ animation: pulse 1.8s ease-in-out infinite; }}
       @keyframes pulse {{ 0%,100% {{ opacity:1; }} 50% {{ opacity:.3; }} }}
       {style}
-      @media (prefers-reduced-motion: reduce) {{ * {{ animation: none !important; }} }}
+      @media (prefers-reduced-motion: reduce) {{ * {{ animation: none !important; }} .rise, .in, .role:first-of-type {{ opacity: 1 !important; }} }}
     </style>
   </defs>{body}
 </svg>
@@ -116,14 +174,9 @@ def svg(w: int, h: int, title: str, defs: str, style: str, body: str) -> str:
 
 
 # ---------------------------------------------------------------- abertura
-def hero(avatar_b64: str) -> str:
+def hero(avatar_b64: str, t: dict) -> str:
     W, H = 1600, 640
-    roles = [
-        "&gt; automating what breaks twice",
-        "&gt; watching ~400 machines, 24/7",
-        "&gt; shipping open-source tools",
-        "&gt; privacy by design · LGPD / GDPR",
-    ]
+    roles = ["&gt; " + esc(r) for r in t["roles"]]
     role_cycle = 4 * len(roles)
     role_txt = "".join(
         f'<text class="role mono" x="92" y="352" font-size="25" fill="{CYAN}" style="animation-delay:{i*4}s">{r}</text>'
@@ -146,8 +199,8 @@ def hero(avatar_b64: str) -> str:
     </g>""")
         x += cw + 12
 
-    stats = [("15+", "open-source tools", INDIGO, "&lt;/&gt;"), ("~400", "machines monitored", CYAN, "▣"),
-             ("~80", "sites in production", PINK, "◎")]
+    stats = [("15+", t["stats"][0], INDIGO, "&lt;/&gt;"), ("~400", t["stats"][1], CYAN, "▣"),
+             ("~80", t["stats"][2], PINK, "◎")]
     st_svg = []
     for i, (num, label, color, glyph) in enumerate(stats):
         sx = 92 + i * 290
@@ -193,14 +246,14 @@ def hero(avatar_b64: str) -> str:
   {constellation(W, H, 44, 7, .9, (60, 60, 1000, 610))}
 
   <g class="rise">
-    <rect x="92" y="70" width="330" height="40" rx="20" fill="{GREEN}" fill-opacity=".1" stroke="{GREEN}" stroke-opacity=".6"/>
+    <rect x="92" y="70" width="{tw(t['pill'], 17) + 70:.0f}" height="40" rx="20" fill="{GREEN}" fill-opacity=".1" stroke="{GREEN}" stroke-opacity=".6"/>
     <circle class="pulse" cx="116" cy="90" r="6" fill="{GREEN}"/>
-    <text class="sans" x="132" y="96" font-size="17" font-weight="600" fill="#d1fae5">open to remote projects</text>
+    <text class="sans" x="132" y="96" font-size="17" font-weight="600" fill="#d1fae5">{esc(t['pill'])}</text>
   </g>
 
   <text class="mono" x="92" y="150" font-size="19" fill="{GREEN}">gabriel@gavicode<tspan fill="{MUTED}">:~$</tspan> <tspan fill="#e6f3ea">whoami</tspan></text>
   <text class="sans" x="88" y="234" font-size="90" font-weight="800" fill="url(#name)" letter-spacing="-3">Gabriel Souza</text>
-  <text class="sans" x="92" y="284" font-size="24" fill="{INDIGO_L}">IT Automation · DevOps · Security &amp; Privacy (DPO)</text>
+  <text class="sans" x="92" y="284" font-size="24" fill="{INDIGO_L}">{t['role']}</text>
 
   <g clip-path="url(#typing)">{role_txt}</g>
   {''.join(chip_svg)}
@@ -226,13 +279,13 @@ def hero(avatar_b64: str) -> str:
     <circle class="pulse" cx="{cx-90}" cy="572" r="6" fill="{PINK}"/>
     <text class="sans" x="{cx+8}" y="579" font-size="21" font-weight="700" fill="#e6f3ea" text-anchor="middle">@GaviCode</text>
   </g>"""
-    return svg(W, H, "Gabriel Souza (@GaviCode): IT automation, DevOps, security and privacy", defs, style, body)
+    return svg(W, H, t["hero_t"], defs, style, body)
 
 
 # ---------------------------------------------------------------- faixa
-def focus() -> str:
+def focus(t: dict) -> str:
     W, H = 1600, 300
-    title = "AUTOMATION · SECURITY · DATA"
+    title = t["focus"]
     sub = "PYTHON  /  TYPESCRIPT  /  SQL SERVER  /  POWERSHELL  /  ACTIVE DIRECTORY  /  LGPD"
     defs = f"""
     <linearGradient id="shine" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="700" y2="0" spreadMethod="reflect">
@@ -282,7 +335,7 @@ def focus() -> str:
   <text class="sans" x="{W/2}" y="168" font-size="62" font-weight="800" fill="url(#shine)" text-anchor="middle" letter-spacing="1">{esc(title)}</text>
   <text class="mono" x="{W/2}" y="220" font-size="17" fill="{MUTED}" text-anchor="middle" letter-spacing="2">{esc(sub)}</text>
   <rect x="{W/2-90}" y="242" width="180" height="3" rx="1.5" fill="url(#edge)"/>"""
-    return svg(W, H, "Automation, security and data", defs, style, body)
+    return svg(W, H, t["focus_t"], defs, style, body)
 
 
 # ---------------------------------------------------------------- cartões
@@ -329,36 +382,49 @@ def card(mono: str, title: str, lines: list[str], tags: list[str], pill: str, ac
     return svg(W, H, f"{title}: {' '.join(lines)}", defs, style, body)
 
 
-PROJECTS = [
-    ("auditor-ibs-cbs", "IBS", ["Catches IBS/CBS tax-reform errors in", "e-invoices before SEFAZ rejects them."],
-     ["Python", "JavaScript", "SQL", "GitHub Action"], "LIVE DEMO", "#4ade80", True),
-    ("agent-mcp-guard", "MCP", ["Finds hidden instructions and credential", "leaks in AI agent and MCP config files."],
-     ["Python", "Zero deps", "SARIF"], "LIVE DEMO", "#4ade80", True),
-    ("win-event-triage", "EVT", ["Read-only Windows log triage after an", "incident. 18 rules on MITRE ATT&CK."],
-     ["PowerShell", "Python", "Pester"], "LIVE DEMO", "#67e8f9", True),
-    ("cnpj-alfanumerico", "CNPJ", ["Ready for the 2026 alphanumeric CNPJ.", "Finds old digit-only checks in your code."],
-     ["TypeScript", "CLI", "Library"], "CLI + LIB", "#fbbf24", False),
-    ("pii-screenshot-guard", "PII", ["Masks CPF, cards, keys and internal IPs", "in logs and screenshots before you share."],
-     ["Python", "OCR", "CI check"], "DOCS", "#fbbf24", False),
-    ("tsql-retail-ops-analytics", "SQL", ["Real SQL Server fixes, rebuilt on fake", "data with the before and the after."],
-     ["T-SQL", "SQL Server 2022", "CI"], "CI TESTED", "#f87171", False),
+PROJECTS = [  # (slug, sigla, cor, ao vivo, {língua: (linhas, etiquetas, selo)})
+    ("auditor-ibs-cbs", "IBS", "#4ade80", True, {
+        "en": (["Catches IBS/CBS tax-reform errors in", "e-invoices before SEFAZ rejects them."],
+               ["Python", "JavaScript", "SQL", "GitHub Action"], "LIVE DEMO"),
+        "pt": (["Acha o erro de IBS/CBS na nota fiscal", "antes de a SEFAZ devolver."],
+               ["Python", "JavaScript", "SQL", "GitHub Action"], "DEMO NO AR")}),
+    ("agent-mcp-guard", "MCP", "#4ade80", True, {
+        "en": (["Finds hidden instructions and credential", "leaks in AI agent and MCP config files."],
+               ["Python", "Zero deps", "SARIF"], "LIVE DEMO"),
+        "pt": (["Pega instrução escondida e senha vazando", "nos arquivos de agentes de IA e MCP."],
+               ["Python", "Sem dependências", "SARIF"], "DEMO NO AR")}),
+    ("win-event-triage", "EVT", "#67e8f9", True, {
+        "en": (["Read-only Windows log triage after an", "incident. 18 rules on MITRE ATT&CK."],
+               ["PowerShell", "Python", "Pester"], "LIVE DEMO"),
+        "pt": (["Primeira olhada nos logs do Windows depois", "do incidente, sem mexer em nada. 18 regras."],
+               ["PowerShell", "Python", "MITRE ATT&CK"], "DEMO NO AR")}),
+    ("cnpj-alfanumerico", "CNPJ", "#fbbf24", False, {
+        "en": (["Ready for the 2026 alphanumeric CNPJ.", "Finds old digit-only checks in your code."],
+               ["TypeScript", "CLI", "Library"], "CLI + LIB"),
+        "pt": (["O CNPJ vai ter letras em 2026. Isto acha", "no seu código a validação que vai quebrar."],
+               ["TypeScript", "CLI", "Biblioteca"], "CLI + LIB")}),
+    ("pii-screenshot-guard", "PII", "#fbbf24", False, {
+        "en": (["Masks CPF, cards, keys and internal IPs", "in logs and screenshots before you share."],
+               ["Python", "OCR", "CI check"], "DOCS"),
+        "pt": (["Esconde CPF, cartão, senha e IP interno", "do print e do log antes de você mandar."],
+               ["Python", "OCR", "Roda no CI"], "DOCS")}),
+    ("tsql-retail-ops-analytics", "SQL", "#f87171", False, {
+        "en": (["Real SQL Server fixes, rebuilt on fake", "data with the before and the after."],
+               ["T-SQL", "SQL Server 2022", "CI"], "CI TESTED"),
+        "pt": (["Consultas que travavam o SQL Server e como", "resolvi. Antes e depois, com dados fictícios."],
+               ["T-SQL", "SQL Server 2022", "CI"], "TESTADO NO CI")}),
 ]
 
 
 # ---------------------------------------------------------------- mapa
-def infra() -> str:
+def infra(t: dict) -> str:
     W, H = 1600, 660
-    nodes = {
-        "pos": (60, 150, 270, "Store servers / POS", "~400 machines", CYAN),
-        "wh": (60, 305, 270, "Warehouse", "picking stages", "#fbbf24"),
-        "dvr": (60, 460, 270, "Store DVRs", "CCTV footage", PINK),
-        "agent": (450, 110, 320, "Fleet agent", "WebSocket + mTLS", CYAN),
-        "sales": (450, 235, 320, "Sales Retransmission", "finds the stuck batch, resends", GREEN),
-        "kpi": (450, 360, 320, "Warehouse Picking KPIs", "throughput per stage", "#fbbf24"),
-        "cctv": (450, 485, 320, "Tickets + CCTV bot", "footage attached to the ticket", PINK),
-        "alert": (1300, 175, 250, "Alerts", "WhatsApp · e-mail", "#f87171"),
-        "desk": (1300, 420, 250, "Service desk", "ticket with root cause", INDIGO_L),
+    geo = {
+        "pos": (60, 150, 270, CYAN), "wh": (60, 305, 270, "#fbbf24"), "dvr": (60, 460, 270, PINK),
+        "agent": (450, 110, 320, CYAN), "sales": (450, 235, 320, GREEN), "kpi": (450, 360, 320, "#fbbf24"),
+        "cctv": (450, 485, 320, PINK), "alert": (1300, 175, 250, "#f87171"), "desk": (1300, 420, 250, INDIGO_L),
     }
+    nodes = {k: (x, y, w, *t["nodes"][k], c) for k, (x, y, w, c) in geo.items()}
     hub = (890, 250, 300, 150)
     NH = 84
 
@@ -409,29 +475,28 @@ def infra() -> str:
     hub_svg = f"""
     <rect class="hubglow" x="{hx-14}" y="{hy-14}" width="{hw+28}" height="{hh+28}" rx="32" fill="none" stroke="{INDIGO}" stroke-width="2"/>
     <rect x="{hx}" y="{hy}" width="{hw}" height="{hh}" rx="24" fill="#0f1f16" stroke="url(#edge)" stroke-width="2.5"/>
-    <text class="mono" x="{hx+hw/2}" y="{hy+46}" font-size="14" fill="{INDIGO_L}" text-anchor="middle" letter-spacing="3">CONTROL PLANE</text>
-    <text class="sans" x="{hx+hw/2}" y="{hy+88}" font-size="28" font-weight="800" fill="#ffffff" text-anchor="middle">Topology Map</text>
-    <text class="sans" x="{hx+hw/2}" y="{hy+118}" font-size="15" fill="{MUTED}" text-anchor="middle">sites · hosts · services</text>"""
+    <text class="mono" x="{hx+hw/2}" y="{hy+46}" font-size="14" fill="{INDIGO_L}" text-anchor="middle" letter-spacing="3">{t['hub'][0]}</text>
+    <text class="sans" x="{hx+hw/2}" y="{hy+88}" font-size="28" font-weight="800" fill="#ffffff" text-anchor="middle">{t['hub'][1]}</text>
+    <text class="sans" x="{hx+hw/2}" y="{hy+118}" font-size="15" fill="{MUTED}" text-anchor="middle">{t['hub'][2]}</text>"""
 
-    more = ["Replication watchdog", "NF-e intake hub", "Time-boxed DB access", "Rollouts as PO · ~80 sites"]
+    more = t["more"]
     m_svg, x = [], 60
-    for i, t in enumerate(more):
-        cw = tw(t, 16) + 46
+    for i, m in enumerate(more):
+        cw = tw(m, 16) + 46
         m_svg.append(f'<rect x="{x}" y="600" width="{cw:.0f}" height="38" rx="19" fill="#0e1511" stroke="#2c4234"/>'
                      f'<circle class="pulse" cx="{x+20}" cy="619" r="4.5" fill="{GREEN}" style="animation-delay:{i*0.4:.1f}s"/>'
-                     f'<text class="sans" x="{x+34}" y="625" font-size="16" fill="#c4d6c9">{esc(t)}</text>')
+                     f'<text class="sans" x="{x+34}" y="625" font-size="16" fill="#c4d6c9">{esc(m)}</text>')
         x += cw + 12
 
     style = ".hubglow { animation: hg 2.6s ease-in-out infinite; } @keyframes hg { 0%,100% { opacity:.15; } 50% { opacity:.8; } }"
-    body = f"""{frame(W, H, 11, "gabriel@gavicode:~$ cat producao.map · private code, names and data removed")}
+    body = f"""{frame(W, H, 11, t["infra_bar"])}
   {constellation(W, H, 20, 11, .5)}
-  <text class="sans" x="60" y="92" font-size="24" font-weight="800" fill="#e6f3ea"><tspan fill="{GREEN}">#</tspan> How the pieces talk</text>
+  <text class="sans" x="60" y="92" font-size="24" font-weight="800" fill="#e6f3ea"><tspan fill="{GREEN}">#</tspan> {t['infra_h']}</text>
   {''.join(e_svg)}
   {''.join(n_svg)}
   {hub_svg}
   {''.join(m_svg)}"""
-    return svg(W, H, "Infrastructure Topology Map: fleet agent, Sales Retransmission, Warehouse Picking KPIs, CCTV tickets, alerts",
-               "", style, body)
+    return svg(W, H, t["infra_t"], "", style, body)
 
 
 # ---------------------------------------------------------------- redes
@@ -492,7 +557,7 @@ def social_icon(path_d: str, bg: str, fg: str, glow: str, delay: float) -> str:
 """
 
 
-def follow_banner() -> str:
+def follow_banner(t: dict) -> str:
     W, H = 1600, 230
     brand = ["#FF0000", "#FE2C55", "#25F4EE", "#D62976", "#FA7E1E", "#0866FF", "#FF6719", "#0A66C2"]
     rnd = random.Random(21)
@@ -520,14 +585,14 @@ def follow_banner() -> str:
     body = f"""{frame(W, H, 8, "gabriel@gavicode:~$ follow --everywhere")}
   {''.join(bubbles)}
   <g class="pop">
-    <text class="sans" x="{W/2-16}" y="122" font-size="64" font-weight="800" fill="url(#brand)" text-anchor="middle">Siga @GaviCode</text>
+    <text class="sans" x="{W/2-16}" y="122" font-size="64" font-weight="800" fill="url(#brand)" text-anchor="middle">{esc(t['follow'])}</text>
   </g>
-  <rect class="cur" x="{W/2+248}" y="76" width="30" height="54" rx="3" fill="{GREEN}"/>
-  <text class="sans" x="{W/2}" y="168" font-size="20" fill="{MUTED}" text-anchor="middle">bastidores de TI de verdade: automação, segurança e o que só aparece em produção</text>
+  <rect class="cur" x="{W/2-16+tw(t['follow'], 64, .6)/2+16:.0f}" y="76" width="30" height="54" rx="3" fill="{GREEN}"/>
+  <text class="sans" x="{W/2}" y="168" font-size="20" fill="{MUTED}" text-anchor="middle">{esc(t['follow_sub'])}</text>
   <g class="arrow">
     <path d="M{W/2-14} 192 L{W/2} 206 L{W/2+14} 192" fill="none" stroke="url(#edge)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
   </g>"""
-    return svg(W, H, "Siga @GaviCode nas redes sociais", defs, style, body)
+    return svg(W, H, t["follow_t"], defs, style, body)
 
 
 # ---------------------------------------------------------------- pilha
@@ -585,7 +650,7 @@ STACK = [
 ]
 
 
-def stack(icons: dict) -> str:
+def stack(icons: dict, t: dict) -> str:
     TW, TH, GAP = 126, 118, 10
     X0, LBL = 330, 60
     ROW = 150
@@ -594,20 +659,22 @@ def stack(icons: dict) -> str:
     H = TOP + ROW * len(STACK) + 20
     rows = []
     n = 0
-    for r, (cat, accent, items) in enumerate(STACK):
+    for r, (_, accent, items) in enumerate(STACK):
+        cat = t["cats"][r]
         y = TOP + r * ROW
         rows.append(f"""
   <g class="in" style="animation-delay:{r*0.12:.2f}s">
     <rect x="40" y="{y-8}" width="{W-80}" height="{ROW-12}" rx="22" fill="#0b100d" fill-opacity=".7" stroke="#1d2b22"/>
     <rect x="40" y="{y+20}" width="4" height="{ROW-68}" rx="2" fill="{accent}"/>
     <text class="mono" x="{LBL+8}" y="{y+40}" font-size="15" fill="{accent}" letter-spacing="2">{r+1:02d}</text>
-    <text class="sans" x="{LBL+8}" y="{y+74}" font-size="21" font-weight="800" fill="#e6f3ea">{esc(cat)}</text>
+    <text class="sans" x="{LBL+8}" y="{y+74}" font-size="21" font-weight="800" fill="#e6f3ea">{cat}</text>
     <circle class="pulse" cx="{LBL+14}" cy="{y+101}" r="5" fill="{accent}" style="animation-delay:{r*0.3:.1f}s"/>
-    <text class="sans" x="{LBL+28}" y="{y+107}" font-size="16" fill="{MUTED}">{len(items)} tools</text>
+    <text class="sans" x="{LBL+28}" y="{y+107}" font-size="16" fill="{MUTED}">{len(items)} {t['tools']}</text>
     <clipPath id="rc{r}"><rect x="{X0}" y="{y}" width="{len(items)*(TW+GAP)-GAP}" height="{TH}" rx="18"/></clipPath>
     <g clip-path="url(#rc{r})"><rect class="sweep" x="{X0}" y="{y}" width="140" height="{TH}" fill="url(#sw)" style="animation-delay:{r*0.9:.1f}s"/></g>
   </g>""")
         for c, (label, key, color) in enumerate(items):
+            label = t["labels"].get(label, label)
             x = X0 + c * (TW + GAP)
             if key.startswith("@"):
                 glyph = _custom(key[1:], color)
@@ -643,11 +710,11 @@ def stack(icons: dict) -> str:
     total = sum(len(i) for _, _, i in STACK)
     body = f"""{frame(W, H, 13, "gabriel@gavicode:~$ stack --all")}
   <rect width="{W}" height="{H}" rx="28" fill="url(#top)"/>
-  <text class="sans" x="60" y="102" font-size="30" font-weight="800" fill="#e6f3ea"><tspan fill="{GREEN}">#</tspan> What I work with</text>
+  <text class="sans" x="60" y="102" font-size="30" font-weight="800" fill="#e6f3ea"><tspan fill="{GREEN}">#</tspan> {t['stack_h']}</text>
   <g>
     <rect x="{W-260}" y="66" width="200" height="42" rx="21" fill="{INDIGO}" fill-opacity=".12" stroke="{INDIGO}" stroke-opacity=".6"/>
     <circle class="pulse" cx="{W-236}" cy="87" r="6" fill="{GREEN}"/>
-    <text class="sans" x="{W-218}" y="93" font-size="17" font-weight="700" fill="#dcfce7">{total} technologies</text>
+    <text class="sans" x="{W-218}" y="93" font-size="17" font-weight="700" fill="#dcfce7">{total} {t['techs']}</text>
   </g>
   {''.join(rows)}"""
     return svg(W, H, "Stack: " + ", ".join(l for _, _, it in STACK for l, _, _ in it), defs, style, body)
@@ -659,20 +726,23 @@ def main() -> None:
     ap.add_argument("--out", default="assets")
     a = ap.parse_args()
     out = Path(a.out)
-    (out / "projects").mkdir(parents=True, exist_ok=True)
     av = base64.b64encode(Path(a.avatar).read_bytes()).decode()
-    (out / "hero.svg").write_text(hero(av), encoding="utf-8")
-    (out / "focus.svg").write_text(focus(), encoding="utf-8")
-    (out / "infra.svg").write_text(infra(), encoding="utf-8")
-    for slug, mono, lines, tags, pill, accent, live in PROJECTS:
-        (out / "projects" / f"{slug}.svg").write_text(card(mono, slug, lines, tags, pill, accent, live), encoding="utf-8")
     icons = json.loads((Path(__file__).parent / "social_icons.json").read_text(encoding="utf-8"))
     (out / "social").mkdir(exist_ok=True)
     for i, (name, bg, fg, glow) in enumerate(SOCIALS):
         (out / "social" / f"{name}.svg").write_text(social_icon(icons[name], bg, fg, glow, i * 0.25), encoding="utf-8")
-    (out / "follow.svg").write_text(follow_banner(), encoding="utf-8")
     stack_icons = json.loads((Path(__file__).parent / "stack_icons.json").read_text(encoding="utf-8"))
-    (out / "stack.svg").write_text(stack(stack_icons), encoding="utf-8")
+    for lang, t in TXT.items():  # uma pasta por língua: assets/en, assets/pt
+        d = out / lang
+        (d / "projects").mkdir(parents=True, exist_ok=True)
+        (d / "hero.svg").write_text(hero(av, t), encoding="utf-8")
+        (d / "focus.svg").write_text(focus(t), encoding="utf-8")
+        (d / "infra.svg").write_text(infra(t), encoding="utf-8")
+        (d / "follow.svg").write_text(follow_banner(t), encoding="utf-8")
+        (d / "stack.svg").write_text(stack(stack_icons, t), encoding="utf-8")
+        for slug, mono, accent, live, by_lang in PROJECTS:
+            lines, tags, pill = by_lang[lang]
+            (d / "projects" / f"{slug}.svg").write_text(card(mono, slug, lines, tags, pill, accent, live), encoding="utf-8")
     print("ok")
 
 

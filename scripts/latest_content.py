@@ -23,7 +23,13 @@ FEEDS = {
 }
 LIMIT = 5
 START, END = "<!-- LATEST:START -->", "<!-- LATEST:END -->"
-EMPTY = "_Nothing published yet. New videos and posts show up here automatically._"
+EMPTY = {"en": "_Nothing published yet. New videos and posts show up here automatically._",
+         "pt": "_Ainda não tem nada publicado. Vídeos e posts novos aparecem aqui sozinhos._"}
+MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
+
+
+def fmt(date: datetime, lang: str) -> str:
+    return f"{date.day} {MESES[date.month-1]} {date.year}" if lang == "pt" else f"{date:%b %d, %Y}"
 
 NS = {"atom": "http://www.w3.org/2005/Atom"}
 
@@ -58,13 +64,7 @@ def parse_rss(raw: bytes) -> list[tuple[datetime, str, str]]:
     return items
 
 
-def main(readme_path: str) -> int:
-    path = Path(readme_path)
-    text = path.read_text(encoding="utf-8")
-    if START not in text or END not in text:
-        print("marcadores não encontrados no README", file=sys.stderr)
-        return 1
-
+def collect() -> list | None:
     entries = []
     failures = 0
     for source, url in FEEDS.items():
@@ -76,26 +76,40 @@ def main(readme_path: str) -> int:
             failures += 1
             continue
         entries += [(d, source, t, u) for d, t, u in parsed]
-
     if failures == len(FEEDS):
-        print("nenhum feed respondeu; README mantido", file=sys.stderr)
-        return 0
-
+        return None
     entries.sort(key=lambda e: e[0], reverse=True)
-    lines = [
-        f"- **{source}** · [{html.escape(title, quote=False)}]({url}) <sub>{date:%b %d, %Y}</sub>"
-        for date, source, title, url in entries[:LIMIT]
-    ] or [EMPTY]
+    return entries[:LIMIT]
 
+
+def update(path: Path, entries: list) -> None:
+    lang = "pt" if path.stem.lower().endswith(("pt", "pt-br")) else "en"
+    text = path.read_text(encoding="utf-8")
+    if START not in text or END not in text:
+        print(f"{path}: marcadores não encontrados", file=sys.stderr)
+        return
+    lines = [
+        f"- **{source}** · [{html.escape(title, quote=False)}]({url}) <sub>{fmt(date, lang)}</sub>"
+        for date, source, title, url in entries
+    ] or [EMPTY[lang]]
     block = f"{START}\n" + "\n".join(lines) + f"\n{END}"
     new = re.sub(re.escape(START) + r".*?" + re.escape(END), lambda _: block, text, flags=re.S)
     if new != text:
         path.write_text(new, encoding="utf-8")
-        print(f"README atualizado ({min(len(entries), LIMIT)} itens)")
+        print(f"{path}: atualizado ({len(entries)} itens)")
     else:
-        print("nada mudou")
+        print(f"{path}: nada mudou")
+
+
+def main(paths: list[str]) -> int:
+    entries = collect()
+    if entries is None:
+        print("nenhum feed respondeu; READMEs mantidos", file=sys.stderr)
+        return 0
+    for p in paths:
+        update(Path(p), entries)
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1] if len(sys.argv) > 1 else "README.md"))
+    sys.exit(main(sys.argv[1:] or ["README.md", "README.pt-BR.md"]))

@@ -130,10 +130,38 @@ def streaks(days: list[tuple[str, int]]):
 
 
 # ------------------------------------------------------------------ desenho
+MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
+L = {  # cada língua escrita do seu jeito, não traduzida linha a linha
+    "en": {"title": "GitHub activity", "sub": "@gavicode · last 12 months · updated {d}", "repos": "{n} public repos",
+           "stars": "★ {n} stars", "langs_n": "{n} languages", "total": "Total contributions", "today": "today",
+           "days": "days", "cur": "Current streak", "since": "since {d}", "none": "starts with the next commit",
+           "best": "matches the longest one", "togo": "{n} days to beat the record", "long": "Longest streak",
+           "hours": "Commits by hour", "tz": "Brasília time (UTC−3)", "peak": "peak", "top": "Top languages",
+           "languages": "languages", "mix": "What the year was made of",
+           "mix_l": ["Commits", "Pull requests", "New repositories", "Issues", "Code reviews"],
+           "t": "GitHub activity of @gavicode: {a} contributions in the last year, current streak {b} days, longest {c} days"},
+    "pt": {"title": "Atividade no GitHub", "sub": "@gavicode · últimos 12 meses · atualizado em {d}", "repos": "{n} repos públicos",
+           "stars": "★ {n} estrelas", "langs_n": "{n} linguagens", "total": "Contribuições no ano", "today": "hoje",
+           "days": "dias", "cur": "Sequência atual", "since": "desde {d}", "none": "começa no próximo commit",
+           "best": "empatada com a maior", "togo": "faltam {n} dias pro recorde", "long": "Maior sequência",
+           "hours": "Commits por hora", "tz": "horário de Brasília (UTC−3)", "peak": "pico", "top": "Linguagens mais usadas",
+           "languages": "linguagens", "mix": "Do que o ano foi feito",
+           "mix_l": ["Commits", "Pull requests", "Repos novos", "Issues", "Revisões de PR"],
+           "t": "Atividade de @gavicode no GitHub: {a} contribuições no último ano, sequência atual de {b} dias, maior de {c} dias"},
+}
+LANG = "en"
+
+
+def num(n: int) -> str:
+    return f"{n:,}".replace(",", ".") if LANG == "pt" else f"{n:,}"
+
+
 def fmt_date(iso: str | None) -> str:
     if not iso:
         return "-"
-    d = dt.date.fromisoformat(iso)
+    d = dt.date.fromisoformat(iso) if isinstance(iso, str) else iso
+    if LANG == "pt":
+        return f"{d.day} {MESES[d.month-1]} {d.year}"
     return d.strftime("%b %d, %Y").replace(" 0", " ")
 
 
@@ -146,12 +174,15 @@ def panel(x, y, w, h, title=None, sub=None):
     return s
 
 
-def build(d: dict) -> str:
+def build(d: dict, lang: str = "en") -> str:
+    global LANG
+    LANG = lang
+    t = L[lang]
     W, H = 1600, 1010
     days = d["days"]
     current, cur_start, longest, (l_start, l_end) = streaks(days)
     first = days[0][0] if days else None
-    today = dt.datetime.now(BRT).strftime("%b %d, %Y").replace(" 0", " ")
+    today = fmt_date(dt.datetime.now(BRT).date())
 
     # sparkline semanal
     weekly = [sum(c for _, c in days[i:i + 7]) for i in range(0, len(days), 7)]
@@ -191,7 +222,7 @@ def build(d: dict) -> str:
         px = bx0 + p * (bw + bgap)
         pw = (q - p) * (bw + bgap) + bw
         bars.append(f'<rect x="{px-6:.1f}" y="{base-bh-44}" width="{pw+12:.1f}" height="{bh+50}" rx="12" fill="{CYAN}" fill-opacity=".06" stroke="{CYAN}" stroke-opacity=".25"/>'
-                    f'<text class="sans" x="{px+pw/2:.1f}" y="{base-bh-20}" font-size="14" font-weight="700" fill="{CYAN}" text-anchor="middle">peak</text>')
+                    f'<text class="sans" x="{px+pw/2:.1f}" y="{base-bh-20}" font-size="14" font-weight="700" fill="{CYAN}" text-anchor="middle">{t['peak']}</text>')
 
     # donut de linguagens
     langs = d["langs"][:6]
@@ -215,7 +246,7 @@ def build(d: dict) -> str:
     top_pct = langs[0][1] / tot * 100 if langs else 0
 
     # o que o ano teve
-    mix = d["mix"]
+    mix = [(t["mix_l"][i], v) for i, (_, v) in enumerate(d["mix"])]
     mmax = max(v for _, v in mix) or 1
     colors = [INDIGO, CYAN, GREEN, "#fbbf24", PINK]
     mix_svg = []
@@ -225,7 +256,7 @@ def build(d: dict) -> str:
         mix_svg.append(f'<text class="sans" x="850" y="{y}" font-size="17" fill="#d8e6dc">{label}</text>'
                        f'<rect x="1030" y="{y-14}" width="340" height="16" rx="8" fill="#132019"/>'
                        f'<rect class="grow" x="1030" y="{y-14}" width="{w:.0f}" height="16" rx="8" fill="{colors[i]}" style="animation-delay:{0.2+i*0.12:.2f}s"/>'
-                       f'<text class="mono" x="1500" y="{y}" font-size="17" font-weight="700" fill="#e6f3ea" text-anchor="end">{v:,}</text>')
+                       f'<text class="mono" x="1500" y="{y}" font-size="17" font-weight="700" fill="#e6f3ea" text-anchor="end">{num(v)}</text>')
 
     style = f"""
       .sans {{ {SANS}; }} .mono {{ {MONO}; }}
@@ -245,7 +276,7 @@ def build(d: dict) -> str:
 
     per = 2 * (W + H)
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-labelledby="t">
-  <title id="t">GitHub activity of @gavicode: {d['total']} contributions in the last year, current streak {current} days, longest {longest} days</title>
+  <title id="t">{t['t'].format(a=d['total'], b=current, c=longest)}</title>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#070a08"/><stop offset="1" stop-color="#0b1a10"/></linearGradient>
     <radialGradient id="glow" cx=".5" cy="0" r=".7"><stop offset="0" stop-color="#22c55e" stop-opacity=".25"/><stop offset="1" stop-color="#22c55e" stop-opacity="0"/></radialGradient>
@@ -268,23 +299,23 @@ def build(d: dict) -> str:
   <line x1="1" y1="44" x2="{W-1}" y2="44" stroke="#1d2b22"/>
   <circle cx="30" cy="23" r="6.5" fill="#fb7185"/><circle cx="52" cy="23" r="6.5" fill="#fbbf24"/><circle cx="74" cy="23" r="6.5" fill="#4ade80"/>
   <text class="mono" x="{W/2}" y="28" font-size="15" fill="{MUTED}" text-anchor="middle">gabriel@gavicode:~$ git log --since="1 year" --stat</text>
-  <text class="sans" x="60" y="90" font-size="30" font-weight="800" fill="#e6f3ea"><tspan fill="{GREEN}">#</tspan> GitHub activity</text>
-  <text class="sans" x="60" y="118" font-size="15" fill="{MUTED}">@gavicode · last 12 months · updated {today}</text>
+  <text class="sans" x="60" y="90" font-size="30" font-weight="800" fill="#e6f3ea"><tspan fill="{GREEN}">#</tspan> {t['title']}</text>
+  <text class="sans" x="60" y="118" font-size="15" fill="{MUTED}">{t['sub'].format(d=today)}</text>
   <g class="fade">
     <rect x="1180" y="66" width="180" height="40" rx="20" fill="{INDIGO}" fill-opacity=".12" stroke="{INDIGO}" stroke-opacity=".6"/>
-    <text class="sans" x="1270" y="92" font-size="15" font-weight="700" fill="#dcfce7" text-anchor="middle">{d['repos']} public repos</text>
+    <text class="sans" x="1270" y="92" font-size="15" font-weight="700" fill="#dcfce7" text-anchor="middle">{t['repos'].format(n=d['repos'])}</text>
     <rect x="1374" y="66" width="166" height="40" rx="20" fill="#fbbf24" fill-opacity=".12" stroke="#fbbf24" stroke-opacity=".6"/>
-    <text class="sans" x="1457" y="92" font-size="15" font-weight="700" fill="#fde68a" text-anchor="middle">{f"★ {d['stars']} stars" if d['stars'] else f"{len(d['langs'])} languages"}</text>
+    <text class="sans" x="1457" y="92" font-size="15" font-weight="700" fill="#fde68a" text-anchor="middle">{t['stars'].format(n=d['stars']) if d['stars'] else t['langs_n'].format(n=len(d['langs']))}</text>
   </g>
 
   {panel(60, 140, 460, 230)}
   <g class="fade">
-    <text class="sans" x="90" y="184" font-size="17" fill="{MUTED}">Total contributions</text>
-    <text class="sans" x="88" y="256" font-size="72" font-weight="800" fill="#e6f3ea">{d['total']:,}</text>
+    <text class="sans" x="90" y="184" font-size="17" fill="{MUTED}">{t['total']}</text>
+    <text class="sans" x="88" y="256" font-size="72" font-weight="800" fill="#e6f3ea">{num(d['total'])}</text>
   </g>
   <path d="{area}" fill="url(#area)" class="fade" style="animation-delay:.8s"/>
   <path class="spark" d="{spark}" fill="none" stroke="{INDIGO_L}" stroke-width="2.5" stroke-linejoin="round"/>
-  <text class="sans" x="90" y="356" font-size="14" fill="{GREEN}">{fmt_date(first)} → today</text>
+  <text class="sans" x="90" y="356" font-size="14" fill="{GREEN}">{fmt_date(first)} → {t['today']}</text>
 
   {panel(540, 140, 520, 230)}
   <circle cx="{rcx}" cy="{rcy}" r="{rr}" fill="none" stroke="#173323" stroke-width="14"/>
@@ -293,31 +324,31 @@ def build(d: dict) -> str:
     <animate attributeName="stroke-dashoffset" from="{circ:.1f}" to="{circ*(1-frac):.1f}" dur="1.6s" begin=".2s" fill="freeze"/></circle>
   <circle class="shine" cx="{rcx}" cy="{rcy}" r="{rr+20}" fill="none" stroke="{INDIGO}" stroke-opacity=".3" stroke-dasharray="2 8"/>
   <text class="sans" x="{rcx}" y="{rcy+14}" font-size="48" font-weight="800" fill="#e6f3ea" text-anchor="middle">{current}</text>
-  <text class="sans" x="{rcx}" y="{rcy+40}" font-size="14" fill="{MUTED}" text-anchor="middle">days</text>
+  <text class="sans" x="{rcx}" y="{rcy+40}" font-size="14" fill="{MUTED}" text-anchor="middle">{t['days']}</text>
   <g class="fade" style="animation-delay:.3s">
     <circle class="pulse" cx="800" cy="210" r="6" fill="{GREEN if current else MUTED}"/>
-    <text class="sans" x="816" y="217" font-size="21" font-weight="800" fill="#e6f3ea">Current streak</text>
-    <text class="sans" x="800" y="250" font-size="16" fill="{CYAN}">{('since ' + fmt_date(cur_start)) if current else 'starts with the next commit'}</text>
-    <text class="sans" x="800" y="280" font-size="15" fill="{MUTED}">{'matches the longest one' if current and current >= longest else f'{max(longest-current,0)} days to beat the record'}</text>
+    <text class="sans" x="816" y="217" font-size="21" font-weight="800" fill="#e6f3ea">{t['cur']}</text>
+    <text class="sans" x="800" y="250" font-size="16" fill="{CYAN}">{t['since'].format(d=fmt_date(cur_start)) if current else t['none']}</text>
+    <text class="sans" x="800" y="280" font-size="15" fill="{MUTED}">{t['best'] if current and current >= longest else t['togo'].format(n=max(longest-current, 0))}</text>
   </g>
 
   {panel(1080, 140, 460, 230)}
   <g class="fade" style="animation-delay:.2s">
-    <text class="sans" x="1110" y="184" font-size="17" fill="{MUTED}">Longest streak</text>
-    <text class="sans" x="1108" y="270" font-size="80" font-weight="800" fill="#e6f3ea">{longest}<tspan font-size="26" fill="{MUTED}" font-weight="400"> days</tspan></text>
+    <text class="sans" x="1110" y="184" font-size="17" fill="{MUTED}">{t['long']}</text>
+    <text class="sans" x="1108" y="270" font-size="80" font-weight="800" fill="#e6f3ea">{longest}<tspan font-size="26" fill="{MUTED}" font-weight="400"> {t['days']}</tspan></text>
     <text class="sans" x="1110" y="330" font-size="15" fill="{CYAN}">{fmt_date(l_start)} → {fmt_date(l_end)}</text>
   </g>
 
-  {panel(60, 392, 1480, 300, "Commits by hour", "Brasília time (UTC−3)")}
+  {panel(60, 392, 1480, 300, t["hours"], t["tz"])}
   {''.join(bars)}
 
-  {panel(60, 714, 720, 260, "Top languages", f"{top_lang} {top_pct:.0f}%")}
+  {panel(60, 714, 720, 260, t["top"], f"{top_lang} {top_pct:.0f}%")}
   {''.join(legend)}
   {''.join(seg)}
   <text class="sans" x="{dcx}" y="{dcy+8}" font-size="28" font-weight="800" fill="#e6f3ea" text-anchor="middle">{len(d['langs'])}</text>
-  <text class="sans" x="{dcx}" y="{dcy+30}" font-size="13" fill="{MUTED}" text-anchor="middle">languages</text>
+  <text class="sans" x="{dcx}" y="{dcy+30}" font-size="13" fill="{MUTED}" text-anchor="middle">{t['languages']}</text>
 
-  {panel(800, 714, 740, 260, "What the year was made of")}
+  {panel(800, 714, 740, 260, t["mix"])}
   {''.join(mix_svg)}
 </svg>
 """
@@ -332,7 +363,8 @@ def main() -> None:
     data = sample() if a.sample else fetch(a.user, os.environ["GITHUB_TOKEN"])
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    (out / "stats.svg").write_text(build(data), encoding="utf-8")
+    (out / "stats.svg").write_text(build(data, "en"), encoding="utf-8")
+    (out / "stats-pt.svg").write_text(build(data, "pt"), encoding="utf-8")
     print(f"stats.svg: {data['total']} contribuições, {data['repos']} repos públicos")
 
 

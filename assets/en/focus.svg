@@ -27,7 +27,7 @@
       .pulse { animation: pulse 1.8s ease-in-out infinite; }
       @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:.3; } }
       .scan { animation: scan 5s linear infinite; } @keyframes scan { from { transform: translateX(-200px); } to { transform: translateX(1700px); } }
-      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .rise, .in, .role:first-of-type { opacity: 1 !important; } }
     </style>
   </defs>
   <rect width="1600" height="300" rx="28" fill="url(#bg)"/>

@@ -29,7 +29,7 @@
       @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
       .sweep { animation: sweep 5s ease-in-out infinite; }
       @keyframes sweep { 0% { transform: translateX(-160px); opacity:0; } 10% { opacity:1; } 70% { transform: translateX(1250px); opacity:1; } 71%,100% { opacity:0; } }
-      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .rise, .in, .role:first-of-type { opacity: 1 !important; } }
     </style>
   </defs>
   <rect width="1600" height="910" rx="28" fill="url(#bg)"/>

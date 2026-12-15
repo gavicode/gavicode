@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="780" height="360" viewBox="0 0 780 360" role="img" aria-labelledby="t">
-  <title id="t">cnpj-alfanumerico: Ready for the 2026 alphanumeric CNPJ. Finds old digit-only checks in your code.</title>
+  <title id="t">agent-mcp-guard: Finds hidden instructions and credential leaks in AI agent and MCP config files.</title>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#070a08"/><stop offset="1" stop-color="#0b100d"/>
@@ -11,7 +11,7 @@
       <circle cx="2" cy="2" r="1.1" fill="#86efac" fill-opacity=".08"/>
     </pattern>
     <radialGradient id="g" cx="1" cy="0" r=".9">
-      <stop offset="0" stop-color="#fbbf24" stop-opacity=".35"/><stop offset="1" stop-color="#fbbf24" stop-opacity="0"/>
+      <stop offset="0" stop-color="#4ade80" stop-opacity=".35"/><stop offset="1" stop-color="#4ade80" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="cbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#070a08"/><stop offset="1" stop-color="#0b100d"/></linearGradient>
     <style>
@@ -23,24 +23,24 @@
       .breath { animation: breath 5s ease-in-out infinite; } @keyframes breath { 0%,100% { opacity:.55; } 50% { opacity:1; } }
       .cur { animation: blink 1s steps(1) infinite; } @keyframes blink { 50% { opacity:0; } }
       .nudge { animation: nudge 2s ease-in-out infinite; } @keyframes nudge { 0%,100% { transform: translateX(0); } 50% { transform: translateX(6px); } }
-      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .rise, .in, .role:first-of-type { opacity: 1 !important; } }
     </style>
   </defs>
   <rect width="780" height="360" rx="24" fill="url(#cbg)"/>
   <rect width="780" height="360" rx="24" fill="url(#dots)"/>
   <rect class="breath" width="780" height="360" rx="24" fill="url(#g)"/>
   <rect x="1" y="1" width="778" height="358" rx="23" fill="none" stroke="#1d2b22" stroke-width="2"/>
-  <rect x="1" y="1" width="778" height="358" rx="23" fill="none" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round"
+  <rect x="1" y="1" width="778" height="358" rx="23" fill="none" stroke="#4ade80" stroke-width="2.5" stroke-linecap="round"
         stroke-dasharray="228 2052">
     <animate attributeName="stroke-dashoffset" from="0" to="-2280" dur="7s" repeatCount="indefinite"/>
   </rect>
-  <rect x="40" y="38" width="76" height="76" rx="20" fill="#fbbf24" fill-opacity=".14" stroke="#fbbf24" stroke-opacity=".8"/>
-  <text class="mono" x="78" y="82" font-size="19" font-weight="800" fill="#fbbf24" text-anchor="middle">CNPJ</text>
-  <rect x="612" y="44" width="128" height="34" rx="17" fill="#fbbf24" fill-opacity=".12" stroke="#fbbf24" stroke-opacity=".7"/>
-  <circle class="pulse" cx="632" cy="61" r="5" fill="#fbbf24"/>
-  <text class="mono" x="644" y="66" font-size="15" font-weight="700" fill="#fbbf24">CLI + LIB</text>
-  <text class="mono" x="40" y="166" font-size="30" font-weight="800" fill="#e6f3ea"><tspan fill="#fbbf24">~/</tspan>cnpj-alfanumerico<tspan class="cur" fill="#fbbf24">▋</tspan></text>
-  <text class="sans" x="40" y="212" font-size="19" fill="#93a99a">Ready for the 2026 alphanumeric CNPJ.</text><text class="sans" x="40" y="244" font-size="19" fill="#93a99a">Finds old digit-only checks in your code.</text>
-  <rect x="40" y="290" width="120" height="34" rx="17" fill="#101a14" stroke="#2c4234"/><text class="sans" x="54" y="312" font-size="15" fill="#c4d6c9">TypeScript</text><rect x="169.5" y="290" width="55" height="34" rx="17" fill="#101a14" stroke="#2c4234"/><text class="sans" x="183.5" y="312" font-size="15" fill="#c4d6c9">CLI</text><rect x="234.95" y="290" width="92" height="34" rx="17" fill="#101a14" stroke="#2c4234"/><text class="sans" x="248.95" y="312" font-size="15" fill="#c4d6c9">Library</text>
-  <text class="sans nudge" x="722" y="318" font-size="30" fill="#fbbf24">→</text>
+  <rect x="40" y="38" width="76" height="76" rx="20" fill="#4ade80" fill-opacity=".14" stroke="#4ade80" stroke-opacity=".8"/>
+  <text class="mono" x="78" y="84" font-size="24" font-weight="800" fill="#4ade80" text-anchor="middle">MCP</text>
+  <rect x="612" y="44" width="128" height="34" rx="17" fill="#4ade80" fill-opacity=".12" stroke="#4ade80" stroke-opacity=".7"/>
+  <circle class="pulse" cx="632" cy="61" r="5" fill="#4ade80"/>
+  <text class="mono" x="644" y="66" font-size="15" font-weight="700" fill="#4ade80">LIVE DEMO</text>
+  <text class="mono" x="40" y="166" font-size="30" font-weight="800" fill="#e6f3ea"><tspan fill="#4ade80">~/</tspan>agent-mcp-guard<tspan class="cur" fill="#4ade80">▋</tspan></text>
+  <text class="sans" x="40" y="212" font-size="19" fill="#93a99a">Finds hidden instructions and credential</text><text class="sans" x="40" y="244" font-size="19" fill="#93a99a">leaks in AI agent and MCP config files.</text>
+  <rect x="40" y="290" width="83" height="34" rx="17" fill="#101a14" stroke="#2c4234"/><text class="sans" x="54" y="312" font-size="15" fill="#c4d6c9">Python</text><rect x="132.9" y="290" width="110" height="34" rx="17" fill="#101a14" stroke="#2c4234"/><text class="sans" x="146.9" y="312" font-size="15" fill="#c4d6c9">Zero deps</text><rect x="253.25" y="290" width="74" height="34" rx="17" fill="#101a14" stroke="#2c4234"/><text class="sans" x="267.25" y="312" font-size="15" fill="#c4d6c9">SARIF</text>
+  <text class="sans nudge" x="722" y="318" font-size="30" fill="#4ade80">→</text>
 </svg>

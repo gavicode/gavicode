@@ -23,7 +23,7 @@
       .breath { animation: breath 5s ease-in-out infinite; } @keyframes breath { 0%,100% { opacity:.55; } 50% { opacity:1; } }
       .cur { animation: blink 1s steps(1) infinite; } @keyframes blink { 50% { opacity:0; } }
       .nudge { animation: nudge 2s ease-in-out infinite; } @keyframes nudge { 0%,100% { transform: translateX(0); } 50% { transform: translateX(6px); } }
-      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .rise, .in, .role:first-of-type { opacity: 1 !important; } }
     </style>
   </defs>
   <rect width="780" height="360" rx="24" fill="url(#cbg)"/>

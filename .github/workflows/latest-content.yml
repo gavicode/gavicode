@@ -1,6 +1,6 @@
 name: Latest content
 
-# Atualiza a lista "Latest videos & posts" do README com os feeds do
+# Atualiza a lista de vídeos e posts recentes dos dois READMEs (EN e PT) com os feeds do
 # YouTube e do Substack (@GaviCode). Roda 2x por dia e pode ser disparado à mão.
 on:
   schedule:
@@ -22,11 +22,11 @@ jobs:
           python-version: "3.12"
 
       - name: Update README
-        run: python scripts/latest_content.py README.md
+        run: python scripts/latest_content.py README.md README.pt-BR.md
 
       - name: Commit if changed
         run: |
-          if git diff --quiet README.md; then
+          if git diff --quiet README.md README.pt-BR.md; then
             echo "Sem mudanças."
             exit 0
           fi

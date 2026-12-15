@@ -26,7 +26,7 @@
       @keyframes arrow { 0%,100% { transform: translateY(0); opacity:.5; } 50% { transform: translateY(8px); opacity:1; } }
       .cur { animation: cur 1.05s steps(1) infinite; }
       @keyframes cur { 50% { opacity: 0; } }
-      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .rise, .in, .role:first-of-type { opacity: 1 !important; } }
     </style>
   </defs>
   <rect width="1600" height="230" rx="28" fill="url(#bg)"/>
@@ -44,7 +44,7 @@
   <g class="pop">
     <text class="sans" x="784.0" y="122" font-size="64" font-weight="800" fill="url(#brand)" text-anchor="middle">Siga @GaviCode</text>
   </g>
-  <rect class="cur" x="1048.0" y="76" width="30" height="54" rx="3" fill="#4ade80"/>
+  <rect class="cur" x="1069" y="76" width="30" height="54" rx="3" fill="#4ade80"/>
   <text class="sans" x="800.0" y="168" font-size="20" fill="#93a99a" text-anchor="middle">bastidores de TI de verdade: automação, segurança e o que só aparece em produção</text>
   <g class="arrow">
     <path d="M786.0 192 L800.0 206 L814.0 192" fill="none" stroke="url(#edge)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
