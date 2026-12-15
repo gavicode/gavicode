@@ -43,4 +43,5 @@ jobs:
         run: |
           python scripts/stats_card.py --sample --out /tmp/stats
           python scripts/contrib_anim.py --sample --out /tmp/stats
-          test -s /tmp/stats/stats-pt.svg && test -s /tmp/stats/contrib-dark-pt.svg
+          python scripts/time_card.py --sample --out /tmp/stats
+          test -s /tmp/stats/stats-pt.svg && test -s /tmp/stats/contrib-dark-pt.svg && test -s /tmp/stats/time-pt.svg

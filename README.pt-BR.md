@@ -67,6 +67,8 @@
 
 ## 📊 Atividade
 
+<img src="https://raw.githubusercontent.com/gavicode/gavicode/output/time-pt.svg" width="100%" alt="Onde vai meu tempo: cada dia dos últimos 6 meses pintado pela área (automação, segurança, dados), com a fatia de commits de cada uma" />
+
 <img src="https://raw.githubusercontent.com/gavicode/gavicode/output/stats-pt.svg" width="100%" alt="Atividade no GitHub: contribuições, sequências, commits por hora e linguagens mais usadas" />
 
 <picture>
