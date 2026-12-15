@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [".github/workflows/snake.yml", "scripts/contrib_anim.py", "scripts/stats_card.py", "scripts/time_card.py"]
+    paths: [".github/workflows/snake.yml", "scripts/contrib_anim.py", "scripts/stats_card.py", "scripts/top_card.py"]
 
 permissions:
   contents: write
@@ -35,10 +35,10 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/stats_card.py --user "${{ github.repository_owner }}" --out dist
 
-      - name: Render "where my time goes"
+      - name: Render gavicode-top (htop-style monitor)
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python scripts/time_card.py --user "${{ github.repository_owner }}" --out dist
+        run: python scripts/top_card.py --user "${{ github.repository_owner }}" --out dist
 
       - name: Publish to output branch
         uses: crazy-max/ghaction-github-pages@v4

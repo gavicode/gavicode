@@ -67,7 +67,7 @@
 
 ## 📊 Activity
 
-<img src="https://raw.githubusercontent.com/gavicode/gavicode/output/time.svg" width="100%" alt="Where my time goes: every day of the last 6 months colored by area (automation, security, data), with the share of commits per area" />
+<img src="https://raw.githubusercontent.com/gavicode/gavicode/output/top.svg" width="100%" alt="gavicode-top: an htop-style monitor of my GitHub. CPU meters per area (automation, security, data), commits per week and repositories listed as processes" />
 
 <img src="https://raw.githubusercontent.com/gavicode/gavicode/output/stats.svg" width="100%" alt="GitHub activity: contributions, streaks, commits by hour and top languages" />
 
