@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="660" viewBox="0 0 1600 660" role="img" aria-labelledby="t">
+  <title id="t">Mapa da infraestrutura: agente da frota, retransmissão de vendas, indicadores do CD, chamados de CFTV e alertas</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#070a08"/><stop offset="1" stop-color="#0b100d"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#67e8f9"/><stop offset=".5" stop-color="#4ade80"/><stop offset="1" stop-color="#fbbf24"/>
+    </linearGradient>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#86efac" fill-opacity=".08"/>
+    </pattern>
+    <style>
+      .sans { font-family:ui-monospace,SFMono-Regular,'Cascadia Code','JetBrains Mono',Menlo,Consolas,monospace; } .mono { font-family:ui-monospace,SFMono-Regular,'Cascadia Code','JetBrains Mono',Menlo,Consolas,monospace; }
+      .tw { animation: tw 5s ease-in-out infinite; }
+      @keyframes tw { 0%,100% { opacity:.25; } 50% { opacity:1; } }
+      .pulse { animation: pulse 1.8s ease-in-out infinite; }
+      @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:.3; } }
+      .hubglow { animation: hg 2.6s ease-in-out infinite; } @keyframes hg { 0%,100% { opacity:.15; } 50% { opacity:.8; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .rise, .in, .role:first-of-type { opacity: 1 !important; } }
+    </style>
+  </defs>
+  <rect width="1600" height="660" rx="28" fill="url(#bg)"/>
+  <rect width="1600" height="660" rx="28" fill="url(#dots)"/>
+  <path d="M1 28 A27 27 0 0 1 28 1 H1572 A27 27 0 0 1 1599 28 V44 H1 Z" fill="#0e1511"/>
+  <line x1="1" y1="44" x2="1599" y2="44" stroke="#1d2b22"/>
+  <circle cx="30" cy="23" r="6.5" fill="#fb7185"/><circle cx="52" cy="23" r="6.5" fill="#fbbf24"/><circle cx="74" cy="23" r="6.5" fill="#4ade80"/>
+  <text class="mono" x="800.0" y="28" font-size="15" fill="#93a99a" text-anchor="middle">gabriel@gavicode:~$ cat producao.map · código fechado, nomes e dados removidos</text>
+  <rect x="1" y="1" width="1598" height="658" rx="27" fill="none" stroke="#1d2b22" stroke-width="2"/>
+  <rect x="1" y="1" width="1598" height="658" rx="27" fill="none" stroke="url(#edge)" stroke-width="2.5"
+        stroke-linecap="round" stroke-dasharray="542 3978">
+    <animate attributeName="stroke-dashoffset" from="0" to="-4520" dur="11s" repeatCount="indefinite"/>
+  </rect>
+  <g opacity="0.5"><line x1="727" y1="366" x2="812" y2="382" stroke="#4ade80" stroke-opacity=".11"/><line x1="727" y1="366" x2="708" y2="535" stroke="#4ade80" stroke-opacity=".11"/><line x1="727" y1="366" x2="829" y2="414" stroke="#4ade80" stroke-opacity=".11"/><line x1="727" y1="366" x2="800" y2="427" stroke="#4ade80" stroke-opacity=".11"/><line x1="727" y1="366" x2="734" y2="197" stroke="#4ade80" stroke-opacity=".11"/><line x1="812" y1="382" x2="829" y2="414" stroke="#4ade80" stroke-opacity=".11"/><line x1="812" y1="382" x2="800" y2="427" stroke="#4ade80" stroke-opacity=".11"/><line x1="314" y1="337" x2="323" y2="175" stroke="#4ade80" stroke-opacity=".11"/><line x1="1000" y1="506" x2="1037" y2="399" stroke="#4ade80" stroke-opacity=".11"/><line x1="175" y1="212" x2="323" y2="175" stroke="#4ade80" stroke-opacity=".11"/><line x1="175" y1="212" x2="76" y2="308" stroke="#4ade80" stroke-opacity=".11"/><line x1="1543" y1="609" x2="1566" y2="627" stroke="#4ade80" stroke-opacity=".11"/><line x1="273" y1="39" x2="323" y2="175" stroke="#4ade80" stroke-opacity=".11"/><line x1="844" y1="66" x2="734" y2="197" stroke="#4ade80" stroke-opacity=".11"/><line x1="708" y1="535" x2="829" y2="414" stroke="#4ade80" stroke-opacity=".11"/><line x1="708" y1="535" x2="800" y2="427" stroke="#4ade80" stroke-opacity=".11"/><line x1="829" y1="414" x2="800" y2="427" stroke="#4ade80" stroke-opacity=".11"/><circle class="tw" cx="727" cy="366" r="2.3" fill="#fbbf24" style="animation-delay:2.56s"/><circle class="tw" cx="1453" cy="309" r="1.5" fill="#86efac" style="animation-delay:3.83s"/><circle class="tw" cx="812" cy="382" r="1.5" fill="#86efac" style="animation-delay:1.45s"/><circle class="tw" cx="314" cy="337" r="2.5" fill="#86efac" style="animation-delay:4.24s"/><circle class="tw" cx="1000" cy="506" r="1.7" fill="#86efac" style="animation-delay:4.64s"/><circle class="tw" cx="175" cy="212" r="2.0" fill="#86efac" style="animation-delay:4.90s"/><circle class="tw" cx="170" cy="516" r="1.9" fill="#86efac" style="animation-delay:2.83s"/><circle class="tw" cx="1098" cy="55" r="2.3" fill="#67e8f9" style="animation-delay:1.35s"/><circle class="tw" cx="1543" cy="609" r="1.8" fill="#86efac" style="animation-delay:0.08s"/><circle class="tw" cx="1037" cy="399" r="2.3" fill="#86efac" style="animation-delay:0.59s"/><circle class="tw" cx="273" cy="39" r="2.2" fill="#67e8f9" style="animation-delay:0.05s"/><circle class="tw" cx="844" cy="66" r="2.4" fill="#86efac" style="animation-delay:0.89s"/><circle class="tw" cx="323" cy="175" r="1.9" fill="#67e8f9" style="animation-delay:0.95s"/><circle class="tw" cx="76" cy="308" r="1.9" fill="#67e8f9" style="animation-delay:1.92s"/><circle class="tw" cx="708" cy="535" r="1.9" fill="#86efac" style="animation-delay:1.06s"/><circle class="tw" cx="829" cy="414" r="2.4" fill="#fbbf24" style="animation-delay:4.87s"/><circle class="tw" cx="800" cy="427" r="2.6" fill="#fbbf24" style="animation-delay:0.10s"/><circle class="tw" cx="734" cy="197" r="1.9" fill="#67e8f9" style="animation-delay:4.27s"/><circle class="tw" cx="1566" cy="627" r="1.5" fill="#86efac" style="animation-delay:0.73s"/><circle class="tw" cx="1324" cy="455" r="1.7" fill="#86efac" style="animation-delay:3.86s"/></g>
+  <text class="sans" x="60" y="92" font-size="24" font-weight="800" fill="#e6f3ea"><tspan fill="#4ade80">#</tspan> Como as peças conversam</text>
+  
+    <path id="e0" d="M330 192 C390 192 390 152 450 152" fill="none" stroke="#1d2b22" stroke-width="2.5"/>
+    <path d="M330 192 C390 192 390 152 450 152" fill="none" stroke="#67e8f9" stroke-opacity=".5" stroke-width="2" stroke-dasharray="5 11">
+      <animate attributeName="stroke-dashoffset" from="32" to="0" dur="1.2s" repeatCount="indefinite"/></path>
+    <circle r="5.5" fill="#67e8f9"><animateMotion dur="2.6s" begin="0.00s" repeatCount="indefinite"><mpath href="#e0"/></animateMotion></circle>
+    <circle r="12" fill="#67e8f9" fill-opacity=".18"><animateMotion dur="2.6s" begin="0.00s" repeatCount="indefinite"><mpath href="#e0"/></animateMotion></circle>
+    <path id="e1" d="M330 192 C390 192 390 277 450 277" fill="none" stroke="#1d2b22" stroke-width="2.5"/>
+    <path d="M330 192 C390 192 390 277 450 277" fill="none" stroke="#4ade80" stroke-opacity=".5" stroke-width="2" stroke-dasharray="5 11">
+      <animate attributeName="stroke-dashoffset" from="32" to="0" dur="1.2s" repeatCount="indefinite"/></path>
+    <circle r="5.5" fill="#4ade80"><animateMotion dur="3.0s" begin="0.37s" repeatCount="indefinite"><mpath href="#e1"/></animateMotion></circle>
+    <circle r="12" fill="#4ade80" fill-opacity=".18"><animateMotion dur="3.0s" begin="0.37s" repeatCount="indefinite"><mpath href="#e1"/></animateMotion></circle>
+    <path id="e2" d="M330 347 C390 347 390 402 450 402" fill="none" stroke="#1d2b22" stroke-width="2.5"/>
+    <path d="M330 347 C390 347 390 402 450 402" fill="none" stroke="#fbbf24" stroke-opacity=".5" stroke-width="2" stroke-dasharray="5 11">
+      <animate attributeName="stroke-dashoffset" from="32" to="0" dur="1.2s" repeatCount="indefinite"/></path>
+    <circle r="5.5" fill="#fbbf24"><animateMotion dur="2.8s" begin="0.74s" repeatCount="indefinite"><mpath href="#e2"/></animateMotion></circle>
+    <circle r="12" fill="#fbbf24" fill-opacity=".18"><animateMotion dur="2.8s" begin="0.74s" repeatCount="indefinite"><mpath href="#e2"/></animateMotion></circle>
+    <path id="e3" d="M330 502 C390 502 390 527 450 527" fill="none" stroke="#1d2b22" stroke-width="2.5"/>
+    <path d="M330 502 C390 502 390 527 450 527" fill="none" stroke="#fbbf24" stroke-opacity=".5" stroke-width="2" stroke-dasharray="5 11">
+      <animate attributeName="stroke-dashoffset" from="32" to="0" dur="1.2s" repeatCount="indefinite"/></path>
+    <circle r="5.5" fill="#fbbf24"><animateMotion dur="3.2s" begin="1.11s" repeatCount="indefinite"><mpath href="#e3"/></animateMotion></circle>
+    <circle r="12" fill="#fbbf24" fill-opacity=".18"><animateMotion dur="3.2s" begin="1.11s" repeatCount="indefinite"><mpath href="#e3"/></animateMotion></circle>
+    <path id="e4" d="M770 152 C830 152 830 325 890 325" fill="none" stroke="#1d2b22" stroke-width="2.5"/>
+    <path d="M770 152 C830 152 830 325 890 325" fill="none" stroke="#67e8f9" stroke-opacity=".5" stroke-width="2" stroke-dasharray="5 11">
+      <animate attributeName="stroke-dashoffset" from="32" to="0" dur="1.2s" repeatCount="indefinite"/></path>
+    <circle r="5.5" fill="#67e8f9"><animateMotion dur="2.4s" begin="1.48s" repeatCount="indefinite"><mpath href="#e4"/></animateMotion></circle>
+    <circle r="12" fill="#67e8f9" fill-opacity=".18"><animateMotion dur="2.4s" begin="1.48s" repeatCount="indefinite"><mpath href="#e4"/></animateMotion></circle>
+    <path id="e5" d="M770 277 C830 277 830 325 890 325" fill="none" stroke="#1d2b22" stroke-width="2.5"/>
+    <path d="M770 277 C830 277 830 325 890 325" fill="none" stroke="#4ade80" stroke-opacity=".5" stroke-width="2" stroke-dasharray="5 11">
+      <animate attributeName="stroke-dashoffset" from="32" to="0" dur="1.2s" repeatCount="indefinite"/></path>
+    <circle r="5.5" fill="#4ade80"><animateMotion dur="2.2s" begin="1.85s" repeatCount="indefinite"><mpath href="#e5"/></animateMotion></circle>
+    <circle r="12" fill="#4ade80" fill-opacity=".18"><animateMotion dur="2.2s" begin="1.85s" repeatCount="indefinite"><mpath href="#e5"/></animateMotion></circle>
+    <path id="e6" d="M770 402 C830 402 830 325 890 325" fill="none" stroke="#1d2b22" stroke-width="2.5"/>
+    <path d="M770 402 C830 402 830 325 890 325" fill="none" stroke="#fbbf24" stroke-opacity=".5" stroke-width="2" stroke-dasharray="5 11">
+      <animate attributeName="stroke-dashoffset" from="32" to="0" dur="1.2s" repeatCount="indefinite"/></path>
+    <circle r="5.5" fill="#fbbf24"><animateMotion dur="2.6s" begin="2.22s" repeatCount="indefinite"><mpath href="#e6"/></animateMotion></circle>
+    <circle r="12" fill="#fbbf24" fill-opacity=".18"><animateMotion dur="2.6s" begin="2.22s" repeatCount="indefinite"><mpath href="#e6"/></animateMotion></circle>
+    <path id="e7" d="M770 527 C1035 527 1035 462 1300 462" fill="none" stroke="#1d2b22" stroke-width="2.5"/>
+    <path d="M770 527 C1035 527 1035 462 1300 462" fill="none" stroke="#fbbf24" stroke-opacity=".5" stroke-width="2" stroke-dasharray="5 11">
+      <animate attributeName="stroke-dashoffset" from="32" to="0" dur="1.2s" repeatCount="indefinite"/></path>
+    <circle r="5.5" fill="#fbbf24"><animateMotion dur="3.4s" begin="2.59s" repeatCount="indefinite"><mpath href="#e7"/></animateMotion></circle>
+    <circle r="12" fill="#fbbf24" fill-opacity=".18"><animateMotion dur="3.4s" begin="2.59s" repeatCount="indefinite"><mpath href="#e7"/></animateMotion></circle>
+    <path id="e8" d="M1190 325 C1245 325 1245 217 1300 217" fill="none" stroke="#1d2b22" stroke-width="2.5"/>
+    <path d="M1190 325 C1245 325 1245 217 1300 217" fill="none" stroke="#f87171" stroke-opacity=".5" stroke-width="2" stroke-dasharray="5 11">
+      <animate attributeName="stroke-dashoffset" from="32" to="0" dur="1.2s" repeatCount="indefinite"/></path>
+    <circle r="5.5" fill="#f87171"><animateMotion dur="2.0s" begin="2.96s" repeatCount="indefinite"><mpath href="#e8"/></animateMotion></circle>
+    <circle r="12" fill="#f87171" fill-opacity=".18"><animateMotion dur="2.0s" begin="2.96s" repeatCount="indefinite"><mpath href="#e8"/></animateMotion></circle>
+    <path id="e9" d="M1190 325 C1245 325 1245 462 1300 462" fill="none" stroke="#1d2b22" stroke-width="2.5"/>
+    <path d="M1190 325 C1245 325 1245 462 1300 462" fill="none" stroke="#86efac" stroke-opacity=".5" stroke-width="2" stroke-dasharray="5 11">
+      <animate attributeName="stroke-dashoffset" from="32" to="0" dur="1.2s" repeatCount="indefinite"/></path>
+    <circle r="5.5" fill="#86efac"><animateMotion dur="2.3s" begin="3.33s" repeatCount="indefinite"><mpath href="#e9"/></animateMotion></circle>
+    <circle r="12" fill="#86efac" fill-opacity=".18"><animateMotion dur="2.3s" begin="3.33s" repeatCount="indefinite"><mpath href="#e9"/></animateMotion></circle>
+  
+    <g>
+      <rect x="60" y="150" width="270" height="84" rx="18" fill="#0e1511" stroke="#67e8f9" stroke-opacity=".55" stroke-width="1.6"/>
+      <rect x="60" y="168" width="4" height="48" rx="2" fill="#67e8f9"/>
+      <circle class="pulse" cx="308" cy="172" r="5" fill="#67e8f9" style="animation-delay:0.0s"/>
+      <text class="sans" x="82" y="187" font-size="18" font-weight="700" fill="#e6f3ea">Servidores e PDVs</text>
+      <text class="sans" x="82" y="213" font-size="14" fill="#93a99a">~400 máquinas</text>
+    </g>
+    <g>
+      <rect x="60" y="305" width="270" height="84" rx="18" fill="#0e1511" stroke="#fbbf24" stroke-opacity=".55" stroke-width="1.6"/>
+      <rect x="60" y="323" width="4" height="48" rx="2" fill="#fbbf24"/>
+      <circle class="pulse" cx="308" cy="327" r="5" fill="#fbbf24" style="animation-delay:0.2s"/>
+      <text class="sans" x="82" y="342" font-size="18" font-weight="700" fill="#e6f3ea">Centro de distrib.</text>
+      <text class="sans" x="82" y="368" font-size="14" fill="#93a99a">etapas da separação</text>
+    </g>
+    <g>
+      <rect x="60" y="460" width="270" height="84" rx="18" fill="#0e1511" stroke="#fbbf24" stroke-opacity=".55" stroke-width="1.6"/>
+      <rect x="60" y="478" width="4" height="48" rx="2" fill="#fbbf24"/>
+      <circle class="pulse" cx="308" cy="482" r="5" fill="#fbbf24" style="animation-delay:0.4s"/>
+      <text class="sans" x="82" y="497" font-size="18" font-weight="700" fill="#e6f3ea">DVRs das lojas</text>
+      <text class="sans" x="82" y="523" font-size="14" fill="#93a99a">imagens do CFTV</text>
+    </g>
+    <g>
+      <rect x="450" y="110" width="320" height="84" rx="18" fill="#0e1511" stroke="#67e8f9" stroke-opacity=".55" stroke-width="1.6"/>
+      <rect x="450" y="128" width="4" height="48" rx="2" fill="#67e8f9"/>
+      <circle class="pulse" cx="748" cy="132" r="5" fill="#67e8f9" style="animation-delay:0.6s"/>
+      <text class="sans" x="472" y="147" font-size="18" font-weight="700" fill="#e6f3ea">Agente da frota</text>
+      <text class="sans" x="472" y="173" font-size="14" fill="#93a99a">WebSocket + mTLS</text>
+    </g>
+    <g>
+      <rect x="450" y="235" width="320" height="84" rx="18" fill="#0e1511" stroke="#4ade80" stroke-opacity=".55" stroke-width="1.6"/>
+      <rect x="450" y="253" width="4" height="48" rx="2" fill="#4ade80"/>
+      <circle class="pulse" cx="748" cy="257" r="5" fill="#4ade80" style="animation-delay:0.8s"/>
+      <text class="sans" x="472" y="272" font-size="18" font-weight="700" fill="#e6f3ea">Retransmissão de vendas</text>
+      <text class="sans" x="472" y="298" font-size="14" fill="#93a99a">acha o lote parado e reenvia</text>
+    </g>
+    <g>
+      <rect x="450" y="360" width="320" height="84" rx="18" fill="#0e1511" stroke="#fbbf24" stroke-opacity=".55" stroke-width="1.6"/>
+      <rect x="450" y="378" width="4" height="48" rx="2" fill="#fbbf24"/>
+      <circle class="pulse" cx="748" cy="382" r="5" fill="#fbbf24" style="animation-delay:1.0s"/>
+      <text class="sans" x="472" y="397" font-size="18" font-weight="700" fill="#e6f3ea">Indicadores do CD</text>
+      <text class="sans" x="472" y="423" font-size="14" fill="#93a99a">quanto cada etapa separa</text>
+    </g>
+    <g>
+      <rect x="450" y="485" width="320" height="84" rx="18" fill="#0e1511" stroke="#fbbf24" stroke-opacity=".55" stroke-width="1.6"/>
+      <rect x="450" y="503" width="4" height="48" rx="2" fill="#fbbf24"/>
+      <circle class="pulse" cx="748" cy="507" r="5" fill="#fbbf24" style="animation-delay:1.2s"/>
+      <text class="sans" x="472" y="522" font-size="18" font-weight="700" fill="#e6f3ea">Chamados + robô do CFTV</text>
+      <text class="sans" x="472" y="548" font-size="14" fill="#93a99a">a imagem já vai no chamado</text>
+    </g>
+    <g>
+      <rect x="1300" y="175" width="250" height="84" rx="18" fill="#0e1511" stroke="#f87171" stroke-opacity=".55" stroke-width="1.6"/>
+      <rect x="1300" y="193" width="4" height="48" rx="2" fill="#f87171"/>
+      <circle class="pulse" cx="1528" cy="197" r="5" fill="#f87171" style="animation-delay:1.4s"/>
+      <text class="sans" x="1322" y="212" font-size="18" font-weight="700" fill="#e6f3ea">Alertas</text>
+      <text class="sans" x="1322" y="238" font-size="14" fill="#93a99a">WhatsApp · e-mail</text>
+    </g>
+    <g>
+      <rect x="1300" y="420" width="250" height="84" rx="18" fill="#0e1511" stroke="#86efac" stroke-opacity=".55" stroke-width="1.6"/>
+      <rect x="1300" y="438" width="4" height="48" rx="2" fill="#86efac"/>
+      <circle class="pulse" cx="1528" cy="442" r="5" fill="#86efac" style="animation-delay:1.6s"/>
+      <text class="sans" x="1322" y="457" font-size="18" font-weight="700" fill="#e6f3ea">Service desk</text>
+      <text class="sans" x="1322" y="483" font-size="14" fill="#93a99a">chamado com a causa</text>
+    </g>
+  
+    <rect class="hubglow" x="876" y="236" width="328" height="178" rx="32" fill="none" stroke="#4ade80" stroke-width="2"/>
+    <rect x="890" y="250" width="300" height="150" rx="24" fill="#0f1f16" stroke="url(#edge)" stroke-width="2.5"/>
+    <text class="mono" x="1040.0" y="296" font-size="14" fill="#86efac" text-anchor="middle" letter-spacing="3">PAINEL CENTRAL</text>
+    <text class="sans" x="1040.0" y="338" font-size="28" font-weight="800" fill="#ffffff" text-anchor="middle">Mapa da rede</text>
+    <text class="sans" x="1040.0" y="368" font-size="15" fill="#93a99a" text-anchor="middle">unidades · máquinas · serviços</text>
+  <rect x="60" y="600" width="231" height="38" rx="19" fill="#0e1511" stroke="#2c4234"/><circle class="pulse" cx="80" cy="619" r="4.5" fill="#4ade80" style="animation-delay:0.0s"/><text class="sans" x="94" y="625" font-size="16" fill="#c4d6c9">Vigia da replicação</text><rect x="303.44" y="600" width="261" height="38" rx="19" fill="#0e1511" stroke="#2c4234"/><circle class="pulse" cx="323.44" cy="619" r="4.5" fill="#4ade80" style="animation-delay:0.4s"/><text class="sans" x="337.44" y="625" font-size="16" fill="#c4d6c9">Central de XML de NF-e</text><rect x="576.1600000000001" y="600" width="290" height="38" rx="19" fill="#0e1511" stroke="#2c4234"/><circle class="pulse" cx="596.1600000000001" cy="619" r="4.5" fill="#4ade80" style="animation-delay:0.8s"/><text class="sans" x="610.1600000000001" y="625" font-size="16" fill="#c4d6c9">Acesso ao banco com prazo</text><rect x="878.1600000000001" y="600" width="388" height="38" rx="19" fill="#0e1511" stroke="#2c4234"/><circle class="pulse" cx="898.1600000000001" cy="619" r="4.5" fill="#4ade80" style="animation-delay:1.2s"/><text class="sans" x="912.1600000000001" y="625" font-size="16" fill="#c4d6c9">Implantações como PO · ~80 unidades</text>
+</svg>
