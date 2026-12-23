@@ -84,11 +84,11 @@
 ## 🎬 Latest videos & posts
 
 <!-- LATEST:START -->
-- **YouTube** · [Critical Keycloak flaw reportedly exploited to hijack accounts](https://www.youtube.com/shorts/QR-EodIWq24) <sub>Dec 22, 2026</sub>
-- **YouTube** · [Coinbase data breach exposes customer KYC verification information](https://www.youtube.com/shorts/mKBDOuD6hyw) <sub>Dec 22, 2026</sub>
-- **YouTube** · [Quest Diagnostics Data Breach Impacts 2.45 Million People](https://www.youtube.com/shorts/LvDKx6SiQTs) <sub>Dec 22, 2026</sub>
-- **YouTube** · [Quest Diagnostics Data Breach Impacts 2.45 Million People](https://www.youtube.com/shorts/z0HEvOfhKAo) <sub>Dec 22, 2026</sub>
-- **YouTube** · [European railway operator Eurostar discloses data breach](https://www.youtube.com/shorts/hqbeinA4Qpo) <sub>Dec 22, 2026</sub>
+- **YouTube** · [Hacker Breaches W3C via Critical HTML Validator Flaw, Steals Account Password Hashes](https://www.youtube.com/shorts/TPcBmv_Sj4U) <sub>Dec 23, 2026</sub>
+- **YouTube** · [Hacker Breaches W3C via Critical HTML Validator Flaw, Steals Account Password Hashes](https://www.youtube.com/shorts/-1rDe2ETXhU) <sub>Dec 23, 2026</sub>
+- **YouTube** · [Hackers Accessed Data of 26.5 Million Yazio Users](https://www.youtube.com/shorts/MOeqIzwGBwQ) <sub>Dec 23, 2026</sub>
+- **YouTube** · [Duas falhas no Acronis Backup para cPanel e WHM são exploradas em ataques](https://www.youtube.com/shorts/_nKApIK0de0) <sub>Dec 23, 2026</sub>
+- **YouTube** · [Hackers Accessed Data of 26.5 Million Yazio Users](https://www.youtube.com/shorts/hzhMfXJtlnQ) <sub>Dec 23, 2026</sub>
 <!-- LATEST:END -->
 
 ---
