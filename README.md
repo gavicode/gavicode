@@ -84,7 +84,11 @@
 ## 🎬 Latest videos & posts
 
 <!-- LATEST:START -->
-- **YouTube** · [Critical ASP.NET NemesIIS Flaw Under Mass Exploitation, Impacting Over 2,200 Hosts](https://www.youtube.com/shorts/i_WTIA0qA5c) <sub>Dec 14, 2026</sub>
+- **YouTube** · [Critical Keycloak flaw reportedly exploited to hijack accounts](https://www.youtube.com/shorts/QR-EodIWq24) <sub>Dec 22, 2026</sub>
+- **YouTube** · [Coinbase data breach exposes customer KYC verification information](https://www.youtube.com/shorts/mKBDOuD6hyw) <sub>Dec 22, 2026</sub>
+- **YouTube** · [Quest Diagnostics Data Breach Impacts 2.45 Million People](https://www.youtube.com/shorts/LvDKx6SiQTs) <sub>Dec 22, 2026</sub>
+- **YouTube** · [Quest Diagnostics Data Breach Impacts 2.45 Million People](https://www.youtube.com/shorts/z0HEvOfhKAo) <sub>Dec 22, 2026</sub>
+- **YouTube** · [European railway operator Eurostar discloses data breach](https://www.youtube.com/shorts/hqbeinA4Qpo) <sub>Dec 22, 2026</sub>
 <!-- LATEST:END -->
 
 ---
