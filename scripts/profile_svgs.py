@@ -383,32 +383,32 @@ def card(mono: str, title: str, lines: list[str], tags: list[str], pill: str, ac
 
 
 PROJECTS = [  # (slug, sigla, cor, ao vivo, {língua: (linhas, etiquetas, selo)})
-    ("auditor-ibs-cbs", "IBS", "#4ade80", True, {
+    ("GaviTax", "IBS", "#4ade80", True, {
         "en": (["Catches IBS/CBS tax-reform errors in", "e-invoices before SEFAZ rejects them."],
                ["Python", "JavaScript", "SQL", "GitHub Action"], "LIVE DEMO"),
         "pt": (["Acha o erro de IBS/CBS na nota fiscal", "antes de a SEFAZ devolver."],
                ["Python", "JavaScript", "SQL", "GitHub Action"], "DEMO NO AR")}),
-    ("agent-mcp-guard", "MCP", "#4ade80", True, {
+    ("GaviShield-AI", "MCP", "#4ade80", True, {
         "en": (["Finds hidden instructions and credential", "leaks in AI agent and MCP config files."],
                ["Python", "Zero deps", "SARIF"], "LIVE DEMO"),
         "pt": (["Pega instrução escondida e senha vazando", "nos arquivos de agentes de IA e MCP."],
                ["Python", "Sem dependências", "SARIF"], "DEMO NO AR")}),
-    ("win-event-triage", "EVT", "#67e8f9", True, {
+    ("GaviHunt", "EVT", "#67e8f9", True, {
         "en": (["Read-only Windows log triage after an", "incident. 18 rules on MITRE ATT&CK."],
                ["PowerShell", "Python", "Pester"], "LIVE DEMO"),
         "pt": (["Primeira olhada nos logs do Windows depois", "do incidente, sem mexer em nada. 18 regras."],
                ["PowerShell", "Python", "MITRE ATT&CK"], "DEMO NO AR")}),
-    ("cnpj-alfanumerico", "CNPJ", "#fbbf24", False, {
+    ("GaviCNPJ", "CNPJ", "#fbbf24", False, {
         "en": (["Ready for the 2026 alphanumeric CNPJ.", "Finds old digit-only checks in your code."],
                ["TypeScript", "CLI", "Library"], "CLI + LIB"),
         "pt": (["O CNPJ vai ter letras em 2026. Isto acha", "no seu código a validação que vai quebrar."],
                ["TypeScript", "CLI", "Biblioteca"], "CLI + LIB")}),
-    ("pii-screenshot-guard", "PII", "#fbbf24", False, {
+    ("GaviMask", "PII", "#fbbf24", False, {
         "en": (["Masks CPF, cards, keys and internal IPs", "in logs and screenshots before you share."],
                ["Python", "OCR", "CI check"], "DOCS"),
         "pt": (["Esconde CPF, cartão, senha e IP interno", "do print e do log antes de você mandar."],
                ["Python", "OCR", "Roda no CI"], "DOCS")}),
-    ("tsql-retail-ops-analytics", "SQL", "#f87171", False, {
+    ("GaviSQL", "SQL", "#f87171", False, {
         "en": (["Real SQL Server fixes, rebuilt on fake", "data with the before and the after."],
                ["T-SQL", "SQL Server 2022", "CI"], "CI TESTED"),
         "pt": (["Consultas que travavam o SQL Server e como", "resolvi. Antes e depois, com dados fictícios."],

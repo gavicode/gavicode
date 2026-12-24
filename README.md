@@ -30,16 +30,16 @@
 
 <table>
   <tr>
-    <td width="50%"><a href="https://github.com/gavicode/auditor-ibs-cbs"><img src="assets/en/projects/auditor-ibs-cbs.svg" width="100%" alt="auditor-ibs-cbs" /></a></td>
-    <td width="50%"><a href="https://github.com/gavicode/agent-mcp-guard"><img src="assets/en/projects/agent-mcp-guard.svg" width="100%" alt="agent-mcp-guard" /></a></td>
+    <td width="50%"><a href="https://github.com/gavicode/GaviTax"><img src="assets/en/projects/GaviTax.svg" width="100%" alt="GaviTax" /></a></td>
+    <td width="50%"><a href="https://github.com/gavicode/GaviShield-AI"><img src="assets/en/projects/GaviShield-AI.svg" width="100%" alt="GaviShield-AI" /></a></td>
   </tr>
   <tr>
-    <td width="50%"><a href="https://github.com/gavicode/win-event-triage"><img src="assets/en/projects/win-event-triage.svg" width="100%" alt="win-event-triage" /></a></td>
-    <td width="50%"><a href="https://github.com/gavicode/cnpj-alfanumerico"><img src="assets/en/projects/cnpj-alfanumerico.svg" width="100%" alt="cnpj-alfanumerico" /></a></td>
+    <td width="50%"><a href="https://github.com/gavicode/GaviHunt"><img src="assets/en/projects/GaviHunt.svg" width="100%" alt="GaviHunt" /></a></td>
+    <td width="50%"><a href="https://github.com/gavicode/GaviCNPJ"><img src="assets/en/projects/GaviCNPJ.svg" width="100%" alt="GaviCNPJ" /></a></td>
   </tr>
   <tr>
-    <td width="50%"><a href="https://github.com/gavicode/pii-screenshot-guard"><img src="assets/en/projects/pii-screenshot-guard.svg" width="100%" alt="pii-screenshot-guard" /></a></td>
-    <td width="50%"><a href="https://github.com/gavicode/tsql-retail-ops-analytics"><img src="assets/en/projects/tsql-retail-ops-analytics.svg" width="100%" alt="tsql-retail-ops-analytics" /></a></td>
+    <td width="50%"><a href="https://github.com/gavicode/GaviMask"><img src="assets/en/projects/GaviMask.svg" width="100%" alt="GaviMask" /></a></td>
+    <td width="50%"><a href="https://github.com/gavicode/GaviSQL"><img src="assets/en/projects/GaviSQL.svg" width="100%" alt="GaviSQL" /></a></td>
   </tr>
 </table>
 
@@ -49,14 +49,14 @@
 
 | Project | What it does |
 | :--- | :--- |
-| [lgpd-ropa-kit](https://github.com/gavicode/lgpd-ropa-kit) | LGPD/GDPR record of processing as one YAML per process, checked on every change. Builds a risk matrix and a draft DPIA. |
-| [odata-incremental-sync](https://github.com/gavicode/odata-incremental-sync) | Pulls only what changed from OData APIs and saves the bookmark only after the database confirms the write. Daily key-only check finds what's missing. |
-| [ad-access-audit](https://github.com/gavicode/ad-access-audit) | Read-only Active Directory access review: stale accounts, passwords that never expire, disabled users still in admin groups. One report sorted by severity. |
-| [nfe-toolkit](https://github.com/gavicode/nfe-toolkit) | Checks NF-e keys, reads XMLs, sorts them by month and tells you which invoices are missing from a folder. |
-| [infra-ops-playbook](https://github.com/gavicode/infra-ops-playbook) | 24 real troubleshooting cases for Windows/AD, Linux, Docker and Nginx mTLS, with the scripts that fixed them. |
-| [queue-health-watchdog](https://github.com/gavicode/queue-health-watchdog) | Tells a busy queue from a stuck one, so the alert only fires when something is really wrong. |
-| [OtimizaPC](https://github.com/gavicode/OtimizaPC) | Windows cleanup app that never deletes anything without showing you first. Restore point in one click. |
-| [Thunderbird-Outlook](https://github.com/gavicode/Thunderbird-Outlook) | Moves email and contacts between Thunderbird and Outlook in both directions, keeping folders, dates and attachments. |
+| [GaviLGPD](https://github.com/gavicode/GaviLGPD) | LGPD/GDPR record of processing as one YAML per process, checked on every change. Builds a risk matrix and a draft DPIA. |
+| [GaviSync](https://github.com/gavicode/GaviSync) | Pulls only what changed from OData APIs and saves the bookmark only after the database confirms the write. Daily key-only check finds what's missing. |
+| [GaviAccess](https://github.com/gavicode/GaviAccess) | Read-only Active Directory access review: stale accounts, passwords that never expire, disabled users still in admin groups. One report sorted by severity. |
+| [GaviNota](https://github.com/gavicode/GaviNota) | Checks NF-e keys, reads XMLs, sorts them by month and tells you which invoices are missing from a folder. |
+| [GaviOps](https://github.com/gavicode/GaviOps) | 24 real troubleshooting cases for Windows/AD, Linux, Docker and Nginx mTLS, with the scripts that fixed them. |
+| [GaviWatch](https://github.com/gavicode/GaviWatch) | Tells a busy queue from a stuck one, so the alert only fires when something is really wrong. |
+| [GaviClean](https://github.com/gavicode/GaviClean) | Windows cleanup app that never deletes anything without showing you first. Restore point in one click. |
+| [GaviMail](https://github.com/gavicode/GaviMail) | Moves email and contacts between Thunderbird and Outlook in both directions, keeping folders, dates and attachments. |
 | [gavicode.github.io](https://github.com/gavicode/gavicode.github.io) | My portfolio. Live simulations, a terminal, `Ctrl+K`, 30-second demos and real cases told as problem → fix → result. |
 
 </details>

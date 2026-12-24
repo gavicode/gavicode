@@ -31,11 +31,11 @@ WEEKS = 13
 BRT = dt.timezone(dt.timedelta(hours=-3))
 
 REPO_AREA = {
-    "queue-health-watchdog": "auto", "OtimizaPC": "auto", "Thunderbird-Outlook": "auto", "infra-ops-playbook": "auto",
-    "win-event-triage": "sec", "agent-mcp-guard": "sec", "pii-screenshot-guard": "sec", "lgpd-ropa-kit": "sec",
-    "ad-access-audit": "sec",
-    "tsql-retail-ops-analytics": "data", "auditor-ibs-cbs": "data", "nfe-toolkit": "data",
-    "odata-incremental-sync": "data", "cnpj-alfanumerico": "data",
+    "GaviWatch": "auto", "GaviClean": "auto", "GaviMail": "auto", "GaviOps": "auto",
+    "GaviHunt": "sec", "GaviShield-AI": "sec", "GaviMask": "sec", "GaviLGPD": "sec",
+    "GaviAccess": "sec",
+    "GaviSQL": "data", "GaviTax": "data", "GaviNota": "data",
+    "GaviSync": "data", "GaviCNPJ": "data",
 }
 TOPIC_AREA = [
     ("sec", {"security", "seguranca-da-informacao", "ciberseguranca", "cybersecurity", "lgpd", "gdpr", "privacy", "dfir", "devsecops"}),

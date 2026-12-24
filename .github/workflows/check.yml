@@ -19,8 +19,8 @@ jobs:
             case "$f" in *pt*) L=pt; S=stats-pt.svg ;; *) L=en; S=stats.svg ;; esac
             for t in "gavicode.github.io" "assets/$L/hero.svg" "assets/$L/focus.svg" "assets/$L/infra.svg" "assets/$L/stack.svg" \
                      "output/$S" "README.pt-BR.md" \
-                     "auditor-ibs-cbs" "agent-mcp-guard" "win-event-triage" "cnpj-alfanumerico" "pii-screenshot-guard" \
-                     "tsql-retail-ops-analytics" "infra-ops-playbook" "queue-health-watchdog" "OtimizaPC" "Thunderbird-Outlook" \
+                     "GaviTax" "GaviShield-AI" "GaviHunt" "GaviCNPJ" "GaviMask" \
+                     "GaviSQL" "GaviOps" "GaviWatch" "GaviClean" "GaviMail" \
                      "youtube.com/@gavicode" "gavicode.substack.com" "LATEST:START" "LATEST:END"; do
               grep -qF "$t" "$f" || { echo "faltando em $f: $t"; exit 1; }
             done
