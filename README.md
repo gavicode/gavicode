@@ -84,11 +84,11 @@
 ## 🎬 Latest videos & posts
 
 <!-- LATEST:START -->
-- **YouTube** · [Hacker Breaches W3C via Critical HTML Validator Flaw, Steals Account Password Hashes](https://www.youtube.com/shorts/TPcBmv_Sj4U) <sub>Dec 23, 2026</sub>
-- **YouTube** · [Hacker Breaches W3C via Critical HTML Validator Flaw, Steals Account Password Hashes](https://www.youtube.com/shorts/-1rDe2ETXhU) <sub>Dec 23, 2026</sub>
-- **YouTube** · [Hackers Accessed Data of 26.5 Million Yazio Users](https://www.youtube.com/shorts/MOeqIzwGBwQ) <sub>Dec 23, 2026</sub>
-- **YouTube** · [Duas falhas no Acronis Backup para cPanel e WHM são exploradas em ataques](https://www.youtube.com/shorts/_nKApIK0de0) <sub>Dec 23, 2026</sub>
-- **YouTube** · [Hackers Accessed Data of 26.5 Million Yazio Users](https://www.youtube.com/shorts/hzhMfXJtlnQ) <sub>Dec 23, 2026</sub>
+- **YouTube** · [Ivanti Takes Cloud ITSM Offline After Attackers Use Stolen Credentials to Access Microsoft 365](https://www.youtube.com/shorts/3P18PvOxSpM) <sub>Dec 24, 2026</sub>
+- **YouTube** · [Apple patches MobileBackup zero-day flaw exploited in attacks](https://www.youtube.com/shorts/3Oasj3D5XKs) <sub>Dec 24, 2026</sub>
+- **YouTube** · [Apple patches MobileBackup zero-day flaw exploited in attacks](https://www.youtube.com/shorts/_jsmFASQwXc) <sub>Dec 24, 2026</sub>
+- **YouTube** · [Coinbase data breach exposes customer KYC verification information](https://www.youtube.com/shorts/Y_PbMHzFpjo) <sub>Dec 24, 2026</sub>
+- **YouTube** · [Ivanti Takes Cloud ITSM Offline After Attackers Use Stolen Credentials to Access Microsoft 365](https://www.youtube.com/watch?v=A7kzN_825M0) <sub>Dec 24, 2026</sub>
 <!-- LATEST:END -->
 
 ---
