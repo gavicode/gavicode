@@ -84,11 +84,11 @@
 ## 🎬 Vídeos e posts recentes
 
 <!-- LATEST:START -->
+- **YouTube** · [Singapore healthcare data breach impacts 1.1 million people](https://www.youtube.com/shorts/oplgernNrXM) <sub>25 dez 2026</sub>
+- **YouTube** · [Three Movable Type Vulnerabilities Exploited in Attacks](https://www.youtube.com/shorts/7CicskNofww) <sub>25 dez 2026</sub>
 - **YouTube** · [Singapore healthcare data breach impacts 1.1 million people](https://www.youtube.com/shorts/wcUAvCVi_cI) <sub>25 dez 2026</sub>
 - **YouTube** · [Ivanti Takes Cloud ITSM Offline After Attackers Use Stolen Credentials to Access Microsoft 365](https://www.youtube.com/shorts/3P18PvOxSpM) <sub>24 dez 2026</sub>
 - **YouTube** · [Apple patches MobileBackup zero-day flaw exploited in attacks](https://www.youtube.com/shorts/3Oasj3D5XKs) <sub>24 dez 2026</sub>
-- **YouTube** · [Apple patches MobileBackup zero-day flaw exploited in attacks](https://www.youtube.com/shorts/_jsmFASQwXc) <sub>24 dez 2026</sub>
-- **YouTube** · [Coinbase data breach exposes customer KYC verification information](https://www.youtube.com/shorts/Y_PbMHzFpjo) <sub>24 dez 2026</sub>
 <!-- LATEST:END -->
 
 ---
