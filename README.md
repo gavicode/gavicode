@@ -53,7 +53,7 @@
 | [GaviSync](https://github.com/gavicode/GaviSync) | Pulls only what changed from OData APIs and saves the bookmark only after the database confirms the write. Daily key-only check finds what's missing. |
 | [GaviAccess](https://github.com/gavicode/GaviAccess) | Read-only Active Directory access review: stale accounts, passwords that never expire, disabled users still in admin groups. One report sorted by severity. |
 | [GaviNota](https://github.com/gavicode/GaviNota) | Checks NF-e keys, reads XMLs, sorts them by month and tells you which invoices are missing from a folder. |
-| [GaviOps](https://github.com/gavicode/GaviOps) | 24 real troubleshooting cases for Windows/AD, Linux, Docker and Nginx mTLS, with the scripts that fixed them. |
+| [GaviOps](https://github.com/gavicode/GaviOps) | 15 real troubleshooting cases for Windows/AD, Linux, Docker and Nginx mTLS, with the scripts that fixed them. |
 | [GaviWatch](https://github.com/gavicode/GaviWatch) | Tells a busy queue from a stuck one, so the alert only fires when something is really wrong. |
 | [GaviClean](https://github.com/gavicode/GaviClean) | Windows cleanup app that never deletes anything without showing you first. Restore point in one click. |
 | [GaviMail](https://github.com/gavicode/GaviMail) | Moves email and contacts between Thunderbird and Outlook in both directions, keeping folders, dates and attachments. |
@@ -64,6 +64,28 @@
 ## 🏭 In production
 
 <img src="assets/en/infra.svg" width="100%" alt="Infrastructure Topology Map: fleet agent, Sales Retransmission watchdog, Warehouse Picking KPIs, CCTV tickets and alerts" />
+
+<details>
+<summary><b>11 production cases with private code</b></summary>
+<br />
+
+The code isn't public, so here is what each one solved, with names and data left out.
+
+| Case | What it solved |
+| :--- | :--- |
+| Service topology map | Links sites, sectors, servers and services, so an outage points to its cause. |
+| Sales retransmission | Finds the stuck batch and the record that failed, and resends it safely. |
+| Warehouse picking KPIs | Shows throughput and waiting time at each picking stage. |
+| Windows fleet agent | Watches ~400 machines over WebSocket with mTLS, runs remote commands and updates itself. |
+| Replication watchdog | Reads SQL Server queues without writing to the ERP and tells heavy load from a real stall. |
+| Tickets + CCTV | Fetches the footage from the recorder and attaches it to the ticket, retrying when a site is offline. |
+| Content copilot | Turns voice notes and screenshots into posts, and blocks any image that shows a password, email or internal IP. |
+| Privacy and web security | LGPD/GDPR program as DPO, plus OWASP Top 10 testing with a fix plan. |
+| ERP and system rollouts | Requirements, acceptance tests, parallel cutover and training, as Product Owner. |
+| E-invoice intake hub | Receives XMLs by email, requeues stuck invoices and downloads only what is missing each day. |
+| Time-boxed database access | Creates access with an end time, cuts it on schedule and sends after-hours requests for approval. |
+
+</details>
 
 ## 📊 Activity
 
@@ -102,5 +124,7 @@ I'm Gabriel, the IT guy who'd rather write a script than do the same thing twice
 Day to day that means Python, TypeScript, SQL Server and PowerShell; Windows Server and Active Directory across ~80 sites; and LGPD/GDPR wearing the DPO hat.
 
 B.Sc. in Computer Science, postgrad in Information Security, MBA in Process Management, cybersecurity specialization at UTFPR (in progress), and a volunteer on the APDADOS Security Committee since 2021.
+
+I work remotely and async, in Portuguese and English. You can reach me on [LinkedIn](https://www.linkedin.com/in/gabrielvsouza/).
 
 </details>
