@@ -106,11 +106,11 @@ O código não é público, então aqui vai o que cada um resolveu, sem nomes ne
 ## 🎬 Vídeos e posts recentes
 
 <!-- LATEST:START -->
+- **YouTube** · [WebRTC Skimmer May Have Stolen 32,000+ Supré Customers’ Credit Card Data](https://www.youtube.com/watch?v=_Cu-CgTsvVA) <sub>26 dez 2026</sub>
+- **Substack** · [When the Core Holds, Attackers Take the Side Door](https://gavicode.substack.com/p/when-the-core-holds-attackers-take) <sub>26 dez 2026</sub>
+- **Substack** · [A distância entre a IA que acha falhas e o código que ninguém vigia](https://gavicode.substack.com/p/a-distancia-entre-a-ia-que-acha-falhas) <sub>26 dez 2026</sub>
 - **YouTube** · [Microsoft Ships WinApp CLI 0.9 with DevTools and Hot Reload for Microsoft.UI.Reactor](https://www.youtube.com/shorts/pVYvkzcD8Eo) <sub>26 dez 2026</sub>
 - **YouTube** · [HashiCorp Connects Terraform and IBM Concert to Turn Infrastructure Risk Insights into Action](https://www.youtube.com/shorts/nb7qdY9R-RA) <sub>25 dez 2026</sub>
-- **YouTube** · [HashiCorp Connects Terraform and IBM Concert to Turn Infrastructure Risk Insights into Action](https://www.youtube.com/watch?v=I2dwq85yFWQ) <sub>25 dez 2026</sub>
-- **YouTube** · [HashiCorp Connects Terraform and IBM Concert to Turn Infrastructure Risk Insights into Action](https://www.youtube.com/shorts/zoLzMtCrFuo) <sub>25 dez 2026</sub>
-- **YouTube** · [Singapore healthcare data breach impacts 1.1 million people](https://www.youtube.com/shorts/oplgernNrXM) <sub>25 dez 2026</sub>
 <!-- LATEST:END -->
 
 ---
