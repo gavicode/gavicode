@@ -106,11 +106,11 @@ O código não é público, então aqui vai o que cada um resolveu, sem nomes ne
 ## 🎬 Vídeos e posts recentes
 
 <!-- LATEST:START -->
+- **YouTube** · [Microsoft Ships WinApp CLI 0.9 with DevTools and Hot Reload for Microsoft.UI.Reactor](https://www.youtube.com/shorts/pVYvkzcD8Eo) <sub>26 dez 2026</sub>
+- **YouTube** · [HashiCorp Connects Terraform and IBM Concert to Turn Infrastructure Risk Insights into Action](https://www.youtube.com/shorts/nb7qdY9R-RA) <sub>25 dez 2026</sub>
+- **YouTube** · [HashiCorp Connects Terraform and IBM Concert to Turn Infrastructure Risk Insights into Action](https://www.youtube.com/watch?v=I2dwq85yFWQ) <sub>25 dez 2026</sub>
+- **YouTube** · [HashiCorp Connects Terraform and IBM Concert to Turn Infrastructure Risk Insights into Action](https://www.youtube.com/shorts/zoLzMtCrFuo) <sub>25 dez 2026</sub>
 - **YouTube** · [Singapore healthcare data breach impacts 1.1 million people](https://www.youtube.com/shorts/oplgernNrXM) <sub>25 dez 2026</sub>
-- **YouTube** · [Three Movable Type Vulnerabilities Exploited in Attacks](https://www.youtube.com/shorts/7CicskNofww) <sub>25 dez 2026</sub>
-- **YouTube** · [Singapore healthcare data breach impacts 1.1 million people](https://www.youtube.com/shorts/wcUAvCVi_cI) <sub>25 dez 2026</sub>
-- **YouTube** · [Ivanti Takes Cloud ITSM Offline After Attackers Use Stolen Credentials to Access Microsoft 365](https://www.youtube.com/shorts/3P18PvOxSpM) <sub>24 dez 2026</sub>
-- **YouTube** · [Apple patches MobileBackup zero-day flaw exploited in attacks](https://www.youtube.com/shorts/3Oasj3D5XKs) <sub>24 dez 2026</sub>
 <!-- LATEST:END -->
 
 ---
