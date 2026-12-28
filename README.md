@@ -6,9 +6,7 @@
 <a href="https://gavicode.github.io"><img src="assets/en/hero.svg" width="100%" alt="Gabriel Souza (@GaviCode): IT automation, DevOps, security and privacy (DPO)" /></a>
 
 <p align="center">
-  <img alt="Profile views" src="https://komarev.com/ghpvc/?username=gavicode&style=flat-square&color=22c55e&label=profile+views" />
-  <a href="https://github.com/gavicode?tab=followers"><img alt="Followers" src="https://img.shields.io/github/followers/gavicode?style=flat-square&logo=github&label=followers&color=22c55e&labelColor=0e1511" /></a>
-  <a href="https://gavicode.github.io"><img alt="Portfolio" src="https://img.shields.io/badge/portfolio-gavicode.github.io-67e8f9?style=flat-square&labelColor=0e1511" /></a>
+  <a href="https://gavicode.github.io"><img src="assets/en/portfolio.svg" width="620" alt="Explore my portfolio at gavicode.github.io" /></a>
 </p>
 
 <img src="assets/en/follow.svg" width="100%" alt="Follow @GaviCode on social media" />

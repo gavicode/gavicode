@@ -52,6 +52,8 @@ TXT = {
         "follow": "Follow @GaviCode",
         "follow_sub": "IT from the trenches: automation, security and the stuff that only breaks in production",
         "follow_t": "Follow @GaviCode on social media",
+        "port": "Explore my portfolio", "port_sub": "live demos · real cases · terminal · Ctrl+K",
+        "port_t": "Open my portfolio at gavicode.github.io",
         "stack_h": "What I work with", "tools": "tools", "techs": "technologies",
         "cats": ["Languages", "Web &amp; back-end", "Data", "Infra &amp; ops", "Security &amp; privacy"],
         "labels": {},
@@ -78,6 +80,8 @@ TXT = {
         "follow": "Siga @GaviCode",
         "follow_sub": "bastidores de TI de verdade: automação, segurança e o que só aparece em produção",
         "follow_t": "Siga @GaviCode nas redes sociais",
+        "port": "Conheça meu portfólio", "port_sub": "demos ao vivo · casos reais · terminal · Ctrl+K",
+        "port_t": "Abrir meu portfólio em gavicode.github.io",
         "stack_h": "Com o que eu trabalho", "tools": "ferramentas", "techs": "tecnologias",
         "cats": ["Linguagens", "Web e back-end", "Dados", "Infra e operação", "Segurança &amp; LGPD"],
         "labels": {"OData APIs": "APIs OData", "Least privilege": "Menor privilégio", "Zero-trust DLP": "DLP zero-trust"},
@@ -595,6 +599,49 @@ def follow_banner(t: dict) -> str:
     return svg(W, H, t["follow_t"], defs, style, body)
 
 
+def portfolio_button(t: dict) -> str:
+    """Botão grande pro portfólio: janela de navegador, chamada e seta andando."""
+    W, H = 1000, 160
+    defs = f"""
+    <linearGradient id="go" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="{CYAN}"/><stop offset="1" stop-color="{GREEN}"/>
+    </linearGradient>
+    <radialGradient id="halo" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="{GREEN}" stop-opacity=".35"/><stop offset="1" stop-color="{GREEN}" stop-opacity="0"/>
+    </radialGradient>"""
+    style = """
+      .nudge { animation: nudge 1.6s ease-in-out infinite; }
+      @keyframes nudge { 0%,100% { transform: translateX(0); } 50% { transform: translateX(7px); } }
+      .glow { animation: glow 2.6s ease-in-out infinite; transform-origin: 900px 80px; }
+      @keyframes glow { 0%,100% { transform: scale(.85); opacity:.5; } 50% { transform: scale(1.15); opacity:1; } }
+      .cur { animation: cur 1.05s steps(1) infinite; }
+      @keyframes cur { 50% { opacity: 0; } }
+      .scan { animation: scan 3.2s ease-in-out infinite; }
+      @keyframes scan { 0%,100% { transform: translateY(0); opacity:.2; } 50% { transform: translateY(34px); opacity:.9; } }"""
+    cmd = "$ open gavicode.github.io"
+    body = f"""{frame(W, H, 7)}
+  <g transform="translate(44 34)">
+    <rect width="132" height="92" rx="14" fill="#0e1511" stroke="{LINE}" stroke-width="2"/>
+    <path d="M0 14 A14 14 0 0 1 14 0 H118 A14 14 0 0 1 132 14 V24 H0 Z" fill="#14201a"/>
+    <circle cx="14" cy="12" r="3.6" fill="#fb7185"/><circle cx="26" cy="12" r="3.6" fill="#fbbf24"/><circle cx="38" cy="12" r="3.6" fill="{GREEN}"/>
+    <rect x="14" y="36" width="58" height="8" rx="4" fill="{CYAN}" fill-opacity=".8"/>
+    <rect x="14" y="52" width="104" height="6" rx="3" fill="{DIM}"/>
+    <rect x="14" y="64" width="84" height="6" rx="3" fill="{DIM}"/>
+    <rect x="84" y="34" width="34" height="12" rx="6" fill="{GREEN}" fill-opacity=".9"/>
+    <rect class="scan" x="6" y="30" width="120" height="2" fill="{GREEN}"/>
+  </g>
+  <text class="mono" x="210" y="58" font-size="19" fill="{GREEN}">{esc(cmd)}</text>
+  <rect class="cur" x="{210+tw(cmd, 19, .6)+6:.0f}" y="42" width="11" height="20" rx="2" fill="{GREEN}"/>
+  <text class="sans" x="210" y="104" font-size="44" font-weight="800" fill="#ecfdf5">{esc(t['port'])}</text>
+  <text class="mono" x="210" y="134" font-size="17" fill="{MUTED}">{esc(t['port_sub'])}</text>
+  <circle class="glow" cx="900" cy="80" r="62" fill="url(#halo)"/>
+  <circle cx="900" cy="80" r="40" fill="url(#go)"/>
+  <g class="nudge">
+    <path d="M884 80 H914 M902 66 L916 80 L902 94" fill="none" stroke="{BG0}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>"""
+    return svg(W, H, t["port_t"], defs, style, body)
+
+
 # ---------------------------------------------------------------- pilha
 def _custom(kind: str, c: str) -> str:
     """Símbolos próprios (24x24) para o que não tem logo oficial."""
@@ -739,6 +786,7 @@ def main() -> None:
         (d / "focus.svg").write_text(focus(t), encoding="utf-8")
         (d / "infra.svg").write_text(infra(t), encoding="utf-8")
         (d / "follow.svg").write_text(follow_banner(t), encoding="utf-8")
+        (d / "portfolio.svg").write_text(portfolio_button(t), encoding="utf-8")
         (d / "stack.svg").write_text(stack(stack_icons, t), encoding="utf-8")
         for slug, mono, accent, live, by_lang in PROJECTS:
             lines, tags, pill = by_lang[lang]
