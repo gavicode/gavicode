@@ -106,11 +106,11 @@ The code isn't public, so here is what each one solved, with names and data left
 ## 🎬 Latest videos & posts
 
 <!-- LATEST:START -->
+- **YouTube** · [AWS Previews Database Cluster Groups for Aurora MySQL and PostgreSQL](https://www.youtube.com/shorts/W_ADxiyNVJA) <sub>Dec 27, 2026</sub>
 - **YouTube** · [WebRTC Skimmer May Have Stolen 32,000+ Supré Customers’ Credit Card Data](https://www.youtube.com/shorts/LoyChSnRGcw) <sub>Dec 26, 2026</sub>
 - **YouTube** · [Claude Opus 5.6 takes rule-following too far and silently deletes research data](https://www.youtube.com/shorts/x02-5OvkMFo) <sub>Dec 26, 2026</sub>
 - **YouTube** · [Apply mitigations now for this unpatched Windows SMB bug](https://www.youtube.com/shorts/PUyTVD5Vvcc) <sub>Dec 26, 2026</sub>
 - **YouTube** · [WebRTC Skimmer May Have Stolen 32,000+ Supré Customers’ Credit Card Data](https://www.youtube.com/watch?v=_Cu-CgTsvVA) <sub>Dec 26, 2026</sub>
-- **YouTube** · [Microsoft Ships WinApp CLI 0.9 with DevTools and Hot Reload for Microsoft.UI.Reactor](https://www.youtube.com/shorts/pVYvkzcD8Eo) <sub>Dec 26, 2026</sub>
 <!-- LATEST:END -->
 
 ---
