@@ -104,11 +104,11 @@ O código não é público, então aqui vai o que cada um resolveu, sem nomes ne
 ## 🎬 Vídeos e posts recentes
 
 <!-- LATEST:START -->
-- **YouTube** · [AWS Previews Database Cluster Groups for Aurora MySQL and PostgreSQL](https://www.youtube.com/shorts/W_ADxiyNVJA) <sub>27 dez 2026</sub>
-- **YouTube** · [WebRTC Skimmer May Have Stolen 32,000+ Supré Customers’ Credit Card Data](https://www.youtube.com/shorts/LoyChSnRGcw) <sub>26 dez 2026</sub>
-- **YouTube** · [Claude Opus 5.6 takes rule-following too far and silently deletes research data](https://www.youtube.com/shorts/x02-5OvkMFo) <sub>26 dez 2026</sub>
-- **YouTube** · [Apply mitigations now for this unpatched Windows SMB bug](https://www.youtube.com/shorts/PUyTVD5Vvcc) <sub>26 dez 2026</sub>
-- **YouTube** · [WebRTC Skimmer May Have Stolen 32,000+ Supré Customers’ Credit Card Data](https://www.youtube.com/watch?v=_Cu-CgTsvVA) <sub>26 dez 2026</sub>
+- **Substack** · [When the Core Holds, Attackers Take the Side Door](https://gavicode.substack.com/p/when-the-core-holds-attackers-take) <sub>26 dez 2026</sub>
+- **Substack** · [A distância entre a IA que acha falhas e o código que ninguém vigia](https://gavicode.substack.com/p/a-distancia-entre-a-ia-que-acha-falhas) <sub>26 dez 2026</sub>
+- **Substack** · [Weekly newsletter: CI/CD PRs, W3C Breach, Ivanti Secrets, and Zero-Days](https://gavicode.substack.com/p/weekly-newsletter-cicd-prs-w3c-breach) <sub>25 dez 2026</sub>
+- **Substack** · [The Boring Failures That Still Decide the Blast Radius](https://gavicode.substack.com/p/the-boring-failures-that-still-decide) <sub>25 dez 2026</sub>
+- **Substack** · [Agentes de IA não respeitam o que chamamos de periferia](https://gavicode.substack.com/p/agentes-de-ia-nao-respeitam-o-que) <sub>25 dez 2026</sub>
 <!-- LATEST:END -->
 
 ---
