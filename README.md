@@ -104,11 +104,11 @@ The code isn't public, so here is what each one solved, with names and data left
 ## 🎬 Latest videos & posts
 
 <!-- LATEST:START -->
-- **Substack** · [When the Core Holds, Attackers Take the Side Door](https://gavicode.substack.com/p/when-the-core-holds-attackers-take) <sub>Dec 26, 2026</sub>
-- **Substack** · [A distância entre a IA que acha falhas e o código que ninguém vigia](https://gavicode.substack.com/p/a-distancia-entre-a-ia-que-acha-falhas) <sub>Dec 26, 2026</sub>
-- **Substack** · [Weekly newsletter: CI/CD PRs, W3C Breach, Ivanti Secrets, and Zero-Days](https://gavicode.substack.com/p/weekly-newsletter-cicd-prs-w3c-breach) <sub>Dec 25, 2026</sub>
-- **Substack** · [The Boring Failures That Still Decide the Blast Radius](https://gavicode.substack.com/p/the-boring-failures-that-still-decide) <sub>Dec 25, 2026</sub>
-- **Substack** · [Agentes de IA não respeitam o que chamamos de periferia](https://gavicode.substack.com/p/agentes-de-ia-nao-respeitam-o-que) <sub>Dec 25, 2026</sub>
+- **YouTube** · [Alibaba says its new AI music model HappyShrimp 2.0 can copy a singer's voice, accent and all](https://www.youtube.com/shorts/vXZi6YXFuT0) <sub>Dec 29, 2026</sub>
+- **YouTube** · [Alibaba says its new AI music model HappyShrimp 2.0 can copy a singer's voice, accent and all](https://www.youtube.com/shorts/dkSB_dO8KX0) <sub>Dec 29, 2026</sub>
+- **YouTube** · [Rei Charles III alerta para que inteligência artificial não ofusque qualidades humanas](https://www.youtube.com/shorts/6pfpZvx2SWM) <sub>Dec 29, 2026</sub>
+- **YouTube** · [AWS Previews Database Cluster Groups for Aurora MySQL and PostgreSQL](https://www.youtube.com/shorts/W_ADxiyNVJA) <sub>Dec 27, 2026</sub>
+- **YouTube** · [WebRTC Skimmer May Have Stolen 32,000+ Supré Customers’ Credit Card Data](https://www.youtube.com/shorts/LoyChSnRGcw) <sub>Dec 26, 2026</sub>
 <!-- LATEST:END -->
 
 ---
