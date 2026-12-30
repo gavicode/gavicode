@@ -104,11 +104,11 @@ O código não é público, então aqui vai o que cada um resolveu, sem nomes ne
 ## 🎬 Vídeos e posts recentes
 
 <!-- LATEST:START -->
+- **YouTube** · [AI models think GPT-6.2 Astra is hilarious, humans don't](https://www.youtube.com/shorts/WqdlXXk_bcI) <sub>30 dez 2026</sub>
+- **YouTube** · [AI models think GPT-6.2 Astra is hilarious, humans don't](https://www.youtube.com/shorts/6Rut6vmEhYU) <sub>30 dez 2026</sub>
+- **YouTube** · [Google Confirms Hackers Stole Gemini 4 AI Model Code in Christmas Cyberattack](https://www.youtube.com/shorts/5uVUjHSyOeg) <sub>30 dez 2026</sub>
+- **YouTube** · [Google Confirms Hackers Stole Gemini 4 AI Model Code in Christmas Cyberattack](https://www.youtube.com/shorts/uSVmEhjwVJ4) <sub>30 dez 2026</sub>
 - **YouTube** · [OpenAI says its AI has now solved the stronger version of a Millennium Prize Problem](https://www.youtube.com/shorts/a6t5C2tChU8) <sub>29 dez 2026</sub>
-- **YouTube** · [OpenAI says its AI has now solved the stronger version of a Millennium Prize Problem](https://www.youtube.com/shorts/e7yfxEkum6s) <sub>29 dez 2026</sub>
-- **YouTube** · [Alibaba says its new AI music model HappyShrimp 2.0 can copy a singer's voice, accent and all](https://www.youtube.com/watch?v=57hN-tcWvxI) <sub>29 dez 2026</sub>
-- **YouTube** · [Alibaba says its new AI music model HappyShrimp 2.0 can copy a singer's voice, accent and all](https://www.youtube.com/shorts/vXZi6YXFuT0) <sub>29 dez 2026</sub>
-- **YouTube** · [Alibaba says its new AI music model HappyShrimp 2.0 can copy a singer's voice, accent and all](https://www.youtube.com/shorts/dkSB_dO8KX0) <sub>29 dez 2026</sub>
 <!-- LATEST:END -->
 
 ---
