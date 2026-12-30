@@ -104,11 +104,11 @@ O código não é público, então aqui vai o que cada um resolveu, sem nomes ne
 ## 🎬 Vídeos e posts recentes
 
 <!-- LATEST:START -->
+- **YouTube** · [OpenAI says its AI has now solved the stronger version of a Millennium Prize Problem](https://www.youtube.com/shorts/a6t5C2tChU8) <sub>29 dez 2026</sub>
+- **YouTube** · [OpenAI says its AI has now solved the stronger version of a Millennium Prize Problem](https://www.youtube.com/shorts/e7yfxEkum6s) <sub>29 dez 2026</sub>
+- **YouTube** · [Alibaba says its new AI music model HappyShrimp 2.0 can copy a singer's voice, accent and all](https://www.youtube.com/watch?v=57hN-tcWvxI) <sub>29 dez 2026</sub>
 - **YouTube** · [Alibaba says its new AI music model HappyShrimp 2.0 can copy a singer's voice, accent and all](https://www.youtube.com/shorts/vXZi6YXFuT0) <sub>29 dez 2026</sub>
 - **YouTube** · [Alibaba says its new AI music model HappyShrimp 2.0 can copy a singer's voice, accent and all](https://www.youtube.com/shorts/dkSB_dO8KX0) <sub>29 dez 2026</sub>
-- **YouTube** · [Rei Charles III alerta para que inteligência artificial não ofusque qualidades humanas](https://www.youtube.com/shorts/6pfpZvx2SWM) <sub>29 dez 2026</sub>
-- **YouTube** · [AWS Previews Database Cluster Groups for Aurora MySQL and PostgreSQL](https://www.youtube.com/shorts/W_ADxiyNVJA) <sub>27 dez 2026</sub>
-- **YouTube** · [WebRTC Skimmer May Have Stolen 32,000+ Supré Customers’ Credit Card Data](https://www.youtube.com/shorts/LoyChSnRGcw) <sub>26 dez 2026</sub>
 <!-- LATEST:END -->
 
 ---
