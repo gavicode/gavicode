@@ -104,11 +104,11 @@ O código não é público, então aqui vai o que cada um resolveu, sem nomes ne
 ## 🎬 Vídeos e posts recentes
 
 <!-- LATEST:START -->
+- **YouTube** · [GTA VI, Assassin’s Creed Shadows e mais: seleção de jogos Xbox em promoção na Amazon](https://www.youtube.com/shorts/8IxZncFWQu0) <sub>30 dez 2026</sub>
+- **YouTube** · [AI models think GPT-6.2 Astra is hilarious, humans don't](https://www.youtube.com/watch?v=ot9P4jB-s08) <sub>30 dez 2026</sub>
 - **YouTube** · [AI models think GPT-6.2 Astra is hilarious, humans don't](https://www.youtube.com/shorts/WqdlXXk_bcI) <sub>30 dez 2026</sub>
 - **YouTube** · [AI models think GPT-6.2 Astra is hilarious, humans don't](https://www.youtube.com/shorts/6Rut6vmEhYU) <sub>30 dez 2026</sub>
 - **YouTube** · [Google Confirms Hackers Stole Gemini 4 AI Model Code in Christmas Cyberattack](https://www.youtube.com/shorts/5uVUjHSyOeg) <sub>30 dez 2026</sub>
-- **YouTube** · [Google Confirms Hackers Stole Gemini 4 AI Model Code in Christmas Cyberattack](https://www.youtube.com/shorts/uSVmEhjwVJ4) <sub>30 dez 2026</sub>
-- **YouTube** · [OpenAI says its AI has now solved the stronger version of a Millennium Prize Problem](https://www.youtube.com/shorts/a6t5C2tChU8) <sub>29 dez 2026</sub>
 <!-- LATEST:END -->
 
 ---
