@@ -104,11 +104,11 @@ The code isn't public, so here is what each one solved, with names and data left
 ## 🎬 Latest videos & posts
 
 <!-- LATEST:START -->
+- **YouTube** · [Free open-source scanner finds AWS roles that can make themselves admin](https://www.youtube.com/shorts/DvcSVe8Rees) <sub>Dec 31, 2026</sub>
+- **YouTube** · [Blackboard Breach Triggers Global Learning Platform Outage](https://www.youtube.com/watch?v=hj07Rjqb87I) <sub>Dec 31, 2026</sub>
+- **YouTube** · [Blackboard Breach Triggers Global Learning Platform Outage](https://www.youtube.com/shorts/W2Cy3MxMBUQ) <sub>Dec 31, 2026</sub>
 - **YouTube** · [GTA VI, Assassin’s Creed Shadows e mais: seleção de jogos Xbox em promoção na Amazon](https://www.youtube.com/shorts/8IxZncFWQu0) <sub>Dec 30, 2026</sub>
 - **YouTube** · [AI models think GPT-6.2 Astra is hilarious, humans don't](https://www.youtube.com/watch?v=ot9P4jB-s08) <sub>Dec 30, 2026</sub>
-- **YouTube** · [AI models think GPT-6.2 Astra is hilarious, humans don't](https://www.youtube.com/shorts/WqdlXXk_bcI) <sub>Dec 30, 2026</sub>
-- **YouTube** · [AI models think GPT-6.2 Astra is hilarious, humans don't](https://www.youtube.com/shorts/6Rut6vmEhYU) <sub>Dec 30, 2026</sub>
-- **YouTube** · [Google Confirms Hackers Stole Gemini 4 AI Model Code in Christmas Cyberattack](https://www.youtube.com/shorts/5uVUjHSyOeg) <sub>Dec 30, 2026</sub>
 <!-- LATEST:END -->
 
 ---
