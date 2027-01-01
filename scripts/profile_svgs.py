@@ -408,9 +408,9 @@ PROJECTS = [  # (slug, sigla, cor, ao vivo, {língua: (linhas, etiquetas, selo)}
         "pt": (["O CNPJ vai ter letras em 2026. Isto acha", "no seu código a validação que vai quebrar."],
                ["TypeScript", "CLI", "Biblioteca"], "CLI + LIB")}),
     ("GaviMask", "PII", "#fbbf24", False, {
-        "en": (["Masks CPF, cards, keys and internal IPs", "in logs and screenshots before you share."],
+        "en": (["Masks CPF, cards, keys and internal IPs", "in text and logs before you share."],
                ["Python", "OCR", "CI check"], "DOCS"),
-        "pt": (["Esconde CPF, cartão, senha e IP interno", "do print e do log antes de você mandar."],
+        "pt": (["Esconde CPF, cartão, senha e IP interno", "no texto e no log antes de você mandar."],
                ["Python", "OCR", "Roda no CI"], "DOCS")}),
     ("GaviSQL", "SQL", "#f87171", False, {
         "en": (["Real SQL Server fixes, rebuilt on fake", "data with the before and the after."],
