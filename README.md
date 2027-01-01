@@ -104,11 +104,11 @@ The code isn't public, so here is what each one solved, with names and data left
 ## 🎬 Latest videos & posts
 
 <!-- LATEST:START -->
-- **YouTube** · [Blackboard Breach Triggers Global Learning Platform Outage](https://www.youtube.com/shorts/zuqIveOVDrc) <sub>Dec 31, 2026</sub>
-- **YouTube** · [Hackers made off with Google’s AI code, company says in SEC disclosure](https://www.youtube.com/shorts/wk5F8hJLVMw) <sub>Dec 31, 2026</sub>
-- **YouTube** · [Kali Linux 2026.4 chega com cinco novas ferramentas, GNOME 51 e atualizações de segurança](https://www.youtube.com/shorts/3cbDBC0ogSE) <sub>Dec 31, 2026</sub>
-- **YouTube** · [Free open-source scanner finds AWS roles that can make themselves admin](https://www.youtube.com/shorts/DvcSVe8Rees) <sub>Dec 31, 2026</sub>
-- **YouTube** · [Blackboard Breach Triggers Global Learning Platform Outage](https://www.youtube.com/watch?v=hj07Rjqb87I) <sub>Dec 31, 2026</sub>
+- **Substack** · [The Dangerous Gap Between Fixed and Safe](https://gavicode.substack.com/p/the-dangerous-gap-between-fixed-and) <sub>Jan 01, 2027</sub>
+- **YouTube** · [Zoho confirms data breach after hackers compromise employee accounts](https://www.youtube.com/shorts/Mxp2n1tadEM) <sub>Jan 01, 2027</sub>
+- **Substack** · [Quando o risco mora fora do que chamamos de produção](https://gavicode.substack.com/p/quando-o-risco-mora-fora-do-que-chamamos) <sub>Jan 01, 2027</sub>
+- **YouTube** · [Zoho confirms data breach after hackers compromise employee accounts](https://www.youtube.com/shorts/3AFkt_7CtVM) <sub>Jan 01, 2027</sub>
+- **YouTube** · [New "BunkerBuster" Linux Kernel Flaw Lets Attackers Reach Services Blocked by IPv6 Firewall Rul](https://www.youtube.com/shorts/pD6tinFwMVc) <sub>Jan 01, 2027</sub>
 <!-- LATEST:END -->
 
 ---
