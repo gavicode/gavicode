@@ -25,7 +25,7 @@
   <path d="M1 28 A27 27 0 0 1 28 1 H1572 A27 27 0 0 1 1599 28 V44 H1 Z" fill="#0e1511"/>
   <line x1="1" y1="44" x2="1599" y2="44" stroke="#1d2b22"/>
   <circle cx="30" cy="23" r="6.5" fill="#fb7185"/><circle cx="52" cy="23" r="6.5" fill="#fbbf24"/><circle cx="74" cy="23" r="6.5" fill="#4ade80"/>
-  <text class="mono" x="800.0" y="28" font-size="15" fill="#93a99a" text-anchor="middle">gabriel@gavicode:~$ cat production.map · private code, names and data removed</text>
+  <text class="mono" x="800.0" y="28" font-size="15" fill="#93a99a" text-anchor="middle">gabriel@gavicode:~$ cat production.map · names and data removed</text>
   <rect x="1" y="1" width="1598" height="658" rx="27" fill="none" stroke="#1d2b22" stroke-width="2"/>
   <rect x="1" y="1" width="1598" height="658" rx="27" fill="none" stroke="url(#edge)" stroke-width="2.5"
         stroke-linecap="round" stroke-dasharray="542 3978">
