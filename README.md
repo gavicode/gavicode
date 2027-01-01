@@ -64,7 +64,7 @@
 <img src="assets/en/infra.svg" width="100%" alt="Infrastructure Topology Map: fleet agent, Sales Retransmission watchdog, Warehouse Picking KPIs, CCTV tickets and alerts" />
 
 <details>
-<summary><b>11 production cases with private code</b></summary>
+<summary><b>11 production cases</b></summary>
 <br />
 
 The code isn't public, so here is what each one solved, with names and data left out.

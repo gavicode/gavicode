@@ -64,7 +64,7 @@
 <img src="assets/pt/infra.svg" width="100%" alt="Mapa da infraestrutura: agente da frota, retransmissão de vendas, indicadores do CD, chamados do CFTV e alertas" />
 
 <details>
-<summary><b>11 casos de produção com código privado</b></summary>
+<summary><b>11 casos de produção</b></summary>
 <br />
 
 O código não é público, então aqui vai o que cada um resolveu, sem nomes nem dados.
