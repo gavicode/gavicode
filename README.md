@@ -104,11 +104,11 @@ The code isn't public, so here is what each one solved, with names and data left
 ## 🎬 Latest videos & posts
 
 <!-- LATEST:START -->
+- **Substack** · [Weekly newsletter: UniFi, Livewire, Linux IPv6, and AI Code Exposure](https://gavicode.substack.com/p/weekly-newsletter-unifi-livewire) <sub>Jan 01, 2027</sub>
+- **Substack** · [Newsletter semanal: UniFi, Linux, Livewire, MCP e os limites do isolamento](https://gavicode.substack.com/p/newsletter-semanal-unifi-linux-livewire) <sub>Jan 01, 2027</sub>
 - **Substack** · [The Dangerous Gap Between Fixed and Safe](https://gavicode.substack.com/p/the-dangerous-gap-between-fixed-and) <sub>Jan 01, 2027</sub>
-- **YouTube** · [Zoho confirms data breach after hackers compromise employee accounts](https://www.youtube.com/shorts/Mxp2n1tadEM) <sub>Jan 01, 2027</sub>
 - **Substack** · [Quando o risco mora fora do que chamamos de produção](https://gavicode.substack.com/p/quando-o-risco-mora-fora-do-que-chamamos) <sub>Jan 01, 2027</sub>
-- **YouTube** · [Zoho confirms data breach after hackers compromise employee accounts](https://www.youtube.com/shorts/3AFkt_7CtVM) <sub>Jan 01, 2027</sub>
-- **YouTube** · [New "BunkerBuster" Linux Kernel Flaw Lets Attackers Reach Services Blocked by IPv6 Firewall Rul](https://www.youtube.com/shorts/pD6tinFwMVc) <sub>Jan 01, 2027</sub>
+- **Substack** · [The Boundaries We Trust Are Mostly Polite Agreements](https://gavicode.substack.com/p/the-boundaries-we-trust-are-mostly) <sub>Dec 31, 2026</sub>
 <!-- LATEST:END -->
 
 ---
