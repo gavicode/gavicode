@@ -67,7 +67,7 @@
 <summary><b>11 casos de produção</b></summary>
 <br />
 
-O código não é público, então aqui vai o que cada um resolveu, sem nomes nem dados.
+O que cada um resolveu, sem nomes nem dados.
 
 | Caso | O que resolveu |
 | :--- | :--- |
@@ -117,7 +117,7 @@ O código não é público, então aqui vai o que cada um resolveu, sem nomes ne
 <summary>👋 <b>Sobre mim</b></summary>
 <br />
 
-Sou o Gabriel, da TI. Quase tudo aqui nasceu de um problema que se repetia no trabalho: eu escrevo a ferramenta, coloco em produção e, quando ela serve pra mais gente, publico aqui.
+Sou o Gabriel. Quase tudo aqui nasceu de um problema real, que se repetia em produção: eu escrevo a ferramenta, coloco em produção e, quando ela serve pra mais gente, publico aqui.
 
 No dia a dia é Python, TypeScript, SQL Server e PowerShell; Windows Server e Active Directory em ~80 unidades; e LGPD como DPO.
 

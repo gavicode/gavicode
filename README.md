@@ -67,7 +67,7 @@
 <summary><b>11 production cases</b></summary>
 <br />
 
-The code isn't public, so here is what each one solved, with names and data left out.
+What each one solved, with names and data left out.
 
 | Case | What it solved |
 | :--- | :--- |
@@ -117,7 +117,7 @@ The code isn't public, so here is what each one solved, with names and data left
 <summary>👋 <b>About me</b></summary>
 <br />
 
-I'm Gabriel, the IT guy who'd rather write a script than do the same thing twice. Most of what's here started as a problem that kept coming back at work: I build the tool, run it in production, and when it's useful to someone else, I open it up here.
+I'm Gabriel, and I'd rather write a script than do the same thing twice. Most of what's here started as a real problem that kept coming back in production: I build the tool, run it in production, and when it's useful to someone else, I open it up here.
 
 Day to day that means Python, TypeScript, SQL Server and PowerShell; Windows Server and Active Directory across ~80 sites; and LGPD/GDPR wearing the DPO hat.
 
